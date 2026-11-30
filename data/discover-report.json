@@ -1,14 +1,5 @@
 {
- "added": [
-  {
-   "name": "Lightrun",
-   "board": {
-    "platform": "greenhouse",
-    "slug": "lightrun"
-   },
-   "israel_jobs": 1
-  }
- ],
+ "added": [],
  "no_israel_jobs": [
   {
    "name": "Amdocs",
@@ -86220,18 +86211,6 @@
    ]
   },
   {
-   "name": "Creation Space",
-   "boards": [
-    {
-     "board": {
-      "platform": "smartrecruiters",
-      "slug": "CreationSpace"
-     },
-     "israel_jobs": 0
-    }
-   ]
-  },
-  {
    "name": "neuro-fi",
    "boards": [
     {
@@ -91623,6 +91602,7 @@
   "Digital Turbine",
   "Octopus Systems",
   "Aiven",
-  "Contrast Security Israel"
+  "Contrast Security Israel",
+  "Creation Space"
  ]
 }

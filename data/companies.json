@@ -3077,6 +3077,15 @@
   "size": "small"
  },
  {
+  "name": "Lightrun",
+  "careers": "https://job-boards.greenhouse.io/lightrun",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "lightrun"
+  },
+  "size": "small"
+ },
+ {
   "name": "LILT (Production)",
   "careers": "https://jobs.ashbyhq.com/lilt-production",
   "ats": {
@@ -3769,15 +3778,6 @@
   "ats": {
    "platform": "smartrecruiters",
    "slug": "nielseniq"
-  },
-  "size": "large"
- },
- {
-  "name": "NielsenIQ",
-  "careers": "https://jobs.smartrecruiters.com/NielsenIQ",
-  "ats": {
-   "platform": "smartrecruiters",
-   "slug": "NielsenIQ"
   },
   "size": "large"
  },

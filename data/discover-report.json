@@ -1,14 +1,12 @@
 {
  "added": [
   {
-   "name": "MKS Instruments",
+   "name": "Lightrun",
    "board": {
-    "platform": "workday",
-    "host": "mksinst.wd1.myworkdayjobs.com",
-    "tenant": "mksinst",
-    "site": "MKSCareersEMEA"
+    "platform": "greenhouse",
+    "slug": "lightrun"
    },
-   "israel_jobs": 20
+   "israel_jobs": 1
   }
  ],
  "no_israel_jobs": [
@@ -1628,25 +1626,6 @@
      "board": {
       "platform": "smartrecruiters",
       "slug": "Decart"
-     },
-     "israel_jobs": 0
-    }
-   ]
-  },
-  {
-   "name": "Lightrun",
-   "boards": [
-    {
-     "board": {
-      "platform": "greenhouse",
-      "slug": "lightrun"
-     },
-     "israel_jobs": 0
-    },
-    {
-     "board": {
-      "platform": "smartrecruiters",
-      "slug": "Lightrun"
      },
      "israel_jobs": 0
     }
@@ -8382,6 +8361,13 @@
    "boards": [
     {
      "board": {
+      "platform": "lever",
+      "slug": "ans"
+     },
+     "israel_jobs": 0
+    },
+    {
+     "board": {
       "platform": "smartrecruiters",
       "slug": "Ans"
      },
@@ -8551,13 +8537,6 @@
     {
      "board": {
       "platform": "greenhouse",
-      "slug": "beam"
-     },
-     "israel_jobs": 0
-    },
-    {
-     "board": {
-      "platform": "lever",
       "slug": "beam"
      },
      "israel_jobs": 0
@@ -18759,13 +18738,6 @@
   {
    "name": "Leadspace",
    "boards": [
-    {
-     "board": {
-      "platform": "lever",
-      "slug": "leadspace"
-     },
-     "israel_jobs": 0
-    },
     {
      "board": {
       "platform": "smartrecruiters",
@@ -48710,13 +48682,6 @@
    "boards": [
     {
      "board": {
-      "platform": "ashby",
-      "slug": "akita"
-     },
-     "israel_jobs": 0
-    },
-    {
-     "board": {
       "platform": "smartrecruiters",
       "slug": "Akita"
      },
@@ -49377,13 +49342,6 @@
   {
    "name": "Verint Systems",
    "boards": [
-    {
-     "board": {
-      "platform": "ashby",
-      "slug": "27cfd344-670f-4dcd-8b13-0e18005b0d65"
-     },
-     "israel_jobs": 0
-    },
     {
      "board": {
       "platform": "smartrecruiters",
@@ -76198,6 +76156,27 @@
    ]
   },
   {
+   "name": "Savvy Security",
+   "boards": [
+    {
+     "board": {
+      "platform": "workday",
+      "host": "sailpoint.wd1.myworkdayjobs.com",
+      "tenant": "sailpoint",
+      "site": "SailPoint"
+     },
+     "israel_jobs": 0
+    },
+    {
+     "board": {
+      "platform": "smartrecruiters",
+      "slug": "SavvySecurity"
+     },
+     "israel_jobs": 0
+    }
+   ]
+  },
+  {
    "name": "SION",
    "boards": [
     {
@@ -77677,13 +77656,6 @@
       "platform": "comeet",
       "slug": "chaoslabs",
       "uid": "E8.007"
-     },
-     "israel_jobs": 0
-    },
-    {
-     "board": {
-      "platform": "lever",
-      "slug": "chaoslabs"
      },
      "israel_jobs": 0
     },
@@ -83385,6 +83357,27 @@
      "board": {
       "platform": "smartrecruiters",
       "slug": "Quanterr"
+     },
+     "israel_jobs": 0
+    }
+   ]
+  },
+  {
+   "name": "Entro Security",
+   "boards": [
+    {
+     "board": {
+      "platform": "workday",
+      "host": "sailpoint.wd1.myworkdayjobs.com",
+      "tenant": "sailpoint",
+      "site": "SailPoint"
+     },
+     "israel_jobs": 0
+    },
+    {
+     "board": {
+      "platform": "smartrecruiters",
+      "slug": "EntroSecurity"
      },
      "israel_jobs": 0
     }

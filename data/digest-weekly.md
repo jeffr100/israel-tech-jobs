@@ -1,4 +1,4 @@
-# 836 new tech jobs in Israel this week
+# 837 new tech jobs in Israel this week
 
 ## Abbott
 - [Electrical Engineer](https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Israel---Haifa/Electrical-Engineer_31054158) — Israel - Haifa
@@ -79,7 +79,6 @@
 - [Physical Design Engineer](https://jobs.ashbyhq.com/arago/566f03cc-c967-4282-8638-1cc509687323) — Tel Aviv Office
 - [Senior Analog IC Design Engineer](https://jobs.ashbyhq.com/arago/25cfdecb-8269-489f-90a6-d7b18cc5cf8c) — Tel Aviv Office
 - [Senior Hardware Design Engineer](https://jobs.ashbyhq.com/arago/2de1d368-9a03-40bf-9442-bde084b577b1) — Tel Aviv Office
-- [SW Team Lead](https://jobs.ashbyhq.com/arago/54a9e13a-e399-4ebb-a4cc-c19bfb5a0616) — Tel Aviv Office
 
 ## Arpeely
 - [Senior Full-Stack Mobile Developer](https://www.comeet.com/jobs/arpeely/57.001/senior-full-stack-mobile-developer/8D.07C) — Tel Aviv-Jaffa, Israel
@@ -608,6 +607,9 @@
 ## Lema AI
 - [Technical Account Manager](https://www.comeet.com/jobs/lemalabs/EA.001/technical-account-manager/D0.570) — Tel Aviv-Yafo, Israel
 
+## Lightrun
+- [Senior SAP Solution Architect](https://job-boards.eu.greenhouse.io/lightrun/jobs/5049634101) — Tel Aviv
+
 ## Linx Security
 - [Security Researcher- CTO Office](https://www.comeet.com/jobs/linxsecurity/99.00C/security-researcher-cto-office/2A.57A) — Tel Aviv-Yafo, Israel
 
@@ -812,6 +814,7 @@
 - [Opto-Mechanical Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Opto-Mechanical-Engineer_JR2028293) — Israel, Yokneam
 - [Principal Data Analytics and Machine Learning Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Principal-Data-Analytics-and-Machine-Learning-Engineer_JR2029286) — Israel, Yokneam
 - [Senior AI and LLM Solutions Software Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-and-LLM-Solutions-Software-Engineer_JR2029870) — Israel Yokneam
+- [Senior AI Platform Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Platform-Engineer_JR2019516) — Israel, Yokneam
 - [Senior Analog Layout Design Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Analog-Layout-Design-Engineer_JR2025747) — Israel, Yokneam
 - [Senior Business Solution Architect - PLM](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Business-Solution-Architect---PLM_JR2030222-1) — Israel, Tel Aviv
 - [Senior DevOps & Software Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-DevOps-Engineer_JR2029070) — Israel, Yokneam
@@ -948,7 +951,6 @@
 - [Senior/Principal Product Manager - Data Security (Cortex Cloud)](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Tel-Aviv/Sr-Product-Manager_JR-021720) — Office - Israel - Tel Aviv
 - [Senior/Principal Security Researcher - Windows EDR (Cortex - XDR)](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Tel-Aviv/Senior-Principal-Security-Researcher---Windows-EDR--Cortex---XDR-_JR-019631) — Office - Israel - Tel Aviv
 - [Software Backend Engineering Manager - AI (Cortex XSIAM)](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Tel-Aviv/Software-Backend-Engineering-Manager---Agentix--Cortex-XSIAM-_JR-022009) — Office - Israel - Tel Aviv
-- [Software Engineering Manager, Idira Platform Services, Idira Platform Services](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Petach-Tikva/Software-Engineering-Manager--Idira-Platform-Services--Idira-Platform-Services_JR-021900-1) — Office - Israel - Petach Tikva
 - [Sr Data Analyst](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Petach-Tikva/Sr-Data-Analyst_JR-022304) — Office - Israel - Petach Tikva
 - [Sr MSIAM SOC Engineer (Unit 42)](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Tel-Aviv/Sr-MSIAM-SOC-Engineer--Unit-42-_JR-024865) — Office - Israel - Tel Aviv
 - [Sr Principal Software Architect (Idira- Secure Infrastructure Access)](https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Petach-Tikva/Sr-Principal-Software-Architect_JR-022341-1) — Office - Israel - Petach Tikva
@@ -1053,8 +1055,8 @@
 ## Resident Home
 - [Backend Tech Lead](https://job-boards.greenhouse.io/ashleydigital/jobs/6242116004) — Tel Aviv
 - [DevOps Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6250373004) — Tel Aviv
-- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004) — Tel Aviv
 - [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004) — Tel Aviv
+- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004) — Tel Aviv
 - [Product Designer](https://job-boards.greenhouse.io/ashleydigital/jobs/6174601004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6217972004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6230988004) — Tel Aviv
@@ -1082,9 +1084,6 @@
 
 ## safebreach
 - [Red Team Developer](https://job-boards.greenhouse.io/safebreach/jobs/4525471009) — Israel
-
-## SailPoint
-- [Senior Full Stack Engineer](https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Tel-Aviv-Israel/Senior-Software-Engineer_R014369) — Tel Aviv, Israel
 
 ## Salt Security
 - [Frontend Engineer](https://salt.security/job-board?gh_jid=5309341007) — Tel Aviv
@@ -1238,6 +1237,10 @@
 - [Solution Engineer - Base44](https://jobs.smartrecruiters.com/Wix2/744000163856678) — Tel Aviv, IL
 - [System Administrator](https://jobs.smartrecruiters.com/Wix2/744000163823249) — Tel Aviv, IL
 - [xEngineer - DevEx](https://jobs.smartrecruiters.com/Wix2/744000163632152) — Tel Aviv-Yafo, Tel Aviv District, IL
+
+## Workiz
+- [Junior Full Stack Engineer](https://www.comeet.com/jobs/workiz/F6.006/junior-full-stack-engineer/A2.72E) — Tel Aviv-Yafo, Israel
+- [Technical Support – Afternoon Shift](https://www.comeet.com/jobs/workiz/F6.006/technical-support-afternoon-shift/65.D62) — Tel Aviv-Yafo, Israel
 
 ## WorldQuant
 - [Quantitative Developer](https://job-boards.greenhouse.io/worldquant/jobs/4649227006) — Ramat Gan

@@ -1,4 +1,4 @@
-# 79 new tech jobs in Israel today
+# 83 new tech jobs in Israel today
 
 ## abra
 - [Angular Developer](https://www.comeet.com/jobs/abra_rnd/15.007/angular-developer/4F.570) — Jerusalem, Israel
@@ -90,6 +90,9 @@
 ## KPMG
 - [Forward Deployed Engineer (FDE) - AI Solutions](https://www.comeet.com/jobs/somekhchaikin/F3.007/forward-deployed-engineer-fde-ai-solutions/3F.579) — Tel Aviv-Yafo, Israel
 
+## Lightrun
+- [Senior SAP Solution Architect](https://job-boards.eu.greenhouse.io/lightrun/jobs/5049634101) — Tel Aviv
+
 ## Merck & Co. (MSD)
 - [Senior Production Engineer](https://msd.wd5.myworkdayjobs.com/en-US/SearchJobs/job/ISR---North-Central-District---Netanya/Senior-Production-Engineer_R429404-3) — ISR - North Central District - Netanya
 
@@ -121,6 +124,7 @@
 ## NVIDIA
 - [Manager, Networking Firmware](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Manager--Firmware-Verification-Infrastructure_JR2019532) — Israel, Yokneam
 - [Manager, Software Verification](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Manager--Software-Verification_JR2029308) — Israel, Raanana
+- [Senior AI Platform Engineer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Platform-Engineer_JR2019516) — Israel, Yokneam
 - [Senior GPU Architect, Deep Learning](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-GPU-Architect--Deep-Learning_JR2019902) — Israel Tel Aviv
 - [Senior Mechanical Engineer, CPO manufacturing](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Mechanical-Engineer--CPO-manufacturing_JR2028030) — Israel, Yokneam
 - [Senior Software Developer](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Hai/Senior-Software-Developer_JR2029007) — Israel Tel Hai
@@ -182,6 +186,10 @@
 
 ## Vishay Precision Group
 - [SOX compliance Tester](https://www.comeet.com/jobs/vpgsensors/C8.009/sox-compliance-tester/87.576) — Modi'in, Israel
+
+## Workiz
+- [Junior Full Stack Engineer](https://www.comeet.com/jobs/workiz/F6.006/junior-full-stack-engineer/A2.72E) — Tel Aviv-Yafo, Israel
+- [Technical Support – Afternoon Shift](https://www.comeet.com/jobs/workiz/F6.006/technical-support-afternoon-shift/65.D62) — Tel Aviv-Yafo, Israel
 
 ## XTEND
 - [Development Team Lead](https://www.comeet.com/jobs/xtend/85.00A/development-team-lead/DF.665) — Tel-Aviv, Israel

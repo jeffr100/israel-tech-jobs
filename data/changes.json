@@ -1,6 +1,120 @@
 [
 {
 "date": "2026-11-30",
+"added": 6,
+"removed": 15,
+"added_jobs": [
+{
+"company": "Alta",
+"title": "Demand Gen Lead",
+"url": "https://careers.altahq.com?gh_jid=5055293101"
+},
+{
+"company": "NVIDIA",
+"title": "Senior AI Platform Engineer",
+"url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Platform-Engineer_JR2019516"
+},
+{
+"company": "NVIDIA",
+"title": "Senior Chip NPI and MP Manufacturing Controller",
+"url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Chip-NPI-and-MP-Manufacturing-Controller_JR2028785"
+},
+{
+"company": "Token Security",
+"title": "Brand Designer (Maternity Leave Cover)",
+"url": "https://token-security-new.webflow.io/company/careers?gh_jid=5051939101"
+},
+{
+"company": "Workiz",
+"title": "Junior Full Stack Engineer",
+"url": "https://www.comeet.com/jobs/workiz/F6.006/junior-full-stack-engineer/A2.72E"
+},
+{
+"company": "Workiz",
+"title": "Technical Support – Afternoon Shift",
+"url": "https://www.comeet.com/jobs/workiz/F6.006/technical-support-afternoon-shift/65.D62"
+}
+],
+"removed_jobs": [
+{
+"company": "A Security",
+"title": "Head of Customer Success",
+"url": "https://www.comeet.com/jobs/a_security/EA.007/head-of-customer-success/9F.578"
+},
+{
+"company": "Arago",
+"title": "SW Team Lead",
+"url": "https://jobs.ashbyhq.com/arago/54a9e13a-e399-4ebb-a4cc-c19bfb5a0616"
+},
+{
+"company": "DRIVENETS",
+"title": "Product Manager, AI Factories Spatial Planning Tool",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/product-manager-ai-factories-spatial-planning-tool/40.572"
+},
+{
+"company": "Eleos Health",
+"title": "People Operations Manager",
+"url": "https://job-boards.eu.greenhouse.io/eleoshealth/jobs/4934726101"
+},
+{
+"company": "instacart",
+"title": "Data Operations Manager",
+"url": "https://instacart.careers/job/?gh_jid=8240723"
+},
+{
+"company": "irregular",
+"title": "Senior DevSecOps Engineer",
+"url": "https://jobs.ashbyhq.com/Irregular/353a3c52-ba54-496f-8fb8-ac2d8812976f"
+},
+{
+"company": "Jobgether",
+"title": "Senior Group Accounting Specialist",
+"url": "https://jobs.lever.co/jobgether/ee6e68b0-b539-4b22-82de-1e8a8aff5c02"
+},
+{
+"company": "NextTA",
+"title": "Data Analyst – Business Insights",
+"url": "https://www.comeet.com/jobs/nextta/5A.006/data-analyst-business-insights/AB.27C"
+},
+{
+"company": "NoTraffic",
+"title": "FP&A Manager",
+"url": "https://www.comeet.com/jobs/notraffic/1A.00F/fp-a-manager/2F.57A"
+},
+{
+"company": "NVIDIA",
+"title": "Physical Design Power Optimization and Modeling Engineer",
+"url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Physical-Design-Power-Optimization-and-Modeling-Engineer_JR2023707"
+},
+{
+"company": "NVIDIA",
+"title": "Senior AI Network Simulation Software Engineer",
+"url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Network-Simulation-Software-Engineer_JR2021495"
+},
+{
+"company": "Orca Security",
+"title": "Senior Software Engineer",
+"url": "https://orca.security/about/careers/5263129004?gh_jid=5263129004"
+},
+{
+"company": "Palo Alto Networks",
+"title": "Software Engineering Manager, Idira Platform Services, Idira Platform Services",
+"url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---Israel---Petach-Tikva/Software-Engineering-Manager--Idira-Platform-Services--Idira-Platform-Services_JR-021900-1"
+},
+{
+"company": "SailPoint",
+"title": "Senior Full Stack Engineer",
+"url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Tel-Aviv-Israel/Senior-Software-Engineer_R014369"
+},
+{
+"company": "Wolt",
+"title": "מחסנאים רחובות, Inventory Rehovot",
+"url": "https://job-boards.greenhouse.io/woltisrael/jobs/7130119"
+}
+]
+},
+{
+"date": "2026-11-30",
 "added": 18,
 "removed": 22,
 "added_jobs": [

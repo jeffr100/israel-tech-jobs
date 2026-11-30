@@ -1,4 +1,4 @@
-# 830 new tech jobs in Israel this week
+# 836 new tech jobs in Israel this week
 
 ## Abbott
 - [Electrical Engineer](https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Israel---Haifa/Electrical-Engineer_31054158) — Israel - Haifa
@@ -19,6 +19,7 @@
 - [Integration, Salesforce & DevOps Specialist](https://www.comeet.com/jobs/abra_rnd/15.007/integration-salesforce-devops-specialist/AD.57C) — Center, Israel
 - [Mechanical Design Engineer](https://www.comeet.com/jobs/abra_rnd/15.007/mechanical-design-engineer/E2.475) — Center, Israel
 - [Mechanical Engineer](https://www.comeet.com/jobs/abra_rnd/15.007/mechanical-engineer/AE.27E) — Center, Israel
+- [Mulesoft Developer](https://www.comeet.com/jobs/abra_rnd/15.007/mulesoft-developer/AF.57A) — Center, Israel
 - [Operations & Technical Support](https://www.comeet.com/jobs/abra_rnd/15.007/operations-technical-support/6C.37C) — Center, Israel
 - [Quality Engineer](https://www.comeet.com/jobs/abra_rnd/15.007/quality-engineer/5A.667) — Center, Israel
 - [SAP ABAP Developer](https://www.comeet.com/jobs/abra_rnd/15.007/sap-abap-developer/3F.479) — Center, Israel
@@ -40,7 +41,6 @@
 - [Cloud Security Engineer](https://www.comeet.com/jobs/akeyless/27.006/cloud-security-engineer/AA.57B) — Ramat Gan, Israel
 - [Product Security Engineer](https://www.comeet.com/jobs/akeyless/27.006/product-security-engineer/AA.570) — Ramat Gan, Israel
 - [Senior DevOps Engineer](https://www.comeet.com/jobs/akeyless/27.006/senior-devops-engineer/07.76F) — Ramat Gan, Israel
-- [Senior Software Engineer](https://www.comeet.com/jobs/akeyless/27.006/senior-software-engineer/38.158) — Ramat Gan, Israel
 
 ## Alta
 - [R&D Team Lead](https://careers.altahq.com?gh_jid=4919385101) — Tel Aviv, Israel
@@ -103,6 +103,9 @@
 - [CNC מנהל/ת תחום תכנות](https://www.comeet.com/jobs/betshemeshengines/1A.002/cnc/45.761) — Bet Shemesh, Israel
 - [CNC תכנת](https://www.comeet.com/jobs/betshemeshengines/1A.002/cnc/00.F62) — Bet Shemesh, Israel
 - [מנוסה CNC תכנת](https://www.comeet.com/jobs/betshemeshengines/1A.002/cnc/9E.65F) — Bet Shemesh, Israel
+
+## BioCatch
+- [Software Architect](https://www.comeet.com/jobs/biocatch/03.00E/software-architect/BF.577) — Tel Aviv-Yafo, Israel
 
 ## BIRD Aerosystems
 - [Flight Test Technician](https://www.comeet.com/jobs/birdaero/97.006/flight-test-technician/C2.471) — Herzliya, Israel
@@ -445,6 +448,7 @@
 - [Lead Clinical Applications Engineer](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa-HEALTHCARE-HA-IL-2/Lead-Clinical-Applications-Engineer_R4045030-1) — Haifa HEALTHCARE HA IL 2
 - [Lead Clinical Applications Engineer](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa-HEALTHCARE-HA-IL-2/Lead-Clinical-Applications-Engineer_R4045529-1) — Haifa HEALTHCARE HA IL 2
 - [Lead Design Control Quality Engineer](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa/Lead--Design-Control-Engineer_R4047747-1) — Haifa
+- [Manufacturing Engineering Team Leader - AME](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Rehovot/Manufacturing-Engineering-Team-Leader---AME_R4050075-1) — Rehovot
 - [Mechanical Engineer](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa-HEALTHCARE-HA-IL-2/Mechanical-Engineer_R4049377-1) — Haifa HEALTHCARE HA IL 2
 - [Mechanical Engineer](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa-HEALTHCARE-HA-IL-2/Mechanical-Engineer_R4045800) — Haifa HEALTHCARE HA IL 2
 - [MI Software Principal Architect](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Haifa/MI-Software-Principal-Architect_R4042489-1) — Haifa
@@ -478,9 +482,6 @@
 
 ## Glow
 - [Technical Account Manager](https://jobs.ashbyhq.com/glow/8a83e4b1-8e98-4d72-a16b-b3d2fbccb6ca) — Tel Aviv
-
-## Gong
-- [Prompt Engineer - Deals & Forecast](https://job-boards.greenhouse.io/gongio/jobs/4717015006) — Tel Aviv
 
 ## Guardio
 - [Frontend Tech Lead](https://www.comeet.com/jobs/guardio/57.000/frontend-tech-lead/1D.073) — Tel Aviv-Yafo, Israel
@@ -643,7 +644,6 @@
 
 ## Medtronic
 - [Israel Country Director EA & IHS Leader](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Herzliya-Tel-Aviv-Israel/Director-Enterprise-Accounts---Integrated-Health-Solutions--Israel_R66249-1) — Herzliya, Tel Aviv, Israel
-- [Manufacturing Quality Engineer - temporary position (1-year contract)](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Yoqneam-Illit-North-Israel/Senior-Manufacturing-Quality-Engineer---temporary-position--1-year-contract-_R79321-1) — Yoqneam Illit, North, Israel
 - [Mechanical Engineering Manager](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Caesarea-Haifa-Israel/Mechanical-Engineering-Manager_R77436-1) — Caesarea, Haifa, Israel
 - [Principal Product Security Engineer](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Kefar-Sava-Central-Israel/Principal-Product-Security-Engineer_R81317-1) — Kefar Sava, Central, Israel
 - [Principal Software Automation Engineer](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Caesarea-Haifa-Israel/Principal-Software-Automation-Engineer_R82515-1) — Caesarea, Haifa, Israel
@@ -734,6 +734,10 @@
 ## Motorola Solutions
 - [International Sales Engineer Silvus– Israel](https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Israel-Offsite-ZIL99/International-Sales-Engineer---Israel_R67872) — Israel Offsite (ZIL99)
 - [Junior International Sales Engineer Silvus– Israel](https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Israel-Offsite-ZIL99/Junior-International-Sales-Engineer-Silvus--Israel_R69311) — Israel Offsite (ZIL99)
+- [Senior DevOps Engineer](https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Tel-Aviv-Israel-ZIL87/Senior-DevOps-Engineer_R71252-1) — Tel Aviv, Israel (ZIL87)
+
+## Nagomi Security
+- [Full Stack Engineer](https://www.comeet.com/jobs/venasecurity/89.00B/full-stack-engineer/AF.57D) — Tel Aviv-Yafo, Israel
 
 ## Navan
 - [AI Engineer](https://navan.com/careers/openings?gh_jid=8314100) — Tel-Aviv, Israel
@@ -746,6 +750,7 @@
 ## Navina
 - [Clinical AI Manager](https://www.comeet.com/jobs/navina/E6.00C/clinical-ai-manager/B3.57F) — Ramat Gan, Israel
 - [Director of Clinical AI](https://www.comeet.com/jobs/navina/E6.00C/director-of-clinical-ai/53.47B) — Ramat Gan, Israel
+- [Director of Product](https://www.comeet.com/jobs/navina/E6.00C/director-of-product/DC.378) — Ramat Gan, Israel
 
 ## Nebius
 - [Security Compliance Coordinator](https://careers.nebius.com/?gh_jid=4997919101) — Tel Aviv, Israel
@@ -1000,6 +1005,7 @@
 - [Senior Analytics Engineer- Custom Feeds](https://placer.ai/company/we-are-hiring/?gh_jid=7993942003) — Ramat Gan
 
 ## PlainID
+- [Backend Tech Lead – Core Infrastructure & Integrations](https://www.comeet.com/jobs/plainid/C4.00C/backend-tech-lead-core-infrastructure-integrations/5F.47D) — Tel Aviv-Yafo, Israel
 - [Pre-Sales Engineer - EMEA](https://www.comeet.com/jobs/plainid/C4.00C/pre-sales-engineer-emea/2B.275) — Tel Aviv-Yafo, Israel
 
 ## PointFive
@@ -1013,6 +1019,7 @@
 
 ## proteanTecs
 - [Product Engineer](https://www.comeet.com/jobs/proteantecs/D5.00E/product-engineer/2A.570) — Tel Aviv-Yafo, Israel
+- [Verification Engineer](https://www.comeet.com/jobs/proteantecs/D5.00E/verification-engineer/DF.074) — Haifa, Israel
 
 ## Qmarkets
 - [Product UX/UI Expert](https://jobs.smartrecruiters.com/Qmarkets/743999768643936) — Rosh Haayin, Center District, IL
@@ -1046,8 +1053,8 @@
 ## Resident Home
 - [Backend Tech Lead](https://job-boards.greenhouse.io/ashleydigital/jobs/6242116004) — Tel Aviv
 - [DevOps Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6250373004) — Tel Aviv
-- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004) — Tel Aviv
 - [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004) — Tel Aviv
+- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004) — Tel Aviv
 - [Product Designer](https://job-boards.greenhouse.io/ashleydigital/jobs/6174601004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6217972004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6230988004) — Tel Aviv
@@ -1090,6 +1097,9 @@
 - [Data Science and AI builder](https://lnw.wd5.myworkdayjobs.com/en-US/SciPlayExternalCareersSite/job/ISRAEL-Tel-Aviv-2A-Jabotinsky/Data-Science-and-AI-builder_R323041) — ISRAEL-Tel Aviv-2A Jabotinsky
 - [Head of Engineering](https://lnw.wd5.myworkdayjobs.com/en-US/SciPlayExternalCareersSite/job/ISRAEL-Tel-Aviv-2A-Jabotinsky/Head-of-Engineering_R322863) — ISRAEL-Tel Aviv-2A Jabotinsky
 - [Senior Platform Engineer](https://lnw.wd5.myworkdayjobs.com/en-US/SciPlayExternalCareersSite/job/ISRAEL-Tel-Aviv-2A-Jabotinsky/Senior-Platform-Engineer_R321811) — ISRAEL-Tel Aviv-2A Jabotinsky
+
+## Seeking Alpha
+- [AI and Data Partnerships Manager](https://www.comeet.com/jobs/seekingalpha/46.006/ai-and-data-partnerships-manager/7F.57B) — Ra'anana, Israel
 
 ## SENAI
 - [QA Engineer](https://www.comeet.com/jobs/senai/CA.004/qa-engineer/19.374) — Tel Aviv, Israel

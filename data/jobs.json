@@ -1,6 +1,6 @@
 {
 "generated": "2026-11-30",
-"total_jobs": 5053,
+"total_jobs": 5047,
 "companies": {
 "365scores": {
 "checked": "2026-11-30",
@@ -181,6 +181,18 @@
 "error": null,
 "searched": "",
 "jobs": [
+{
+"title": "Head of Customer Success",
+"location": "Tel Aviv-Yafo, Israel",
+"department": "Customer Success",
+"url": "https://www.comeet.com/jobs/a_security/EA.007/head-of-customer-success/9F.578",
+"posted": "",
+"category": null,
+"group": "Customer service & support",
+"level": "Lead / manager",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
+},
 {
 "title": "Senior Product Manager",
 "location": "Tel Aviv-Yafo, Israel",
@@ -1471,6 +1483,17 @@
 "first_seen": "2026-11-23"
 },
 {
+"title": "Mulesoft Developer",
+"location": "Center, Israel",
+"department": "Salesforce",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/mulesoft-developer/AF.57A",
+"posted": "",
+"category": "Backend & software engineering",
+"level": "Mid-level / unspecified",
+"region": "Center (unspecified)",
+"first_seen": "2026-11-30"
+},
+{
 "title": "Network Security Engineer",
 "location": "Ashkelon, Israel",
 "department": "Professional Services",
@@ -1581,18 +1604,6 @@
 "category": null,
 "group": "Sales & business development",
 "level": "Lead / manager",
-"region": "Center (unspecified)",
-"first_seen": "2026-11-24"
-},
-{
-"title": "Salesforce Implementer",
-"location": "Center, Israel",
-"department": "Salesforce",
-"url": "https://www.comeet.com/jobs/abra_rnd/15.007/salesforce-implementer/56.075",
-"posted": "",
-"category": null,
-"group": "Sales & business development",
-"level": "Mid-level / unspecified",
 "region": "Center (unspecified)",
 "first_seen": "2026-11-24"
 },
@@ -2322,18 +2333,6 @@
 "first_seen": "2026-11-24"
 },
 {
-"title": "Sales Development Representative - Tel Aviv",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Sales",
-"url": "https://www.comeet.com/jobs/agora/08.007/sales-development-representative-tel-aviv/96.07C",
-"posted": "",
-"category": null,
-"group": "Sales & business development",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-24"
-},
-{
 "title": "Senior Brand & Motion Designer",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Marketing",
@@ -3052,17 +3051,6 @@
 "url": "https://www.comeet.com/jobs/akeyless/27.006/senior-devops-engineer/07.76F",
 "posted": "",
 "category": "DevOps, cloud & SRE",
-"level": "Senior",
-"region": "Ramat Gan / Givatayim / Bnei Brak",
-"first_seen": "2026-11-26"
-},
-{
-"title": "Senior Software Engineer",
-"location": "Ramat Gan, Israel",
-"department": "Engineering",
-"url": "https://www.comeet.com/jobs/akeyless/27.006/senior-software-engineer/38.158",
-"posted": "",
-"category": "Backend & software engineering",
 "level": "Senior",
 "region": "Ramat Gan / Givatayim / Bnei Brak",
 "first_seen": "2026-11-26"
@@ -5281,17 +5269,6 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Senior Business Intelligence Developer",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Technology Operations",
-"url": "https://www.comeet.com/jobs/biocatch/03.00E/senior-business-intelligence-developer/DB.275",
-"posted": "",
-"category": "Backend & software engineering",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior DevOps Infra Engineer",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Technology Operations",
@@ -5324,6 +5301,17 @@
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
 "first_seen": "2026-11-24"
+},
+{
+"title": "Software Architect",
+"location": "Tel Aviv-Yafo, Israel",
+"department": "R&D",
+"url": "https://www.comeet.com/jobs/biocatch/03.00E/software-architect/BF.577",
+"posted": "",
+"category": "Backend & software engineering",
+"level": "Senior",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
 },
 {
 "title": "Software Engineer - Web SDK",
@@ -7061,17 +7049,6 @@
 "url": "https://www.comeet.com/jobs/classiq/F7.008/ai-developer-builder/F2.072",
 "posted": "",
 "category": "Data & AI",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Group Product Manager",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Product & R&D",
-"url": "https://www.comeet.com/jobs/classiq/F7.008/group-product-manager/1B.278",
-"posted": "",
-"category": "Technical product",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
@@ -9172,17 +9149,6 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Senior Product Security Engineer",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Security",
-"url": "https://www.comeet.com/jobs/cyera/17.008/senior-product-security-engineer/8D.378",
-"posted": "",
-"category": "Security: application & product",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior QA Automation Engineer - Platform",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "R&D",
@@ -10511,17 +10477,6 @@
 "level": "Lead / manager",
 "region": "Ramat Gan / Givatayim / Bnei Brak",
 "first_seen": "2026-11-24"
-},
-{
-"title": "Senior Agentic AI Engineer (AWS/DevOps)",
-"location": "Ramat Gan, Israel",
-"department": "R&D",
-"url": "https://www.comeet.com/jobs/directeam/29.008/senior-agentic-ai-engineer-aws-devops/17.07E",
-"posted": "",
-"category": "Data & AI",
-"level": "Senior",
-"region": "Ramat Gan / Givatayim / Bnei Brak",
-"first_seen": "2026-11-23"
 }
 ],
 "last_ok": "2026-11-30"
@@ -11261,6 +11216,18 @@
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
 "first_seen": "2026-11-24"
+},
+{
+"title": "PMI Manager",
+"location": "Tel Aviv, Israel",
+"department": "Consulting",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/pmi-manager/3F.571",
+"posted": "",
+"category": null,
+"group": "Other",
+"level": "Lead / manager",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
 },
 {
 "title": "Product Manager- R&D and Innovation Center",
@@ -12010,7 +11977,7 @@
 "jobs": [
 {
 "title": "AI Platform Software Engineer",
-"location": "Tel Aviv",
+"location": "Tel Aviv, Israel",
 "department": "R&D",
 "url": "https://www.comeet.com/jobs/drivenets/72.006/ai-platform-software-engineer/AA.B6C",
 "posted": "",
@@ -12224,7 +12191,7 @@
 },
 {
 "title": "Product Manager, Network Domain",
-"location": "Tel Aviv",
+"location": "Tel Aviv, Israel",
 "department": "Network Automation",
 "url": "https://www.comeet.com/jobs/drivenets/72.006/product-manager-network-domain/90.57A",
 "posted": "",
@@ -12232,6 +12199,18 @@
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
+},
+{
+"title": "Program Manager",
+"location": "Tel Aviv, Israel",
+"department": "Network Automation",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/program-manager/FE.572",
+"posted": "",
+"category": null,
+"group": "Other",
+"level": "Mid-level / unspecified",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
 },
 {
 "title": "QA / E2E engineer",
@@ -12291,7 +12270,7 @@
 },
 {
 "title": "Senior Backend Developer /Tech Lead",
-"location": "Tel Aviv",
+"location": "Tel Aviv, Israel",
 "department": "R&D",
 "url": "https://www.comeet.com/jobs/drivenets/72.006/senior-backend-developer-tech-lead/81.369",
 "posted": "",
@@ -12436,7 +12415,7 @@
 },
 {
 "title": "System Architect",
-"location": "Tel Aviv",
+"location": "Tel Aviv, Israel",
 "department": "System Architecture",
 "url": "https://www.comeet.com/jobs/drivenets/72.006/system-architect/CA.B64",
 "posted": "",
@@ -14138,6 +14117,18 @@
 "first_seen": "2026-11-24"
 },
 {
+"title": "Knowledge and Training Specialist",
+"location": "Tel Aviv-Yafo, Israel",
+"department": "Customer Journey",
+"url": "https://www.comeet.com/jobs/fiverr/60.002/knowledge-and-training-specialist/7E.275",
+"posted": "",
+"category": null,
+"group": "Other",
+"level": "Mid-level / unspecified",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
+},
+{
 "title": "Operation Manager, Content Moderation",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Customer Journey",
@@ -15168,18 +15159,6 @@
 "level": "Mid-level / unspecified",
 "region": "Petah Tikva",
 "first_seen": "2026-11-25"
-},
-{
-"title": "Fraud Analyst - Student position",
-"location": "Petah-Tikva, Israel",
-"department": "Payments & Fraud",
-"url": "https://www.comeet.com/jobs/global-e/62.002/fraud-analyst-student-position/9E.576",
-"posted": "",
-"category": null,
-"group": "Other",
-"level": "Student / intern",
-"region": "Petah Tikva",
-"first_seen": "2026-11-30"
 },
 {
 "title": "Legal Counsel",
@@ -17274,17 +17253,6 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Senior Devops Engineer",
-"location": "Herzliya, Israel",
-"department": "R&D",
-"url": "https://www.comeet.com/jobs/infinidat/D6.003/senior-devops-engineer/5F.C60",
-"posted": "",
-"category": "DevOps, cloud & SRE",
-"level": "Senior",
-"region": "Herzliya",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior DevSecOps Engineer",
 "location": "Herzliya, Israel",
 "department": "Applications & Infrastructure",
@@ -18665,13 +18633,13 @@
 },
 {
 "title": "Senior Product Manager- B2C",
-"location": "Airport, Israel",
+"location": "Tel Aviv-Yafo, Israel",
 "department": "Product Management",
 "url": "https://www.comeet.com/jobs/joinattil/38.00A/senior-product-manager-b2c/BF.F66",
 "posted": "",
 "category": "Technical product",
 "level": "Senior",
-"region": "Airport City / Or Yehuda / Lod / Modi'in",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 }
 ],
@@ -21392,18 +21360,6 @@
 "first_seen": "2026-11-24"
 },
 {
-"title": "Robot Teleoperator",
-"location": "Herzliya, Israel",
-"department": "AI",
-"url": "https://www.comeet.com/jobs/mentee_robotics/6A.002/robot-teleoperator/08.573",
-"posted": "",
-"category": null,
-"group": "Manufacturing & production",
-"level": "Mid-level / unspecified",
-"region": "Herzliya",
-"first_seen": "2026-11-24"
-},
-{
 "title": "Senior Backend Engineer",
 "location": "Herzliya, Israel",
 "department": "Software",
@@ -22757,22 +22713,21 @@
 "first_seen": "2026-11-24"
 },
 {
+"title": "Director of Product",
+"location": "Ramat Gan, Israel",
+"department": "Product Management",
+"url": "https://www.comeet.com/jobs/navina/E6.00C/director-of-product/DC.378",
+"posted": "",
+"category": "Backend & software engineering",
+"level": "Lead / manager",
+"region": "Ramat Gan / Givatayim / Bnei Brak",
+"first_seen": "2026-11-30"
+},
+{
 "title": "Medical Manager",
 "location": "Ramat Gan, Israel",
 "department": "Medical",
 "url": "https://www.comeet.com/jobs/navina/E6.00C/medical-manager/05.475",
-"posted": "",
-"category": null,
-"group": "Other",
-"level": "Lead / manager",
-"region": "Ramat Gan / Givatayim / Bnei Brak",
-"first_seen": "2026-11-24"
-},
-{
-"title": "Product Group Lead",
-"location": "Ramat Gan, Israel",
-"department": "Product Management",
-"url": "https://www.comeet.com/jobs/navina/E6.00C/product-group-lead/DC.378",
 "posted": "",
 "category": null,
 "group": "Other",
@@ -26286,15 +26241,15 @@
 "searched": "",
 "jobs": [
 {
-"title": "Backend Team Leader – Core Infrastructure & Integrations",
+"title": "Backend Tech Lead – Core Infrastructure & Integrations",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Engineering",
-"url": "https://www.comeet.com/jobs/plainid/C4.00C/backend-team-leader-core-infrastructure-integrations/5F.47D",
+"url": "https://www.comeet.com/jobs/plainid/C4.00C/backend-tech-lead-core-infrastructure-integrations/5F.47D",
 "posted": "",
 "category": "Backend & software engineering",
 "level": "Lead / manager",
 "region": "Tel Aviv",
-"first_seen": "2026-11-23"
+"first_seen": "2026-11-30"
 },
 {
 "title": "Pre-Sales Engineer - EMEA",
@@ -26588,15 +26543,15 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "VLSI Verification Engineer",
+"title": "Verification Engineer",
 "location": "Haifa, Israel",
 "department": "R&D",
-"url": "https://www.comeet.com/jobs/proteantecs/D5.00E/vlsi-verification-engineer/DF.074",
+"url": "https://www.comeet.com/jobs/proteantecs/D5.00E/verification-engineer/DF.074",
 "posted": "",
 "category": "Chip design & silicon",
 "level": "Mid-level / unspecified",
 "region": "Haifa",
-"first_seen": "2026-11-23"
+"first_seen": "2026-11-30"
 }
 ],
 "last_ok": "2026-11-30"
@@ -28906,17 +28861,6 @@
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
-},
-{
-"title": "Senior Backend Engineer",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Engineering",
-"url": "https://www.comeet.com/jobs/saymine/39.003/senior-backend-engineer/FC.757",
-"posted": "",
-"category": "Backend & software engineering",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
 }
 ],
 "last_ok": "2026-11-30"
@@ -29370,6 +29314,17 @@
 "error": null,
 "searched": "",
 "jobs": [
+{
+"title": "AI and Data Partnerships Manager",
+"location": "Ra'anana, Israel",
+"department": "Business Developement",
+"url": "https://www.comeet.com/jobs/seekingalpha/46.006/ai-and-data-partnerships-manager/7F.57B",
+"posted": "",
+"category": "Data & AI",
+"level": "Lead / manager",
+"region": "Ra'anana / Kfar Saba / Hod Hasharon",
+"first_seen": "2026-11-30"
+},
 {
 "title": "Head of Conversion & Retention",
 "location": "Ra'anana, Israel",
@@ -31803,14 +31758,14 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Office Manger",
+"title": "Office Manager",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "HR",
-"url": "https://www.comeet.com/jobs/superplay/28.003/office-manger/6E.578",
+"url": "https://www.comeet.com/jobs/superplay/28.003/office-manager/6E.578",
 "posted": "",
 "category": null,
 "group": "Admin & office",
-"level": "Mid-level / unspecified",
+"level": "Lead / manager",
 "region": "Tel Aviv",
 "first_seen": "2026-11-30"
 },
@@ -33822,6 +33777,17 @@
 "searched": "",
 "jobs": [
 {
+"title": "Full Stack Engineer",
+"location": "Tel Aviv-Yafo, Israel",
+"department": "Engineering",
+"url": "https://www.comeet.com/jobs/venasecurity/89.00B/full-stack-engineer/AF.57D",
+"posted": "",
+"category": "Frontend & full stack",
+"level": "Mid-level / unspecified",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
+},
+{
 "title": "Security Research Manager",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Research",
@@ -34478,17 +34444,6 @@
 "searched": "",
 "jobs": [
 {
-"title": "AI Solutions Manager (Pharma)",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "AI Solutions",
-"url": "https://www.comeet.com/jobs/vi/B1.002/ai-solutions-manager-pharma/F6.377",
-"posted": "",
-"category": "Data & AI",
-"level": "Lead / manager",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior AI engineer",
 "location": "Tel Aviv-Yafo, Israel",
 "department": "Data Web",
@@ -34664,17 +34619,6 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Senior Cyber Security Engineer",
-"location": "Modi'in, Israel",
-"department": "IT",
-"url": "https://www.comeet.com/jobs/vpgsensors/C8.009/senior-cyber-security-engineer/88.47F",
-"posted": "",
-"category": "Security: network, cloud & SOC",
-"level": "Senior",
-"region": "Airport City / Or Yehuda / Lod / Modi'in",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior Quality Assurance Manager",
 "location": "Holon, Israel",
 "department": "QA",
@@ -34718,6 +34662,18 @@
 "level": "Mid-level / unspecified",
 "region": "Rishon / Holon / Bat Yam",
 "first_seen": "2026-11-24"
+},
+{
+"title": "מנהל/ת רכש קטגוריה",
+"location": "Modi'in, Israel",
+"department": "Operations",
+"url": "https://www.comeet.com/jobs/vpgsensors/C8.009/job/AE.478",
+"posted": "",
+"category": null,
+"group": "Operations, logistics & supply chain",
+"level": "Mid-level / unspecified",
+"region": "Airport City / Or Yehuda / Lod / Modi'in",
+"first_seen": "2026-11-30"
 },
 {
 "title": "מפעיל/ת מכונה",
@@ -36877,17 +36833,6 @@
 "first_seen": "2026-11-26"
 },
 {
-"title": "Senior Security Researcher",
-"location": "Tel Aviv, Israel",
-"department": "Cyber Research",
-"url": "https://www.axonius.com/company/careers/open-jobs?gh_jid=7809799003",
-"posted": "2026-07-21",
-"category": "Security: research & offensive",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
 "title": "Senior Technical Account Manager",
 "location": "Tel Aviv, Israel",
 "department": "Technical Account Management",
@@ -37226,8 +37171,8 @@
 "title": "DevOps Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "DevOps & SRE",
-"url": "https://www.catonetworks.com/careers/careers-post/5042127101?gh_jid=5042127101",
-"posted": "2026-11-25",
+"url": "https://www.catonetworks.com/careers/careers-post/5041536101?gh_jid=5041536101",
+"posted": "2026-11-19",
 "category": "DevOps, cloud & SRE",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -37237,8 +37182,8 @@
 "title": "DevOps Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "DevOps & SRE",
-"url": "https://www.catonetworks.com/careers/careers-post/5041536101?gh_jid=5041536101",
-"posted": "2026-11-19",
+"url": "https://www.catonetworks.com/careers/careers-post/5042127101?gh_jid=5042127101",
+"posted": "2026-11-25",
 "category": "DevOps, cloud & SRE",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -37517,8 +37462,19 @@
 "title": "Software Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "Engineering - SSE",
-"url": "https://www.catonetworks.com/careers/careers-post/5030362101?gh_jid=5030362101",
-"posted": "2026-11-10",
+"url": "https://www.catonetworks.com/careers/careers-post/5036503101?gh_jid=5036503101",
+"posted": "2026-11-17",
+"category": "Backend & software engineering",
+"level": "Mid-level / unspecified",
+"region": "Tel Aviv",
+"first_seen": "2026-11-23"
+},
+{
+"title": "Software Engineer",
+"location": "Tel Aviv District, Israel",
+"department": "Engineering - Networking",
+"url": "https://www.catonetworks.com/careers/careers-post/5024653101?gh_jid=5024653101",
+"posted": "2026-11-03",
 "category": "Backend & software engineering",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -37539,19 +37495,8 @@
 "title": "Software Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "Engineering - SSE",
-"url": "https://www.catonetworks.com/careers/careers-post/5036503101?gh_jid=5036503101",
-"posted": "2026-11-17",
-"category": "Backend & software engineering",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Software Engineer",
-"location": "Tel Aviv District, Israel",
-"department": "Engineering - Networking",
-"url": "https://www.catonetworks.com/careers/careers-post/5024653101?gh_jid=5024653101",
-"posted": "2026-11-03",
+"url": "https://www.catonetworks.com/careers/careers-post/5030362101?gh_jid=5030362101",
+"posted": "2026-11-10",
 "category": "Backend & software engineering",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -38132,8 +38077,8 @@
 "title": "Senior Product Manager",
 "location": "Tel Aviv, Israel",
 "department": "Advertiser Product Management",
-"url": "https://www.taboola.com/careers/job/8273430?gh_jid=8273430",
-"posted": "2026-10-14",
+"url": "https://www.taboola.com/careers/job/8278521?gh_jid=8278521",
+"posted": "2026-10-19",
 "category": "Technical product",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -38143,8 +38088,8 @@
 "title": "Senior Product Manager",
 "location": "Tel Aviv, Israel",
 "department": "Advertiser Product Management",
-"url": "https://www.taboola.com/careers/job/8278521?gh_jid=8278521",
-"posted": "2026-10-19",
+"url": "https://www.taboola.com/careers/job/8273430?gh_jid=8273430",
+"posted": "2026-10-14",
 "category": "Technical product",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -38370,17 +38315,6 @@
 "searched": "",
 "jobs": [
 {
-"title": "Prompt Engineer - Deals & Forecast",
-"location": "Tel Aviv",
-"department": "Engineering",
-"url": "https://job-boards.greenhouse.io/gongio/jobs/4717015006",
-"posted": "2026-10-04",
-"category": "Data & AI",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-24"
-},
-{
 "title": "Senior Backend Engineer - AI Framework (Python)",
 "location": "Tel Aviv",
 "department": "Engineering",
@@ -38532,18 +38466,6 @@
 "level": "Lead / manager",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
-},
-{
-"title": "Mid-Market Sales Specialist",
-"location": "Herzliya, Tel Aviv District, Israel",
-"department": "GTM EMEA",
-"url": "https://www.payoneer.com/careers/position/8392384/?gh_jid=8392384",
-"posted": "2026-11-17",
-"category": null,
-"group": "Sales & business development",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-24"
 },
 {
 "title": "Principal Product Manager - AI Agent Platform",
@@ -39922,6 +39844,18 @@
 "error": null,
 "searched": "",
 "jobs": [
+{
+"title": "Field Engineer",
+"location": "Israel",
+"department": "Field Services",
+"url": "https://www.augury.com/careers/8965192002?gh_jid=8965192002",
+"posted": "2026-11-30",
+"category": null,
+"group": "Other",
+"level": "Mid-level / unspecified",
+"region": "Israel (other / unspecified)",
+"first_seen": "2026-11-30"
+},
 {
 "title": "Hardware Validation & Automation Student",
 "location": "Haifa",
@@ -47360,6 +47294,17 @@
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
+},
+{
+"title": "Senior DevOps Engineer",
+"location": "Tel Aviv, Israel (ZIL87)",
+"department": "",
+"url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Tel-Aviv-Israel-ZIL87/Senior-DevOps-Engineer_R71252-1",
+"posted": "2026-11-30",
+"category": "DevOps, cloud & SRE",
+"level": "Senior",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
 }
 ],
 "last_ok": "2026-11-30"
@@ -47970,6 +47915,18 @@
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-25"
+},
+{
+"title": "Senior Counsel, Product & Data",
+"location": "Tel Aviv Office",
+"department": "Corporate Functions",
+"url": "https://jobs.ashbyhq.com/chainalysis-careers/a03a2bd1-5bb6-4d53-9f11-630219d2c031",
+"posted": "2026-11-30",
+"category": null,
+"group": "Legal & compliance",
+"level": "Senior",
+"region": "Tel Aviv",
+"first_seen": "2026-11-30"
 }
 ],
 "last_ok": "2026-11-30"
@@ -49460,17 +49417,6 @@
 "jobs": [
 {
 "title": "DFT Engineer",
-"location": "Haifa District, Israel",
-"department": "DFT",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749766005",
-"posted": "2026-11-01",
-"category": "Chip design & silicon",
-"level": "Mid-level / unspecified",
-"region": "Haifa",
-"first_seen": "2026-11-23"
-},
-{
-"title": "DFT Engineer",
 "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
 "department": "DFT",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649842005",
@@ -49478,6 +49424,17 @@
 "category": "Chip design & silicon",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
+"first_seen": "2026-11-23"
+},
+{
+"title": "DFT Engineer",
+"location": "Haifa District, Israel",
+"department": "DFT",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749766005",
+"posted": "2026-11-01",
+"category": "Chip design & silicon",
+"level": "Mid-level / unspecified",
+"region": "Haifa",
 "first_seen": "2026-11-23"
 },
 {
@@ -49714,17 +49671,6 @@
 },
 {
 "title": "Staff DFT Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "DFT",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4703792005",
-"posted": "2026-06-08",
-"category": "Chip design & silicon",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Staff DFT Engineer",
 "location": "Haifa District, Israel",
 "department": "DFT",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749767005",
@@ -49732,6 +49678,17 @@
 "category": "Chip design & silicon",
 "level": "Senior",
 "region": "Haifa",
+"first_seen": "2026-11-23"
+},
+{
+"title": "Staff DFT Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "DFT",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4703792005",
+"posted": "2026-06-08",
+"category": "Chip design & silicon",
+"level": "Senior",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 },
 {
@@ -49758,17 +49715,6 @@
 },
 {
 "title": "Staff / Principal ASIC Design Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "ASIC Engineering",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
-"posted": "2026-07-16",
-"category": "Chip design & silicon",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Staff / Principal ASIC Design Engineer",
 "location": "Haifa District, Israel",
 "department": "ASIC Engineering",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749765005",
@@ -49776,6 +49722,17 @@
 "category": "Chip design & silicon",
 "level": "Senior",
 "region": "Haifa",
+"first_seen": "2026-11-23"
+},
+{
+"title": "Staff / Principal ASIC Design Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "ASIC Engineering",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
+"posted": "2026-07-16",
+"category": "Chip design & silicon",
+"level": "Senior",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 },
 {
@@ -51015,17 +50972,6 @@
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
-},
-{
-"title": "Senior Solutions Architect",
-"location": "Tel Aviv",
-"department": "Solutions Architecture, Growth EMEA",
-"url": "https://www.mongodb.com/careers/job/?gh_jid=8419294",
-"posted": "2026-11-27",
-"category": "Technical sales & solutions",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
 }
 ],
 "last_ok": "2026-11-30"
@@ -51142,18 +51088,6 @@
 "department": "Infrastructure",
 "url": "https://careers.nebius.com/?gh_jid=4784189101",
 "posted": "2026-03-04",
-"category": null,
-"group": "Manufacturing & production",
-"level": "Mid-level / unspecified",
-"region": "Israel (other / unspecified)",
-"first_seen": "2026-11-24"
-},
-{
-"title": "Data Center IT Technician - Masmiya",
-"location": "Israel",
-"department": "Infrastructure",
-"url": "https://careers.nebius.com/?gh_jid=4784151101",
-"posted": "2026-03-05",
 "category": null,
 "group": "Manufacturing & production",
 "level": "Mid-level / unspecified",
@@ -55320,6 +55254,17 @@
 "first_seen": "2026-11-24"
 },
 {
+"title": "Manufacturing Engineering Team Leader - AME",
+"location": "Rehovot",
+"department": "",
+"url": "https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Rehovot/Manufacturing-Engineering-Team-Leader---AME_R4050075-1",
+"posted": "2026-11-30",
+"category": "Backend & software engineering",
+"level": "Lead / manager",
+"region": "Rehovot / Ness Ziona / Yavne",
+"first_seen": "2026-11-30"
+},
+{
 "title": "Senior Process Engineer",
 "location": "Rehovot",
 "department": "",
@@ -55534,6 +55479,18 @@
 "error": null,
 "searched": "",
 "jobs": [
+{
+"title": "Marketing Operations & Business Support Coordinator",
+"location": "Kibbutz Shefayim, Center District, Israel",
+"department": "",
+"url": "https://jj.wd5.myworkdayjobs.com/en-US/JJ/job/Kibbutz-Shefayim-Center-District-Israel/Marketing-Operations---Business-Support-Coordinator_R-113252",
+"posted": "2026-11-30",
+"category": null,
+"group": "Marketing & communications",
+"level": "Mid-level / unspecified",
+"region": "Center (unspecified)",
+"first_seen": "2026-11-30"
+},
 {
 "title": "NPD Quality Engineer",
 "location": "Yokneam, Haifa District, Israel",
@@ -56026,17 +55983,6 @@
 "posted": "",
 "category": "Mechanical & manufacturing",
 "level": "Senior",
-"region": "Yokneam / Caesarea / North",
-"first_seen": "2026-11-24"
-},
-{
-"title": "Manufacturing Quality Engineer - temporary position (1-year contract)",
-"location": "Yoqneam Illit, North, Israel",
-"department": "",
-"url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Yoqneam-Illit-North-Israel/Senior-Manufacturing-Quality-Engineer---temporary-position--1-year-contract-_R79321-1",
-"posted": "2026-11-30",
-"category": "Mechanical & manufacturing",
-"level": "Mid-level / unspecified",
 "region": "Yokneam / Caesarea / North",
 "first_seen": "2026-11-24"
 },
@@ -56853,7 +56799,7 @@
 "last_ok": "2026-11-30"
 },
 "NielsenIQ": {
-"checked": "2026-11-25",
+"checked": "2026-11-30",
 "error": null,
 "searched": "",
 "jobs": [
@@ -56891,7 +56837,7 @@
 "first_seen": "2026-11-24"
 }
 ],
-"last_ok": "2026-11-25"
+"last_ok": "2026-11-30"
 },
 "Philips": {
 "checked": "2026-11-30",
@@ -57506,7 +57452,7 @@
 "location": "Israel - Tel Aviv",
 "department": "",
 "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Israel---Tel-Aviv/Brand-Manager-Oncology_31167972",
-"posted": "2026-11-26",
+"posted": "2026-11-30",
 "category": null,
 "group": "Marketing & communications",
 "level": "Lead / manager",
@@ -58377,18 +58323,6 @@
 "error": null,
 "searched": "",
 "jobs": [
-{
-"title": "Office Manager/Senior Administrative Assistant",
-"location": "Rehovot, Israel",
-"department": "",
-"url": "https://danaher.wd1.myworkdayjobs.com/en-US/DanaherJobs/job/Rehovot-Israel/Office-Manager-Senior-Administrative-Assistant_R1318321",
-"posted": "2026-11-03",
-"category": null,
-"group": "Admin & office",
-"level": "Lead / manager",
-"region": "Rehovot / Ness Ziona / Yavne",
-"first_seen": "2026-11-24"
-},
 {
 "title": "Senior Director, Global Cyber Detection & Response",
 "location": "ISR   Remote",
@@ -60651,8 +60585,8 @@
 "title": "Fullstack Engineer",
 "location": "Tel Aviv",
 "department": "304 Engineering",
-"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004",
-"posted": "2026-09-16",
+"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004",
+"posted": "2026-10-12",
 "category": "Frontend & full stack",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -60662,8 +60596,8 @@
 "title": "Fullstack Engineer",
 "location": "Tel Aviv",
 "department": "304 Engineering",
-"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004",
-"posted": "2026-10-12",
+"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004",
+"posted": "2026-09-16",
 "category": "Frontend & full stack",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",

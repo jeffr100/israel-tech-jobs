@@ -1,6 +1,215 @@
 [
 {
 "date": "2026-11-30",
+"added": 18,
+"removed": 22,
+"added_jobs": [
+{
+"company": "A Security",
+"title": "Head of Customer Success",
+"url": "https://www.comeet.com/jobs/a_security/EA.007/head-of-customer-success/9F.578"
+},
+{
+"company": "abra",
+"title": "Mulesoft Developer",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/mulesoft-developer/AF.57A"
+},
+{
+"company": "Augury",
+"title": "Field Engineer",
+"url": "https://www.augury.com/careers/8965192002?gh_jid=8965192002"
+},
+{
+"company": "BioCatch",
+"title": "Software Architect",
+"url": "https://www.comeet.com/jobs/biocatch/03.00E/software-architect/BF.577"
+},
+{
+"company": "Chainalysis",
+"title": "Senior Counsel, Product & Data",
+"url": "https://jobs.ashbyhq.com/chainalysis-careers/a03a2bd1-5bb6-4d53-9f11-630219d2c031"
+},
+{
+"company": "Deloitte",
+"title": "PMI Manager",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/pmi-manager/3F.571"
+},
+{
+"company": "DRIVENETS",
+"title": "Program Manager",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/program-manager/FE.572"
+},
+{
+"company": "Fiverr",
+"title": "Knowledge and Training Specialist",
+"url": "https://www.comeet.com/jobs/fiverr/60.002/knowledge-and-training-specialist/7E.275"
+},
+{
+"company": "GE HealthCare",
+"title": "Manufacturing Engineering Team Leader - AME",
+"url": "https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Rehovot/Manufacturing-Engineering-Team-Leader---AME_R4050075-1"
+},
+{
+"company": "Johnson & Johnson (Biosense Webster)",
+"title": "Marketing Operations & Business Support Coordinator",
+"url": "https://jj.wd5.myworkdayjobs.com/en-US/JJ/job/Kibbutz-Shefayim-Center-District-Israel/Marketing-Operations---Business-Support-Coordinator_R-113252"
+},
+{
+"company": "Motorola Solutions",
+"title": "Senior DevOps Engineer",
+"url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Tel-Aviv-Israel-ZIL87/Senior-DevOps-Engineer_R71252-1"
+},
+{
+"company": "Nagomi Security",
+"title": "Full Stack Engineer",
+"url": "https://www.comeet.com/jobs/venasecurity/89.00B/full-stack-engineer/AF.57D"
+},
+{
+"company": "Navina",
+"title": "Director of Product",
+"url": "https://www.comeet.com/jobs/navina/E6.00C/director-of-product/DC.378"
+},
+{
+"company": "PlainID",
+"title": "Backend Tech Lead – Core Infrastructure & Integrations",
+"url": "https://www.comeet.com/jobs/plainid/C4.00C/backend-tech-lead-core-infrastructure-integrations/5F.47D"
+},
+{
+"company": "proteanTecs",
+"title": "Verification Engineer",
+"url": "https://www.comeet.com/jobs/proteantecs/D5.00E/verification-engineer/DF.074"
+},
+{
+"company": "Seeking Alpha",
+"title": "AI and Data Partnerships Manager",
+"url": "https://www.comeet.com/jobs/seekingalpha/46.006/ai-and-data-partnerships-manager/7F.57B"
+},
+{
+"company": "SuperPlay",
+"title": "Office Manager",
+"url": "https://www.comeet.com/jobs/superplay/28.003/office-manager/6E.578"
+},
+{
+"company": "Vishay Precision Group",
+"title": "מנהל/ת רכש קטגוריה",
+"url": "https://www.comeet.com/jobs/vpgsensors/C8.009/job/AE.478"
+}
+],
+"removed_jobs": [
+{
+"company": "Agora",
+"title": "Sales Development Representative - Tel Aviv",
+"url": "https://www.comeet.com/jobs/agora/08.007/sales-development-representative-tel-aviv/96.07C"
+},
+{
+"company": "Akeyless",
+"title": "Senior Software Engineer",
+"url": "https://www.comeet.com/jobs/akeyless/27.006/senior-software-engineer/38.158"
+},
+{
+"company": "Axonius",
+"title": "Senior Security Researcher",
+"url": "https://www.axonius.com/company/careers/open-jobs?gh_jid=7809799003"
+},
+{
+"company": "BioCatch",
+"title": "Senior Business Intelligence Developer",
+"url": "https://www.comeet.com/jobs/biocatch/03.00E/senior-business-intelligence-developer/DB.275"
+},
+{
+"company": "Classiq",
+"title": "Group Product Manager",
+"url": "https://www.comeet.com/jobs/classiq/F7.008/group-product-manager/1B.278"
+},
+{
+"company": "Cyera",
+"title": "Senior Product Security Engineer",
+"url": "https://www.comeet.com/jobs/cyera/17.008/senior-product-security-engineer/8D.378"
+},
+{
+"company": "Danaher",
+"title": "Office Manager/Senior Administrative Assistant",
+"url": "https://danaher.wd1.myworkdayjobs.com/en-US/DanaherJobs/job/Rehovot-Israel/Office-Manager-Senior-Administrative-Assistant_R1318321"
+},
+{
+"company": "Directeam",
+"title": "Senior Agentic AI Engineer (AWS/DevOps)",
+"url": "https://www.comeet.com/jobs/directeam/29.008/senior-agentic-ai-engineer-aws-devops/17.07E"
+},
+{
+"company": "Global-e",
+"title": "Fraud Analyst - Student position",
+"url": "https://www.comeet.com/jobs/global-e/62.002/fraud-analyst-student-position/9E.576"
+},
+{
+"company": "Gong",
+"title": "Prompt Engineer - Deals & Forecast",
+"url": "https://job-boards.greenhouse.io/gongio/jobs/4717015006"
+},
+{
+"company": "INFINIDAT",
+"title": "Senior Devops Engineer",
+"url": "https://www.comeet.com/jobs/infinidat/D6.003/senior-devops-engineer/5F.C60"
+},
+{
+"company": "Medtronic",
+"title": "Manufacturing Quality Engineer - temporary position (1-year contract)",
+"url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Yoqneam-Illit-North-Israel/Senior-Manufacturing-Quality-Engineer---temporary-position--1-year-contract-_R79321-1"
+},
+{
+"company": "Mentee Robotics",
+"title": "Robot Teleoperator",
+"url": "https://www.comeet.com/jobs/mentee_robotics/6A.002/robot-teleoperator/08.573"
+},
+{
+"company": "Mine",
+"title": "Senior Backend Engineer",
+"url": "https://www.comeet.com/jobs/saymine/39.003/senior-backend-engineer/FC.757"
+},
+{
+"company": "Navina",
+"title": "Product Group Lead",
+"url": "https://www.comeet.com/jobs/navina/E6.00C/product-group-lead/DC.378"
+},
+{
+"company": "Nebius",
+"title": "Data Center IT Technician - Masmiya",
+"url": "https://careers.nebius.com/?gh_jid=4784151101"
+},
+{
+"company": "Payoneer",
+"title": "Mid-Market Sales Specialist",
+"url": "https://www.payoneer.com/careers/position/8392384/?gh_jid=8392384"
+},
+{
+"company": "PlainID",
+"title": "Backend Team Leader – Core Infrastructure & Integrations",
+"url": "https://www.comeet.com/jobs/plainid/C4.00C/backend-team-leader-core-infrastructure-integrations/5F.47D"
+},
+{
+"company": "proteanTecs",
+"title": "VLSI Verification Engineer",
+"url": "https://www.comeet.com/jobs/proteantecs/D5.00E/vlsi-verification-engineer/DF.074"
+},
+{
+"company": "SuperPlay",
+"title": "Office Manger",
+"url": "https://www.comeet.com/jobs/superplay/28.003/office-manger/6E.578"
+},
+{
+"company": "Vi",
+"title": "AI Solutions Manager (Pharma)",
+"url": "https://www.comeet.com/jobs/vi/B1.002/ai-solutions-manager-pharma/F6.377"
+},
+{
+"company": "Vishay Precision Group",
+"title": "Senior Cyber Security Engineer",
+"url": "https://www.comeet.com/jobs/vpgsensors/C8.009/senior-cyber-security-engineer/88.47F"
+}
+]
+},
+{
+"date": "2026-11-30",
 "added": 120,
 "removed": 154,
 "added_jobs": [

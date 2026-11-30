@@ -1,7 +1,8 @@
-# 70 new tech jobs in Israel today
+# 79 new tech jobs in Israel today
 
 ## abra
 - [Angular Developer](https://www.comeet.com/jobs/abra_rnd/15.007/angular-developer/4F.570) — Jerusalem, Israel
+- [Mulesoft Developer](https://www.comeet.com/jobs/abra_rnd/15.007/mulesoft-developer/AF.57A) — Center, Israel
 
 ## Akeyless
 - [Cloud Security Engineer](https://www.comeet.com/jobs/akeyless/27.006/cloud-security-engineer/AA.57B) — Ramat Gan, Israel
@@ -15,6 +16,9 @@
 
 ## AstraZeneca
 - [Business Unit Director (R&I BUD or Oncology BUD)](https://astrazeneca.wd3.myworkdayjobs.com/en-US/Careers/job/Israel---Kfar-Saba/Business-Unit-Director--R-I-BUD-or-Oncology-BUD-_R-265312-3) — Israel - Kfar Saba
+
+## BioCatch
+- [Software Architect](https://www.comeet.com/jobs/biocatch/03.00E/software-architect/BF.577) — Tel Aviv-Yafo, Israel
 
 ## BIRD Aerosystems
 - [Radar Algorithm Engineer](https://www.comeet.com/jobs/birdaero/97.006/radar-algorithm-engineer/95.D65) — Herzliya, Israel
@@ -49,6 +53,9 @@
 - [Data Scientist Engineer](https://www.comeet.com/jobs/fetcherr/68.006/data-scientist-engineer/4F.57D-9D.50A) — Tel Aviv-Yafo, Israel
 - [ML Engineer](https://www.comeet.com/jobs/fetcherr/68.006/ml-engineer/8F.576) — Netanya, Israel
 - [ML Engineer](https://www.comeet.com/jobs/fetcherr/68.006/ml-engineer/8F.576-9D.50A) — Tel Aviv-Yafo, Israel
+
+## GE HealthCare
+- [Manufacturing Engineering Team Leader - AME](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Rehovot/Manufacturing-Engineering-Team-Leader---AME_R4050075-1) — Rehovot
 
 ## Gini Apps
 - [C++ RT Embedded Engineer](https://www.comeet.com/jobs/gini-apps/66.000/c-rt-embedded-engineer/7F.572) — Hadera, Israel
@@ -89,8 +96,17 @@
 ## Mize
 - [Data Analyst](https://www.comeet.com/jobs/mize/88.000/data-analyst/5F.57A) — Tel Aviv-Yafo, Israel
 
+## Motorola Solutions
+- [Senior DevOps Engineer](https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Tel-Aviv-Israel-ZIL87/Senior-DevOps-Engineer_R71252-1) — Tel Aviv, Israel (ZIL87)
+
+## Nagomi Security
+- [Full Stack Engineer](https://www.comeet.com/jobs/venasecurity/89.00B/full-stack-engineer/AF.57D) — Tel Aviv-Yafo, Israel
+
 ## Navan
 - [Staff Full Stack Engineer](https://navan.com/careers/openings?gh_jid=8300972) — Tel-Aviv, Israel
+
+## Navina
+- [Director of Product](https://www.comeet.com/jobs/navina/E6.00C/director-of-product/DC.378) — Ramat Gan, Israel
 
 ## Nexxen
 - [Software Engineer](https://jobs.ashbyhq.com/nexxen/2dad7e83-3074-4034-8cf8-16770e0f2514) — Tel Aviv, Israel
@@ -122,6 +138,12 @@
 ## Paragon
 - [Security Operation Specialist](https://www.comeet.com/jobs/paragon/76.006/security-operation-specialist/8F.57B) — Tel Aviv-Yafo, Israel
 
+## PlainID
+- [Backend Tech Lead – Core Infrastructure & Integrations](https://www.comeet.com/jobs/plainid/C4.00C/backend-tech-lead-core-infrastructure-integrations/5F.47D) — Tel Aviv-Yafo, Israel
+
+## proteanTecs
+- [Verification Engineer](https://www.comeet.com/jobs/proteantecs/D5.00E/verification-engineer/DF.074) — Haifa, Israel
+
 ## Quantum Machines
 - [DevOps Engineer](https://www.comeet.com/jobs/quantummachines/D6.000/devops-engineer/17.575) — Tel Aviv-Yafo, Israel
 - [Logic Design Engineer](https://www.comeet.com/jobs/quantummachines/D6.000/logic-design-engineer/1A.C34) — Tel Aviv-Yafo, Israel
@@ -136,6 +158,9 @@
 
 ## safebreach
 - [Red Team Developer](https://job-boards.greenhouse.io/safebreach/jobs/4525471009) — Israel
+
+## Seeking Alpha
+- [AI and Data Partnerships Manager](https://www.comeet.com/jobs/seekingalpha/46.006/ai-and-data-partnerships-manager/7F.57B) — Ra'anana, Israel
 
 ## SENAI
 - [QA Engineer](https://www.comeet.com/jobs/senai/CA.004/qa-engineer/19.374) — Tel Aviv, Israel

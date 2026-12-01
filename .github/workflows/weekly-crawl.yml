@@ -102,6 +102,7 @@ jobs:
         run: |
           git config user.name "jobs-crawler"
           git config user.email "jobs-crawler@users.noreply.github.com"
+          git rm -q --cached --ignore-unmatch data/site-all.json data/places.json   # rebuilt on every publish
           git add data/
           git diff --cached --quiet || git commit -m "Job crawl $(date -u +%Y-%m-%d)"
           # Someone may have pushed while the crawl ran (a code update, the company finder): catch up and retry.

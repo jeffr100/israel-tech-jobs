@@ -117,7 +117,15 @@ select{width:100%;height:40px;border:1.5px solid var(--line);background:var(--pa
 .job .side{text-align:right;font-size:12.5px;color:var(--mut);white-space:nowrap;padding-top:2px}
 .new{display:inline-block;background:var(--eos);color:#fff;font-weight:700;font-size:11.5px;padding:1px 7px;border-radius:4px;margin-bottom:4px}
 .empty{padding:40px 20px;text-align:center;color:var(--mut)}
-.more{display:block;margin:16px auto 0;height:42px;padding:0 20px;border-radius:999px;border:1.5px solid var(--hem);background:var(--card);color:var(--hem);font-weight:600;cursor:pointer}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:18px 0 0}
+.pager button{min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--hem);color:var(--hem)}
+.pager button[aria-current="page"]{background:var(--hem);border-color:var(--hem);color:#fff;font-weight:600}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{color:var(--mut);padding:0 2px}
+.pager .range{flex-basis:100%;text-align:center;color:var(--mut);font-size:13px;margin-top:4px}
+.co-more{color:var(--mut);font-size:13px;margin:10px 0 0}
+@media (max-width:480px){.pager{gap:4px}.pager button{min-width:34px;height:34px;padding:0 9px}.pager .w{display:none}}
 .more:hover{background:var(--hem);color:#fff}
 
 /* ads */
@@ -310,7 +318,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
     <div class="notice" id="notice" hidden></div>
     <div class="list" id="rows"></div>
     <div class="empty" id="empty" hidden>No jobs match these filters. Try removing a seniority level or job type, or clear all filters.</div>
-    <button class="more" id="more" type="button" hidden>Show more</button>
+    <nav class="pager" id="pager" aria-label="Pages of jobs" hidden></nav>
 
     <section class="wide" id="subscribe">
       <div><h2>Get new jobs in your inbox</h2><p>Choose how often. Each email lists the jobs first seen since the last one, with the ones we couldn't find on LinkedIn or Indeed at the top.</p></div>
@@ -492,7 +500,8 @@ function textMatch(j,q){
       return j.hay.includes(whole?w:' '+w)||j.hay.startsWith(w)||alts(w).some(a=>j.st.includes(' '+a+(whole?' ':'')))})})}
 
 /* ---------- state ---------- */
-let ALL=[],COS=[],shown=60,HAS_COV=false,LATEST='',FIRST='';
+const PER=25;          // jobs per page
+let ALL=[],COS=[],page=1,HAS_COV=false,LATEST='',FIRST='';
 const S={q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
 const ago=d=>{const t=new Date((LATEST||new Date().toISOString().slice(0,10))+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-d);return t.toISOString().slice(0,10)};
 // Posting-date windows, in days before the latest check ("Today" = posted on the day of the check).
@@ -619,10 +628,21 @@ function render(){
   const r=filt();
   $('count').textContent=`${fmt(r.length)} job${r.length===1?'':'s'}`;
   const every=Math.max(5,(C.adsense&&C.adsense.feedEvery)||25);
-  let h='';r.slice(0,shown).forEach((j,i)=>{h+=row(j);if(i===2&&r.length>3)h+=adHTML('top','adfeed');else if((i+1)%every===0&&i+1<Math.min(shown,r.length))h+=adHTML('feed','adfeed')});
+  const pages=Math.max(1,Math.ceil(r.length/PER));page=Math.min(Math.max(1,page),pages);
+  const from=(page-1)*PER,slice=r.slice(from,from+PER);
+  let h='';slice.forEach((j,i)=>{h+=row(j);if(i===2&&slice.length>3)h+=adHTML('top','adfeed');else if((i+1)%every===0&&i+1<slice.length)h+=adHTML('feed','adfeed')});
   $('rows').innerHTML=h;$('rows').hidden=!r.length;
-  $('empty').hidden=r.length>0;$('more').hidden=r.length<=shown;
-  $('more').textContent=`Show more (${fmt(r.length-shown)} left)`;
+  $('empty').hidden=r.length>0;
+  $('pager').hidden=pages<2;
+  if(pages>1){
+    // 1 … 4 5 [6] 7 8 … 40
+    const k=innerWidth<480?1:2,nums=[...new Set([1,page-k,page-1,page,page+1,page+k,pages])].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b);
+    let ph=`<button type="button" data-page="${page-1}"${page===1?' disabled':''} aria-label="Previous page">‹<span class="w"> Previous</span></button>`,last=0;
+    for(const n of nums){if(n-last>1)ph+='<span class="gap">…</span>';ph+=`<button type="button" data-page="${n}"${n===page?' aria-current="page"':''}>${fmt(n)}</button>`;last=n}
+    ph+=`<button type="button" data-page="${page+1}"${page===pages?' disabled':''} aria-label="Next page"><span class="w">Next </span>›</button>`;
+    ph+=`<span class="range">${slice.length===1?'Job '+fmt(from+1):`Jobs ${fmt(from+1)}–${fmt(from+slice.length)}`} of ${fmt(r.length)}</span>`;
+    $('pager').innerHTML=ph;
+  }
   if(S.onlyHere&&!HAS_COV){$('notice').hidden=false;$('notice').innerHTML='<b>The LinkedIn/Indeed check hasn\'t run yet</b>, so every job is still shown. It turns on once the crawler has searched LinkedIn and Indeed for these jobs — set <code>JOBSEARCH_PROVIDER</code> to <code>jobspy</code> (free) or to a paid job-search API, as described in the README.'}
   else $('notice').hidden=true;
   for(const b of document.querySelectorAll('[data-lv]'))b.setAttribute('aria-pressed',S.levels.has(b.dataset.lv));
@@ -633,16 +653,18 @@ function renderCos(){
   const q=$('cq').value.toLowerCase().trim(),only=$('onlyjobs').checked;
   const r=COS.filter(c=>S.tog[c.size||'small']&&(!q||c.name.toLowerCase().includes(q))&&(!only||c.n));
   $('ccount').textContent=`${fmt(r.length)} of ${fmt(COS.length)}`;
-  $('cos').innerHTML=r.map(c=>`<div><span>${c.n?`<button type="button" data-co="${esc(c.name)}">${esc(c.name)}</button>`:esc(c.name)}</span><span class="n">${c.n?`${fmt(c.n)} job${c.n===1?'':'s'} · `:''}<a href="${esc(c.careers||'https://www.google.com/search?q='+encodeURIComponent(c.name+' careers Israel'))}" target="_blank" rel="noopener">careers</a></span></div>`).join('');
+  r.sort((a,b)=>(b.n||0)-(a.n||0)||a.name.localeCompare(b.name));
+  const MAXCO=40,more=r.length-MAXCO;
+  $('cos').innerHTML=r.slice(0,MAXCO).map(c=>`<div><span>${c.n?`<button type="button" data-co="${esc(c.name)}">${esc(c.name)}</button>`:esc(c.name)}</span><span class="n">${c.n?`${fmt(c.n)} job${c.n===1?'':'s'} · `:''}<a href="${esc(c.careers||'https://www.google.com/search?q='+encodeURIComponent(c.name+' careers Israel'))}" target="_blank" rel="noopener">careers</a></span></div>`).join('')+(more>0?`<p class="co-more">${fmt(more)} more. Type a name above to find one.</p>`:'');
 }
 
 /* ---------- URL hash keeps filters shareable ---------- */
-function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');return p.toString()}
+function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(page>1)p.set('page',page);return p.toString()}
 function writeHash(){const h=hashStr();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
-function readHash(){const p=new URLSearchParams(location.hash.slice(1));S.q=p.get('q')||'';$('q').value=S.q;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Math.max(1,+p.get('page')||1);S.q=p.get('q')||'';$('q').value=S.q;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
 
 /* ---------- events ---------- */
-const go=()=>{shown=60;render()};
+const go=()=>{page=1;render()};
 document.addEventListener('click',e=>{
   const dtb=e.target.closest('[data-dt]');if(dtb){S.dt=dtb.dataset.dt;go();return}
   const lv=e.target.closest('[data-lv]');if(lv){const k=lv.dataset.lv;S.levels.has(k)?S.levels.delete(k):S.levels.add(k);go();return}
@@ -660,7 +682,10 @@ $('near').addEventListener('change',pickNear);
 $('near').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pickNear()}});
 $('within').addEventListener('change',e=>{S.within=e.target.value;go()});
 $('nearremote').addEventListener('change',e=>{S.nearRemote=e.target.checked;go()});
-$('more').addEventListener('click',()=>{shown+=120;render()});
+$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;
+  page=+b.dataset.page;render();
+  const top=$('count').getBoundingClientRect().top+scrollY-12;   // back to the top of the results
+  window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('reset').addEventListener('click',()=>{Object.assign(S,{q:'',dt:'',onlyHere:false});clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';go();renderCos()});
 $('cq').addEventListener('input',renderCos);$('onlyjobs').addEventListener('change',renderCos);
 $('ftoggle').addEventListener('click',()=>{const b=$('fbox'),open=b.dataset.open!=='true';b.dataset.open=open;$('ftoggle').setAttribute('aria-expanded',open);$('ftoggle').textContent=open?'Hide filters':'Filters'});

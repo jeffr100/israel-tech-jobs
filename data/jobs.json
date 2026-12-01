@@ -1,6 +1,6 @@
 {
 "generated": "2026-12-01",
-"total_jobs": 5051,
+"total_jobs": 5047,
 "companies": {
 "365scores": {
 "checked": "2026-12-01",
@@ -32834,19 +32834,7 @@
 "checked": "2026-12-01",
 "error": null,
 "searched": "",
-"jobs": [
-{
-"title": "Product Designer",
-"location": "Tel Aviv-Yafo, Israel",
-"department": "Product",
-"url": "https://www.comeet.com/jobs/trullion/07.000/product-designer/0D.375",
-"posted": "",
-"category": "Design & UX",
-"level": "Mid-level / unspecified",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-}
-],
+"jobs": [],
 "last_ok": "2026-12-01"
 },
 "Trigo": {
@@ -36026,6 +36014,18 @@
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
+},
+{
+"title": "Social Media - B2B Tech Leadership",
+"location": "Tel Aviv-Yafo, Israel",
+"department": "G&A",
+"url": "https://www.comeet.com/jobs/zyg/DA.006/social-media-b2b-tech-leadership/60.677",
+"posted": "",
+"category": null,
+"group": "Marketing & communications",
+"level": "Lead / manager",
+"region": "Tel Aviv",
+"first_seen": "2026-12-01"
 }
 ],
 "last_ok": "2026-12-01"
@@ -37115,8 +37115,8 @@
 "title": "DevOps Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "DevOps & SRE",
-"url": "https://www.catonetworks.com/careers/careers-post/5042127101?gh_jid=5042127101",
-"posted": "2026-11-25",
+"url": "https://www.catonetworks.com/careers/careers-post/5041536101?gh_jid=5041536101",
+"posted": "2026-11-19",
 "category": "DevOps, cloud & SRE",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -37126,8 +37126,8 @@
 "title": "DevOps Engineer",
 "location": "Tel Aviv District, Israel",
 "department": "DevOps & SRE",
-"url": "https://www.catonetworks.com/careers/careers-post/5041536101?gh_jid=5041536101",
-"posted": "2026-11-19",
+"url": "https://www.catonetworks.com/careers/careers-post/5042127101?gh_jid=5042127101",
+"posted": "2026-11-25",
 "category": "DevOps, cloud & SRE",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -37603,8 +37603,8 @@
 "title": "Senior Software Engineer in Test, Prompt",
 "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
 "department": "20100 Prompt Product and R&D",
-"url": "https://www.sentinelone.com/jobs/?gh_jid=8205414003",
-"posted": "2026-11-22",
+"url": "https://www.sentinelone.com/jobs/?gh_jid=8038687003",
+"posted": "2026-10-26",
 "category": "Data & AI",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -37614,8 +37614,8 @@
 "title": "Senior Software Engineer in Test, Prompt",
 "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
 "department": "20100 Prompt Product and R&D",
-"url": "https://www.sentinelone.com/jobs/?gh_jid=8038687003",
-"posted": "2026-10-26",
+"url": "https://www.sentinelone.com/jobs/?gh_jid=8205414003",
+"posted": "2026-11-22",
 "category": "Data & AI",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -38022,8 +38022,8 @@
 "title": "Senior Product Manager",
 "location": "Tel Aviv, Israel",
 "department": "Advertiser Product Management",
-"url": "https://www.taboola.com/careers/job/8278521?gh_jid=8278521",
-"posted": "2026-10-19",
+"url": "https://www.taboola.com/careers/job/8273430?gh_jid=8273430",
+"posted": "2026-10-14",
 "category": "Technical product",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -38033,8 +38033,8 @@
 "title": "Senior Product Manager",
 "location": "Tel Aviv, Israel",
 "department": "Advertiser Product Management",
-"url": "https://www.taboola.com/careers/job/8273430?gh_jid=8273430",
-"posted": "2026-10-14",
+"url": "https://www.taboola.com/careers/job/8278521?gh_jid=8278521",
+"posted": "2026-10-19",
 "category": "Technical product",
 "level": "Senior",
 "region": "Tel Aviv",
@@ -48935,7 +48935,7 @@
 "location": "Tel Aviv",
 "department": "Engineering",
 "url": "https://jobs.ashbyhq.com/semperis/06730f38-f96a-40c7-b5a4-6c2e2b7d41e9",
-"posted": "2026-11-17",
+"posted": "2026-12-01",
 "category": "DevOps, cloud & SRE",
 "level": "Lead / manager",
 "region": "Tel Aviv",
@@ -49560,17 +49560,6 @@
 },
 {
 "title": "Senior ASIC Design Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "Design Engineering",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649872005",
-"posted": "2026-01-15",
-"category": "Chip design & silicon",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Senior ASIC Design Engineer",
 "location": "Haifa District, Israel",
 "department": "Design Engineering",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749764005",
@@ -49578,6 +49567,17 @@
 "category": "Chip design & silicon",
 "level": "Senior",
 "region": "Haifa",
+"first_seen": "2026-11-23"
+},
+{
+"title": "Senior ASIC Design Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "Design Engineering",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649872005",
+"posted": "2026-01-15",
+"category": "Chip design & silicon",
+"level": "Senior",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 },
 {
@@ -49627,17 +49627,6 @@
 },
 {
 "title": "Senior/ Staff Physical Design Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "DFT",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749771005",
-"posted": "2026-11-01",
-"category": "Chip design & silicon",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Senior/ Staff Physical Design Engineer",
 "location": "Haifa District, Israel",
 "department": "DFT",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649866005",
@@ -49648,23 +49637,23 @@
 "first_seen": "2026-11-23"
 },
 {
+"title": "Senior/ Staff Physical Design Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "DFT",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749771005",
+"posted": "2026-11-01",
+"category": "Chip design & silicon",
+"level": "Senior",
+"region": "Tel Aviv",
+"first_seen": "2026-11-23"
+},
+{
 "title": "Senior System Validation Engineer",
 "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
 "department": "ASIC Engineering",
 "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4734437005",
 "posted": "2026-09-16",
 "category": "QA & testing",
-"level": "Senior",
-"region": "Tel Aviv",
-"first_seen": "2026-11-23"
-},
-{
-"title": "Staff DFT Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "DFT",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4703792005",
-"posted": "2026-06-08",
-"category": "Chip design & silicon",
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-23"
@@ -49681,14 +49670,14 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Staff Physical Design Engineer - SoC EMIR Engineer",
-"location": "Haifa District, Israel",
-"department": "Physical Design",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749769005",
-"posted": "2026-11-01",
+"title": "Staff DFT Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "DFT",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4703792005",
+"posted": "2026-06-08",
 "category": "Chip design & silicon",
 "level": "Senior",
-"region": "Haifa",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 },
 {
@@ -49703,14 +49692,14 @@
 "first_seen": "2026-11-23"
 },
 {
-"title": "Staff / Principal ASIC Design Engineer",
-"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-"department": "ASIC Engineering",
-"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
-"posted": "2026-07-16",
+"title": "Staff Physical Design Engineer - SoC EMIR Engineer",
+"location": "Haifa District, Israel",
+"department": "Physical Design",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749769005",
+"posted": "2026-11-01",
 "category": "Chip design & silicon",
 "level": "Senior",
-"region": "Tel Aviv",
+"region": "Haifa",
 "first_seen": "2026-11-23"
 },
 {
@@ -49722,6 +49711,17 @@
 "category": "Chip design & silicon",
 "level": "Senior",
 "region": "Haifa",
+"first_seen": "2026-11-23"
+},
+{
+"title": "Staff / Principal ASIC Design Engineer",
+"location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+"department": "ASIC Engineering",
+"url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
+"posted": "2026-07-16",
+"category": "Chip design & silicon",
+"level": "Senior",
+"region": "Tel Aviv",
 "first_seen": "2026-11-23"
 },
 {
@@ -52678,17 +52678,6 @@
 "first_seen": "2026-12-01"
 },
 {
-"title": "Country manager Rwanda",
-"location": "Israel",
-"department": "Business Development",
-"url": "https://jobs.lever.co/jobgether/52145f8a-7ad7-4091-824f-74179d9373ee",
-"posted": "2026-11-26",
-"category": "Backend & software engineering",
-"level": "Lead / manager",
-"region": "Israel (other / unspecified)",
-"first_seen": "2026-11-26"
-},
-{
 "title": "Customer Success Executive",
 "location": "Israel",
 "department": "Support",
@@ -52818,18 +52807,6 @@
 "first_seen": "2026-11-27"
 },
 {
-"title": "Head of Partnerships - EMEA & APAC",
-"location": "Israel",
-"department": "Business Development",
-"url": "https://jobs.lever.co/jobgether/a0945a37-ac21-4f79-8862-3c1f2e75fa9c",
-"posted": "2026-11-24",
-"category": null,
-"group": "Sales & business development",
-"level": "Lead / manager",
-"region": "Israel (other / unspecified)",
-"first_seen": "2026-11-24"
-},
-{
 "title": "Head of Payments",
 "location": "Israel",
 "department": "Finance",
@@ -52935,17 +52912,6 @@
 "level": "Lead / manager",
 "region": "Israel (other / unspecified)",
 "first_seen": "2026-11-27"
-},
-{
-"title": "Non-Executive Director (Cyprus)",
-"location": "Israel",
-"department": "Others",
-"url": "https://jobs.lever.co/jobgether/9e248534-a051-44f4-85bb-e3be16e1dded",
-"posted": "2026-11-26",
-"category": "Backend & software engineering",
-"level": "Lead / manager",
-"region": "Israel (other / unspecified)",
-"first_seen": "2026-11-26"
 },
 {
 "title": "Operations Director",
@@ -54854,17 +54820,6 @@
 "location": "Caesarea, Israel",
 "department": "",
 "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/PHY-Post-Silicon-Validation-Engineer_2012249",
-"posted": "",
-"category": "Chip design & silicon",
-"level": "Mid-level / unspecified",
-"region": "Yokneam / Caesarea / North",
-"first_seen": "2026-11-24"
-},
-{
-"title": "ASIC Physical Design Engineer",
-"location": "Caesarea, Israel",
-"department": "",
-"url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/ASIC-Physical-Design-Engineer_2017139",
 "posted": "",
 "category": "Chip design & silicon",
 "level": "Mid-level / unspecified",
@@ -58910,18 +58865,6 @@
 "searched": "",
 "jobs": [
 {
-"title": "User Acquisition Manager- Google Ads",
-"location": "Tel Aviv",
-"department": "Growth",
-"url": "https://jobs.ashbyhq.com/loora/584dba4c-139a-4943-bcf0-4757242d1b1e",
-"posted": "2026-10-17",
-"category": null,
-"group": "Marketing & communications",
-"level": "Lead / manager",
-"region": "Tel Aviv",
-"first_seen": "2026-11-24"
-},
-{
 "title": "Product Marketing Lead- B2B",
 "location": "Tel Aviv",
 "department": "B2B",
@@ -60594,8 +60537,8 @@
 "title": "Fullstack Engineer",
 "location": "Tel Aviv",
 "department": "304 Engineering",
-"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004",
-"posted": "2026-09-16",
+"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004",
+"posted": "2026-10-12",
 "category": "Frontend & full stack",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -60605,8 +60548,8 @@
 "title": "Fullstack Engineer",
 "location": "Tel Aviv",
 "department": "304 Engineering",
-"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004",
-"posted": "2026-10-12",
+"url": "https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004",
+"posted": "2026-09-16",
 "category": "Frontend & full stack",
 "level": "Mid-level / unspecified",
 "region": "Tel Aviv",
@@ -61776,7 +61719,7 @@
 "location": "Kfar Qasim, Israel",
 "department": "Order Fulfillment",
 "url": "https://job-boards.greenhouse.io/woltisrael/jobs/6693658",
-"posted": "2026-11-25",
+"posted": "2026-12-01",
 "category": null,
 "group": "Other",
 "level": "Mid-level / unspecified",
@@ -62364,6 +62307,25 @@
 "level": "Senior",
 "region": "Tel Aviv",
 "first_seen": "2026-11-30"
+}
+],
+"last_ok": "2026-12-01"
+},
+"BloxStaking": {
+"checked": "2026-12-01",
+"error": null,
+"searched": "",
+"jobs": [
+{
+"title": "Senior Product Designer (UI/UX)",
+"location": "Tel Aviv, Israel",
+"department": "Product",
+"url": "https://job-boards.eu.greenhouse.io/bloxstaking/jobs/5054830101",
+"posted": "2026-12-01",
+"category": "Design & UX",
+"level": "Senior",
+"region": "Tel Aviv",
+"first_seen": "2026-12-01"
 }
 ],
 "last_ok": "2026-12-01"

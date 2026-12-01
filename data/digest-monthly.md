@@ -1,4 +1,4 @@
-# 882 new tech jobs in Israel this month
+# 880 new tech jobs in Israel this month
 
 ## 1Password
 - [Manager, Product Analytics](https://jobs.ashbyhq.com/1password/9c208d0e-aaa5-471d-8ae5-08cfe5a37e45) — Tel Aviv, Israel
@@ -118,6 +118,9 @@
 - [Radar Algorithm Engineer](https://www.comeet.com/jobs/birdaero/97.006/radar-algorithm-engineer/95.D65) — Herzliya, Israel
 - [Solutions System Engineer](https://www.comeet.com/jobs/birdaero/97.006/solutions-system-engineer/83.E60) — Herzliya, Israel
 
+## BloxStaking
+- [Senior Product Designer (UI/UX)](https://job-boards.eu.greenhouse.io/bloxstaking/jobs/5054830101) — Tel Aviv, Israel
+
 ## Bluevine
 - [Lead Gen AI Data Scientist](https://job-boards.greenhouse.io/bluevineisrael/jobs/8039675003) — Tel Aviv-Yafo, Tel Aviv District, Israel
 - [Senior IT Engineer, AI Systems](https://job-boards.greenhouse.io/bluevineisrael/jobs/8040420003) — Tel Aviv-Yafo, Tel Aviv District, Israel
@@ -192,7 +195,6 @@
 - [ASIC Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/ASIC-Engineer_2027418) — Caesarea Israel
 - [ASIC Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Tel-Aviv-Yafo-Israel/ASIC-Engineer_2020471) — Tel Aviv Yafo Israel
 - [ASIC Physical Design CAD Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/CAD-Engineer_2009617) — Caesarea Israel
-- [ASIC Physical Design Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/ASIC-Physical-Design-Engineer_2017139) — Caesarea, Israel
 - [ASIC Verification Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/ASIC-Verification-Engineer_2029219) — Caesarea, Israel
 - [Board Design Engineer](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/Board-Design-Engineer_2030168) — Caesarea, Israel
 - [Design Verification Engineer for DFT](https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Tel-Aviv-Yafo-Israel/DV-DFT-Engineer_2014936) — Tel Aviv Yafo Israel
@@ -583,12 +585,10 @@
 ## Jobgether
 - [Agentic AI Co-Founder](https://jobs.lever.co/jobgether/2eeca77c-635b-4fa6-a735-35c8ca408b1c) — Israel
 - [AI Research Lab Co-Founder / CTO](https://jobs.lever.co/jobgether/36e9b58a-68fe-4e70-9574-dd86690b2282) — Israel
-- [Country manager Rwanda](https://jobs.lever.co/jobgether/52145f8a-7ad7-4091-824f-74179d9373ee) — Israel
 - [Director, GSI Alliances](https://jobs.lever.co/jobgether/c7f634cf-e653-4e62-b8b5-b6f3aa5e5190) — Israel
 - [Engineering Productivity Engineer](https://jobs.lever.co/jobgether/a8715c20-8a65-471a-b0c8-5a587d603b91) — Israel
 - [Forward Deployed Engineer / On-Device ML | Speech AI Startup | Android & Qualcomm](https://jobs.lever.co/jobgether/e19d2f74-5597-4521-986d-4e8546e19c51) — Israel
 - [Instructor de Matemática, Física y Química - Modalidad Virtual](https://jobs.lever.co/jobgether/1aade0ad-9968-4d4f-8faf-b40be0058d31) — Israel
-- [Non-Executive Director (Cyprus)](https://jobs.lever.co/jobgether/9e248534-a051-44f4-85bb-e3be16e1dded) — Israel
 - [Operations Director](https://jobs.lever.co/jobgether/80e21cc5-87a8-4da1-b6df-bc18bcb2ab5c) — Israel
 - [Pharmacovigilance Project Manager](https://jobs.lever.co/jobgether/94d9cafd-8ad3-432f-932b-153c9c825cd1) — Israel
 - [PHP Developer (WordPress)](https://jobs.lever.co/jobgether/abc6cd0a-a88c-40c6-8a3f-9107085ad7e7) — Israel
@@ -1121,8 +1121,8 @@
 ## Resident Home
 - [Backend Tech Lead](https://job-boards.greenhouse.io/ashleydigital/jobs/6242116004) — Tel Aviv
 - [DevOps Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6250373004) — Tel Aviv
-- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004) — Tel Aviv
 - [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6212833004) — Tel Aviv
+- [Fullstack Engineer](https://job-boards.greenhouse.io/ashleydigital/jobs/6184840004) — Tel Aviv
 - [Product Designer](https://job-boards.greenhouse.io/ashleydigital/jobs/6174601004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6217972004) — Tel Aviv
 - [Senior Product Manager](https://job-boards.greenhouse.io/ashleydigital/jobs/6230988004) — Tel Aviv

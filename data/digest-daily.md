@@ -1,4 +1,4 @@
-# 69 new tech jobs in Israel today
+# 70 new tech jobs in Israel today
 
 ## 1Password
 - [Manager, Product Analytics](https://jobs.ashbyhq.com/1password/9c208d0e-aaa5-471d-8ae5-08cfe5a37e45) — Tel Aviv, Israel
@@ -21,6 +21,9 @@
 
 ## BioCatch
 - [Senior Technical Product Manager](https://www.comeet.com/jobs/biocatch/03.00E/senior-technical-product-manager/71.E69) — Tel Aviv-Yafo, Israel
+
+## BloxStaking
+- [Senior Product Designer (UI/UX)](https://job-boards.eu.greenhouse.io/bloxstaking/jobs/5054830101) — Tel Aviv, Israel
 
 ## Camtek
 - [Technical Program Manager - R&D](https://www.comeet.com/jobs/camtek/F4.00D/technical-program-manager-r-d/50.674) — Migdal HaEmek, Israel

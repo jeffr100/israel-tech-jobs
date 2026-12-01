@@ -1,6 +1,50 @@
 [
 {
 "date": "2026-12-01",
+"added": 1,
+"removed": 6,
+"added_jobs": [
+{
+"company": "ZyG",
+"title": "Social Media - B2B Tech Leadership",
+"url": "https://www.comeet.com/jobs/zyg/DA.006/social-media-b2b-tech-leadership/60.677"
+}
+],
+"removed_jobs": [
+{
+"company": "Cisco",
+"title": "ASIC Physical Design Engineer",
+"url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Caesarea-Israel/ASIC-Physical-Design-Engineer_2017139"
+},
+{
+"company": "Jobgether",
+"title": "Country manager Rwanda",
+"url": "https://jobs.lever.co/jobgether/52145f8a-7ad7-4091-824f-74179d9373ee"
+},
+{
+"company": "Jobgether",
+"title": "Head of Partnerships - EMEA & APAC",
+"url": "https://jobs.lever.co/jobgether/a0945a37-ac21-4f79-8862-3c1f2e75fa9c"
+},
+{
+"company": "Jobgether",
+"title": "Non-Executive Director (Cyprus)",
+"url": "https://jobs.lever.co/jobgether/9e248534-a051-44f4-85bb-e3be16e1dded"
+},
+{
+"company": "Loora",
+"title": "User Acquisition Manager- Google Ads",
+"url": "https://jobs.ashbyhq.com/loora/584dba4c-139a-4943-bcf0-4757242d1b1e"
+},
+{
+"company": "Trullion",
+"title": "Product Designer",
+"url": "https://www.comeet.com/jobs/trullion/07.000/product-designer/0D.375"
+}
+]
+},
+{
+"date": "2026-12-01",
 "added": 118,
 "removed": 108,
 "added_jobs": [

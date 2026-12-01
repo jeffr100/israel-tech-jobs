@@ -1,6 +1,13 @@
 [
 {
 "date": "2026-12-01",
+"added": 0,
+"removed": 0,
+"added_jobs": [],
+"removed_jobs": []
+},
+{
+"date": "2026-12-01",
 "added": 1,
 "removed": 6,
 "added_jobs": [

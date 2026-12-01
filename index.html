@@ -75,7 +75,7 @@ select{width:100%;height:40px;border:1.5px solid var(--line);background:var(--pa
 .near{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:6px;margin-top:8px}
 .near input{width:100%;height:40px;border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r1);padding:0 10px;font-size:14px}
 .near input:focus{border-color:var(--hem-2);outline:none}
-.nearhint{color:var(--eos);font-size:12.5px;margin:6px 0 0}.nearhint:empty{display:none}
+.nearhint{color:var(--eos);font-size:12.5px;margin:6px 0 0}.nearhint.ok{color:var(--mut)}.nearhint:empty{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;line-height:1.3}
 .chip:hover{border-color:var(--hem-2)}
@@ -198,6 +198,44 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--mut)}
   .lane .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- refinements: a shorter header and job cards that scan faster ---- */
+header{padding:18px 0 22px}
+.top{margin-bottom:18px}
+h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
+.lede{margin-top:10px;font-size:15.5px;max-width:72ch}
+.lane{margin-top:18px}
+.bands{height:40px}
+.stats{margin-top:12px}
+.nav,.top a.sub{padding:7px 13px;font-size:13.5px}
+.job{grid-template-columns:4px 40px minmax(0,1fr) auto;gap:0 14px;padding:13px 16px 13px 0;transition:background-color .12s}
+.job:hover{background:color-mix(in srgb,var(--hem-soft) 45%,transparent)}
+/* company badge: two letters in one of six tints from the slide palette, so a company's jobs are easy to spot */
+.mono{--c:#5b3a9e;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-top:1px;
+  font:700 14px/1 var(--display);letter-spacing:-.01em;background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--c)}
+.mono.t1{--c:#b8306a}.mono.t2{--c:#1f7a5a}.mono.t3{--c:#8c560c}.mono.t4{--c:#2f5fa8}.mono.t5{--c:#86339e}
+@media (prefers-color-scheme:dark){.mono{color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 30%,var(--card))}}
+.job .co{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;color:var(--mut);font-size:13.5px;margin-top:3px}
+.job .co button{color:var(--ink)}
+.job .co .dot::before{content:"·";margin:0 6px}
+.job .meta{margin-top:7px}
+.job .side .ago{color:var(--ink)}
+.res-h h2,#count{font-family:var(--display);letter-spacing:-.01em}
+.co-list>div{gap:10px}.co-list>div>span:first-child{min-width:0;overflow-wrap:anywhere}.co-list .n{flex:none}
+@media (max-width:700px){
+  header{padding:14px 0 18px}.top{margin-bottom:14px;gap:10px}.brand{font-size:15px;gap:8px}
+  .hdr-r{gap:6px;flex-wrap:nowrap}.nav,.top a.sub{padding:6px 10px;font-size:12.5px;white-space:nowrap}
+  h1{font-size:25px}.lede{font-size:14.5px}
+  .dates{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(16px,4vw,40px));padding-right:16px}
+  .dates::-webkit-scrollbar{display:none}.dates .chip{flex:none}.dates .hint{display:none}
+  .dates .lab{flex:none}.lane .cap{display:none}
+  .job .co button{flex-basis:100%}.job .co button+.dot::before{content:none;margin:0}
+}
+@media (max-width:480px){
+  .top{flex-wrap:wrap}.hdr-r{width:100%}
+  .job{grid-template-columns:4px 34px minmax(0,1fr);gap:0 12px}.mono{width:34px;height:34px;font-size:12.5px;border-radius:9px}
+  .job .side{grid-column:3;text-align:left;padding-top:6px;display:flex;gap:8px;align-items:center}.job .side .new{margin:0}
+}
 </style>
 </head>
 <body>
@@ -379,6 +417,13 @@ function locSum(){
   $('locsum').textContent=!n?LOCCFG.all:n<=2?names.join(', '):`${names[0]} and ${n-1} more`;
   $('nearremote-wrap').hidden=!S.nearPt;
 }
+const zipCache={};
+function zipLookup(z){const k=z[0];   // data/zips/<first digit>.json, loaded only when a ZIP code is typed
+  if(!zipCache[k])zipCache[k]=fetch(placesURL.replace(/places\.json$/,`zips/${k}.json`)).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return zipCache[k].then(d=>d[z]||null)}
+const isZip=v=>LOCCFG.zip&&/^\d{5}$/.test((v||'').trim());
+const nearName=n=>isZip(n)?'ZIP '+n:n;
+function hint(t,ok){$('nearhint').textContent=t;$('nearhint').classList.toggle('ok',!!ok)}
 function placeFor(v){const q=v.toLowerCase().trim();if(!q||!PLACES)return null;
   return PLACES.find(p=>p.low===q)||PLACES.find(p=>p.low.startsWith(q))||PLACES.find(p=>p.hay.includes(q))||null}
 function suggest(){
@@ -389,11 +434,14 @@ function suggest(){
 }
 function pickNear(){
   const v=$('near').value.trim();
-  if(!v){S.near='';S.nearPt=null;$('nearhint').textContent='';locSum();go();return}
+  if(!v){S.near='';S.nearPt=null;hint('');locSum();go();return}
+  if(isZip(v)){zipLookup(v).then(z=>{
+    if(!z){S.near='';S.nearPt=null;hint('No US ZIP code '+v+'.')}else{S.near=v;S.nearPt=[z[0],z[1]];hint('ZIP '+v+': '+z[2],true)}
+    locSum();go()});return}
   loadPlaces().then(()=>{
     const p=placeFor(v);
-    if(!p){S.near='';S.nearPt=null;$('nearhint').textContent='No place by that name. Pick one from the list.'}
-    else{S.near=p.label;S.nearPt=p.pt;$('near').value=p.label;$('nearhint').textContent=''}
+    if(!p){S.near='';S.nearPt=null;hint(LOCCFG.zip?'No town by that name. Pick one from the list, or type a ZIP code.':'No place by that name. Pick one from the list.')}
+    else{S.near=p.label;S.nearPt=p.pt;$('near').value=p.label;hint('')}
     locSum();go();
   });
 }
@@ -404,11 +452,43 @@ function readLocHash(p){
   S.within=LOCCFG.radii.includes(+p.get('within'))?p.get('within'):LOCCFG.def;$('within').value=S.within;
   S.nearRemote=p.get('remote')==='1';$('nearremote').checked=S.nearRemote;
   const n=p.get('near')||'';$('near').value=n;S.near='';S.nearPt=null;
-  if(n)loadPlaces().then(()=>{const pl=PLACES.find(x=>x.label===n);if(pl){S.near=n;S.nearPt=pl.pt;locSum();go()}});
+  if(isZip(n))zipLookup(n).then(z=>{if(z){S.near=n;S.nearPt=[z[0],z[1]];hint('ZIP '+n+': '+z[2],true);locSum();go()}});
+  else if(n)loadPlaces().then(()=>{const pl=PLACES.find(x=>x.label===n);if(pl){S.near=n;S.nearPt=pl.pt;locSum();go()}});
   locSum();
 }
-function clearLoc(){S.locs.clear();S.near='';S.nearPt=null;S.within=LOCCFG.def;S.nearRemote=false;$('near').value='';$('within').value=S.within;$('nearremote').checked=false;$('nearhint').textContent='';for(const cb of $('loc').querySelectorAll('input'))cb.checked=false;locSum()}
-function locSummary(){const parts=[...S.locs].map(LOCCFG.name);if(S.near)parts.push(`within ${S.within} ${LOCCFG.unit} of ${S.near}`);return parts}
+function clearLoc(){S.locs.clear();S.near='';S.nearPt=null;S.within=LOCCFG.def;S.nearRemote=false;$('near').value='';$('within').value=S.within;$('nearremote').checked=false;hint('');for(const cb of $('loc').querySelectorAll('input'))cb.checked=false;locSum()}
+function locSummary(){const parts=[...S.locs].map(LOCCFG.name);if(S.near)parts.push(`within ${S.within} ${LOCCFG.unit} of ${nearName(S.near)}`);return parts}
+
+/* ---------- fuzzy search ---------- */
+// Words are cut to a common root, so "genome" finds genomic, genomics and genomes, and "biologist"
+// finds biology and biological. A root matches the start of a word ("bioinf" finds bioinformatics),
+// and in longer words one wrong, missing, extra or swapped letter is forgiven ("sequncing").
+const SUFFIXES=[['ologics','ologic'],['ologicals','olog'],['ological','olog'],['ologists','olog'],['ologies','olog'],['ologist','olog'],['ology','olog'],
+  ['icians',''],['ician',''],['ically',''],['ations',''],['ation',''],['ical',''],['ists',''],['ings',''],['ics',''],['ist',''],['ing',''],
+  ['ies','y'],['ers',''],['ic',''],['er',''],['es',''],['ed',''],['s',''],['e','']];
+function stem(w){if(w.length<=4||/\d/.test(w))return w;for(const [x,r] of SUFFIXES){if(w.endsWith(x)&&w.length-x.length+r.length>=4)return w.slice(0,-x.length)+r}return w}
+const words=t=>(t||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9֐-׿+#]+/).filter(Boolean);
+const VOCAB=new Set();
+function stems(t){const out=words(t).map(stem);for(const w of out)VOCAB.add(w);return ' '+out.join(' ')+' '}
+function near1(a,b){   // at most one letter different, missing, extra or swapped
+  if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
+  let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
+  if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+const ALTS=new Map();
+function alts(w){   // the roots a typed word may match
+  if(ALTS.has(w))return ALTS.get(w);
+  const s=stem(w),out=new Set([s]);
+  if(s.length>=5&&!/\d/.test(s))for(const v of VOCAB){
+    if(v.length>=5&&s.length>v.length&&s.startsWith(v)&&['er','or','ist','ian'].includes(s.slice(v.length)))out.add(v);   // engineering -> engineer
+    else if(s.length>=6&&!VOCAB.has(s)&&near1(s,v))out.add(v);   // one typo, only for a word found nowhere on the site
+  }
+  const r=[...out];ALTS.set(w,r);return r}
+function textMatch(j,q){
+  return q.every(t=>{const ws=words(t);
+    // a whole word ("biologist") must match a whole root (not "biologics"); a part-word ("bioinf") matches word starts
+    return !ws.length?j.hay.includes(t):ws.every(w=>{const whole=stem(w)!==w;
+      return j.hay.includes(whole?w:' '+w)||j.hay.startsWith(w)||alts(w).some(a=>j.st.includes(' '+a+(whole?' ':'')))})})}
 
 /* ---------- state ---------- */
 let ALL=[],COS=[],shown=60,HAS_COV=false,LATEST='',FIRST='';
@@ -430,7 +510,8 @@ function load(d){
       const lv=LV[j.level]?j.level:'Mid-level / unspecified';
       ALL.push({...j,co:name,size:m.size||'small',from:j.source==='aggregator'?'aggregator':'board',reg:j.region?[j.region]:[],lv,
         fld:[fieldIndex(j.category||j.group)],
-        hay:(j.title+' '+name+' '+j.location+' '+(j.department||'')+' '+(j.category||j.group||'')+' '+(j.region||'')).toLowerCase()});
+        hay:(j.title+' '+name+' '+j.location+' '+(j.department||'')+' '+(j.category||j.group||'')+' '+(j.region||'')).toLowerCase(),
+        st:stems(j.title+' '+name+' '+(j.department||'')+' '+(j.category||j.group||''))});
     }
   }
   COS=(d.meta||[]).map(m=>({...m,n:(d.companies[m.name]?.jobs||[]).length}));
@@ -491,7 +572,7 @@ function filt(){
   const r=ALL.filter(j=>S.tog[j.size]&&S.tog[j.from]
     &&(!S.levels.size||S.levels.has(j.lv))
     &&(!S.fields.size||j.fld.some(i=>S.fields.has(i)))
-    &&(!q.length||q.every(t=>j.hay.includes(t)))
+    &&(!q.length||textMatch(j,q))
     &&locOK(j)
     &&inWindow(j,S.dt)
     &&(!S.onlyHere||!HAS_COV||onlyHere(j)));
@@ -507,14 +588,21 @@ function covTag(j){
     return `<span class="tag excl">Not on ${chk.join(' or ')}</span>`+(miss.length?`<span class="tag loc">${miss.join(', ')} not checked</span>`:'')}
   return on.length?`<span class="tag cov">Also on ${on.join(', ')}</span>`:'';
 }
+/* ---------- job card helpers ---------- */
+function coTint(n){let h=5381;for(const c of n)h=(h*33+c.charCodeAt(0))>>>0;return h%6}
+function initials(n){const w=n.replace(/\(.*?\)/g,' ').split(/[\s\-&.,/]+/).filter(x=>/[A-Za-z0-9\u0590-\u05ff]/.test(x));
+  return (w.length>1?w[0][0]+w[1][0]:(w[0]||n).slice(0,2)).toUpperCase()}
+function whenText(d){if(!d)return'';const t=new Date(d.slice(0,10)+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
+  const k=Math.round((n-t)/864e5);if(k<=0)return'today';if(k===1)return'yesterday';if(k<7)return k+' days ago';
+  return t.toLocaleDateString('en-US',{month:'short',day:'numeric',...(t.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})})}
 function row(j){
   const isNew=j.first_seen===LATEST&&LATEST!==FIRST;
-  const when=j.posted?'Posted '+j.posted:'First seen '+j.first_seen;
-  return `<article class="job"><div class="tick" style="background:${LV[j.lv].color}"></div><div>
+  const day=j.posted||j.first_seen,when=(j.posted?'Posted ':'Found ')+whenText(day);
+  return `<article class="job"><div class="tick" style="background:${LV[j.lv].color}" title="${LV[j.lv].name}"></div><div class="mono t${coTint(j.co)}" aria-hidden="true">${esc(initials(j.co))}</div><div>
     <h4><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h4>
-    <div class="co"><button type="button" data-co="${esc(j.co)}">${esc(j.co)}</button>${j.size==='large'?' <span style="color:var(--mut);font-size:12.5px">· large company</span>':''}${j.from==='aggregator'?` <span style="color:var(--mut);font-size:12.5px">· via ${esc(j.via||'job search')}</span>`:''}</div>
-    <div class="meta"><span class="tag">${LV[j.lv].name}</span><span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${j.location?`<span class="tag loc">${esc(j.location.length>60?j.location.slice(0,57)+'…':j.location)}</span>`:''}${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${covTag(j)}</div>
-  </div><div class="side">${isNew?'<div class="new">New</div>':''}<div>${esc(when)}</div></div></article>`;
+    <div class="co"><button type="button" data-co="${esc(j.co)}">${esc(j.co)}</button>${j.location?`<span class="dot">${esc(j.location.length>70?j.location.slice(0,67)+'…':j.location)}</span>`:''}${j.size==='large'?'<span class="dot">large company</span>':''}${j.from==='aggregator'?`<span class="dot">via ${esc(j.via||'job search')}</span>`:''}</div>
+    <div class="meta"><span class="tag">${LV[j.lv].name}</span><span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${covTag(j)}</div>
+  </div><div class="side">${isNew?'<div class="new">New</div>':''}<div class="ago" title="${esc(day||'')}">${esc(when)}</div></div></article>`;
 }
 function adHTML(slot,cls){return `<div class="${cls} adbox" data-ad="${slot}"></div>`}
 function renderDates(){
@@ -566,7 +654,7 @@ let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.q=
 for(const k of ['sort'])$(k).addEventListener('change',e=>{S[k]=e.target.value;go()});
 $('loc').addEventListener('change',e=>{const v=e.target.value;e.target.checked?S.locs.add(v):S.locs.delete(v);locSum();go()});
 $('near').addEventListener('focus',()=>loadPlaces());
-$('near').addEventListener('input',()=>{const v=$('near').value;if(!v.trim()){pickNear();return}loadPlaces().then(()=>{suggest();if(PLACES.some(p=>p.label===v))pickNear()})});
+$('near').addEventListener('input',()=>{const v=$('near').value;if(!v.trim()||isZip(v)){pickNear();return}loadPlaces().then(()=>{suggest();if(PLACES.some(p=>p.label===v))pickNear()})});
 $('near').addEventListener('change',pickNear);
 $('near').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pickNear()}});
 $('within').addEventListener('change',e=>{S.within=e.target.value;go()});

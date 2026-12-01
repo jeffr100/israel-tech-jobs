@@ -173,6 +173,13 @@ def _us_segment(seg, prefer=()):
             if cands and (len(cands) == 1 or cands[1][2] * 5 < cands[0][2]):
                 out.append(cands[0])
                 break
+    if not out:
+        # "Boston 02115" or "Remote (02115)": a ZIP code alone places it
+        for z in re.findall(r"(?<!\d)(\d{5})(?:-\d{4})?(?!\d)", seg):
+            if z in zips():
+                lat, lon, town = zips()[z]
+                out.append((lat, lon, 0, town, town[-2:]))
+                break
     return out
 
 
@@ -295,7 +302,42 @@ def il_label(name):
     return t[:1].upper() + t[1:]
 
 
+_ZIPS = None
+
+
+def zips():
+    """US ZIP code -> (lat, lon, "Town, ST"), from crawler/zips_us.tsv (GeoNames, CC BY 4.0)."""
+    global _ZIPS
+    if _ZIPS is None:
+        _ZIPS = {}
+        path = os.path.join(HERE, "zips_us.tsv")
+        if COUNTRY == "us" and os.path.exists(path):
+            for line in open(path, encoding="utf-8"):
+                if not line.startswith("#"):
+                    z, lat, lon, town, st = line.rstrip("\n").split("\t")
+                    _ZIPS[z] = (float(lat), float(lon), f"{town}, {st}")
+    return _ZIPS
+
+
+def write_zip_files(folder):
+    """data/zips/<first digit>.json for the website: {"07621": [lat, lon, "Bergenfield, NJ"], ...}.
+    The page loads only the one file for the ZIP code someone types."""
+    if not zips():
+        return
+    os.makedirs(folder, exist_ok=True)
+    parts = {}
+    for z, (lat, lon, town) in zips().items():
+        parts.setdefault(z[0], {})[z] = [round(lat, 3), round(lon, 3), town]
+    import json
+    for k, v in parts.items():
+        json.dump(v, open(os.path.join(folder, f"{k}.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+
+
 def anchor(label):
+    label = (label or "").strip()
+    if COUNTRY == "us" and re.fullmatch(r"\d{5}", label):
+        z = zips().get(label)
+        return (z[0], z[1]) if z else None
     for a in anchors():
         if a[0] == label:
             return a[1], a[2]

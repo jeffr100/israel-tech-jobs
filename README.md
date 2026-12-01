@@ -180,6 +180,13 @@ Security jobs are split into four groups (`SECURITY_KINDS` in `crawler/cs.py`):
 - **Security: network, cloud & SOC**: everything else: SOC, incident response, network/cloud/IT security,
   GRC and CISOs ("classic" security).
 
+## Search box
+
+Searching matches word roots, so "genome" finds genomic, genomics and genomes, "biologist" finds
+biology and biological, and "engineering" finds engineer. A part-word ("bioinf") matches the start of
+a word, and in longer words one typo is forgiven when the typed word appears nowhere on the site
+("sequncing"). Email alerts use the same matching (`text_match` in `crawler/alerts.py`).
+
 ## Finding more companies
 
 `crawler/candidates.txt` lists companies to look for. Run **Actions > Find more companies > Run workflow**:

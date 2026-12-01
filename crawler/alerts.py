@@ -57,6 +57,41 @@ def _location_ok(f, j):
     return False
 
 
+# Same word matching as the website's search box: "genome" finds genomic and genomics, "biologist"
+# finds biology, a part-word ("bioinf") matches the start of a word. (The site also forgives one typo.)
+_SUFFIXES = [("ologics", "ologic"), ("ologicals", "olog"), ("ological", "olog"), ("ologists", "olog"), ("ologies", "olog"),
+             ("ologist", "olog"), ("ology", "olog"), ("icians", ""), ("ician", ""), ("ically", ""), ("ations", ""),
+             ("ation", ""), ("ical", ""), ("ists", ""), ("ings", ""), ("ics", ""), ("ist", ""), ("ing", ""), ("ies", "y"),
+             ("ers", ""), ("ic", ""), ("er", ""), ("es", ""), ("ed", ""), ("s", ""), ("e", "")]
+
+
+def stem(w):
+    if len(w) <= 4 or re.search(r"\d", w):
+        return w
+    for x, r in _SUFFIXES:
+        if w.endswith(x) and len(w) - len(x) + len(r) >= 4:
+            return w[:-len(x)] + r
+    return w
+
+
+def _words(t):
+    return [w for w in re.split(r"[^a-z0-9\u0590-\u05ff+#]+", (t or "").lower()) if w]
+
+
+def text_match(term, hay):
+    ws = _words(term)
+    if not ws:
+        return term in hay
+    roots = " " + " ".join(stem(w) for w in _words(hay)) + " "
+    for w in ws:
+        s, whole = stem(w), stem(w) != w
+        cands = {s} | {s[:-len(e)] for e in ("er", "or", "ist", "ian") if s.endswith(e) and len(s) - len(e) >= 5}
+        if not ((w in hay if whole else (" " + w in hay or hay.startswith(w)))
+                or any(" " + c + (" " if whole else "") in roots for c in cands)):
+            return False
+    return True
+
+
 def matches(f, j, company, size):
     if f["size"] and size != f["size"]: return False
     if f["levels"] and (j.get("level") or "Mid-level / unspecified") not in f["levels"]: return False
@@ -67,7 +102,7 @@ def matches(f, j, company, size):
     if f["q"]:
         hay = " ".join([j.get("title") or "", company, j.get("location") or "", j.get("department") or "",
                         j.get("category") or "", j.get("region") or ""]).lower()
-        if not all(t in hay for t in f["q"]): return False
+        if not all(text_match(t, hay) for t in f["q"]): return False
     if not _location_ok(f, j): return False
     if f["only"]:
         from publish import only_here

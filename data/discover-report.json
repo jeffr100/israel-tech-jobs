@@ -1,5 +1,14 @@
 {
- "added": [],
+ "added": [
+  {
+   "name": "BloxStaking",
+   "board": {
+    "platform": "greenhouse",
+    "slug": "bloxstaking"
+   },
+   "israel_jobs": 1
+  }
+ ],
  "no_israel_jobs": [
   {
    "name": "Amdocs",
@@ -8746,6 +8755,25 @@
    ]
   },
   {
+   "name": "Orbit",
+   "boards": [
+    {
+     "board": {
+      "platform": "ashby",
+      "slug": "orbit"
+     },
+     "israel_jobs": 0
+    },
+    {
+     "board": {
+      "platform": "smartrecruiters",
+      "slug": "Orbit"
+     },
+     "israel_jobs": 0
+    }
+   ]
+  },
+  {
    "name": "Tzora Active Systems",
    "boards": [
     {
@@ -16452,6 +16480,13 @@
   {
    "name": "Vestal",
    "boards": [
+    {
+     "board": {
+      "platform": "greenhouse",
+      "slug": "vestal"
+     },
+     "israel_jobs": 0
+    },
     {
      "board": {
       "platform": "smartrecruiters",
@@ -49335,6 +49370,13 @@
    "boards": [
     {
      "board": {
+      "platform": "ashby",
+      "slug": "verint"
+     },
+     "israel_jobs": 0
+    },
+    {
+     "board": {
       "platform": "smartrecruiters",
       "slug": "VerintSystems"
      },
@@ -50124,25 +50166,6 @@
      "board": {
       "platform": "smartrecruiters",
       "slug": "Depoint"
-     },
-     "israel_jobs": 0
-    }
-   ]
-  },
-  {
-   "name": "BloxStaking",
-   "boards": [
-    {
-     "board": {
-      "platform": "greenhouse",
-      "slug": "bloxstaking"
-     },
-     "israel_jobs": 0
-    },
-    {
-     "board": {
-      "platform": "smartrecruiters",
-      "slug": "BloxStaking"
      },
      "israel_jobs": 0
     }
@@ -86211,6 +86234,18 @@
    ]
   },
   {
+   "name": "Creation Space",
+   "boards": [
+    {
+     "board": {
+      "platform": "smartrecruiters",
+      "slug": "CreationSpace"
+     },
+     "israel_jobs": 0
+    }
+   ]
+  },
+  {
    "name": "neuro-fi",
    "boards": [
     {
@@ -91602,7 +91637,6 @@
   "Digital Turbine",
   "Octopus Systems",
   "Aiven",
-  "Contrast Security Israel",
-  "Creation Space"
+  "Contrast Security Israel"
  ]
 }

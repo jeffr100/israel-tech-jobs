@@ -818,6 +818,15 @@
   "size": "small"
  },
  {
+  "name": "BloxStaking",
+  "careers": "https://job-boards.greenhouse.io/bloxstaking",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "bloxstaking"
+  },
+  "size": "small"
+ },
+ {
   "name": "BlueGreen Water Technologies",
   "careers": "https://www.comeet.com/jobs/bgtechs/E6.00D",
   "ats": {
@@ -3778,15 +3787,6 @@
   "ats": {
    "platform": "smartrecruiters",
    "slug": "nielseniq"
-  },
-  "size": "large"
- },
- {
-  "name": "NielsenIQ",
-  "careers": "https://jobs.smartrecruiters.com/NielsenIQ",
-  "ats": {
-   "platform": "smartrecruiters",
-   "slug": "NielsenIQ"
   },
   "size": "large"
  },

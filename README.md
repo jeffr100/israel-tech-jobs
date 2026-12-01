@@ -180,6 +180,22 @@ Security jobs are split into four groups (`SECURITY_KINDS` in `crawler/cs.py`):
 - **Security: network, cloud & SOC**: everything else: SOC, incident response, network/cloud/IT security,
   GRC and CISOs ("classic" security).
 
+## Pay, work arrangement, employment, saved and opened jobs
+
+- **Pay** is shown when the job board publishes it: Ashby (`includeCompensation=true`) and Lever
+  (`salaryRange`). "Only jobs that show pay" filters to them, and "Highest pay" sorts by yearly pay in
+  US dollars (hourly pay counts 2,080 hours a year).
+- **Work arrangement** (remote, hybrid, on-site) and **employment** (full-time, part-time, contract,
+  internship) come from the job board where it says (Ashby, Lever, Gem, Workable, BambooHR,
+  SmartRecruiters, Comeet), otherwise from the title and location. A job with no arrangement words
+  and a real place counts as on-site; one with no job-type words counts as full-time.
+- **Saved jobs** (☆ on each job) and **opened jobs** are kept in the visitor's own browser
+  (`localStorage`), one list per site, with no account. "Hide jobs I've opened" is remembered too.
+- **Best match** sorts a search by how well titles match it.
+
+Email alerts understand the arrangement, employment and pay filters (`work_arrangement` and
+`employment` in `crawler/alerts.py`).
+
 ## Search box
 
 Searching matches word roots, so "genome" finds genomic, genomics and genomes, "biologist" finds

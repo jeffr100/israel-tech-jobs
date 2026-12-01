@@ -109,7 +109,9 @@ def nan_safe(o):
     return o
 
 
-def job(title, location, dept, url, posted, source="board", via=""):
+def job(title, location, dept, url, posted, source="board", via="", pay="", payn=None, wp="", et=""):
+    """One job. Optional: pay (as the employer shows it), payn (yearly pay in US dollars, for sorting),
+    wp (work arrangement: remote/hybrid/onsite) and et (job type: full/part/contract/intern)."""
     d = {
         "title": (title or "").strip(),
         "location": (location or "").strip() if isinstance(location, str) else ", ".join(filter(None, location or [])),
@@ -120,7 +122,77 @@ def job(title, location, dept, url, posted, source="board", via=""):
     if source != "board":
         d["source"] = source
         d["via"] = via
+    if pay:
+        d["pay"] = pay
+    if payn:
+        d["payn"] = int(payn)
+    if wp:
+        d["wp"] = wp
+    if et:
+        d["et"] = et
     return d
+
+
+# ---------- pay, work arrangement and job type, as the job boards give them ----------
+
+def norm_wp(v, remote_flag=None):
+    t = str(v or "").lower().replace("-", "").replace("_", "").replace(" ", "")
+    if "hybrid" in t:
+        return "hybrid"
+    if "remote" in t or remote_flag is True:
+        return "remote"
+    if t in ("onsite", "inoffice", "office", "inperson"):
+        return "onsite"
+    return ""
+
+
+def norm_et(v):
+    t = str(v or "").lower()
+    if "intern" in t or "co-op" in t or "coop" in t:
+        return "intern"
+    if "part" in t:
+        return "part"
+    if any(w in t for w in ("contract", "temp", "freelance", "consult", "fixed term", "fixedterm", "seasonal")):
+        return "contract"
+    if "full" in t or "permanent" in t or "regular" in t:
+        return "full"
+    return ""
+
+
+_PER_YEAR = {"hour": 2080, "day": 260, "week": 52, "month": 12, "year": 1}
+
+
+def fmt_pay(lo, hi, cur="USD", interval="year"):
+    """("$120K–$160K a year", 140000) from numbers; yearly US-dollar midpoint only for dollar pay."""
+    try:
+        lo, hi = float(lo or 0), float(hi or lo or 0)
+    except (TypeError, ValueError):
+        return "", None
+    if not hi:
+        return "", None
+    unit = next((k for k in _PER_YEAR if k in str(interval or "year").lower()), "year")
+    sym = {"USD": "$", "ILS": "₪", "EUR": "€", "GBP": "£", "CAD": "CA$"}.get((cur or "USD").upper(), (cur or "") + " ")
+    def one(x):
+        if unit == "year" and x >= 1000:
+            return f"{sym}{x / 1000:.0f}K"
+        return f"{sym}{x:,.0f}" if x >= 100 or x == int(x) else f"{sym}{x:,.2f}"
+    text = (one(lo) if lo == hi or not lo else f"{one(lo)}–{one(hi)}") + ("" if unit == "year" else f" an {unit}" if unit == "hour" else f" a {unit}")
+    mid = ((lo or hi) + hi) / 2 * _PER_YEAR[unit]
+    return text, (mid if sym == "$" and 10000 <= mid <= 2000000 else None)
+
+
+def parse_pay(text):
+    """"$81K - $87K" -> ("$81K–$87K", 84000)."""
+    if not text:
+        return "", None
+    nums = [float(a) * {"k": 1e3, "m": 1e6}.get(b.lower(), 1)
+            for a, b in re.findall(r"(\d+(?:\.\d+)?)\s*([kKmM]?)", text.replace(",", ""))]
+    nums = [n for n in nums if n >= 10]
+    if not nums:
+        return "", None
+    cur = "USD" if "$" in text else "ILS" if "₪" in text else "EUR" if "€" in text else "GBP" if "£" in text else "USD"
+    interval = "hour" if re.search(r"/\s*h|hour", text, re.I) else "year"
+    return fmt_pay(min(nums), max(nums), cur, interval)
 
 
 # ---------- board adapters ----------
@@ -144,20 +216,26 @@ def lever(ats):
         posted = ""
         if j.get("createdAt"):
             posted = dt.datetime.fromtimestamp(j["createdAt"] / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+        sr = j.get("salaryRange") or {}
+        pay, payn = fmt_pay(sr.get("min"), sr.get("max"), sr.get("currency"), sr.get("interval")) if sr else ("", None)
         out.append(job(j.get("text"), c.get("location"), c.get("team") or c.get("department"),
-                       j.get("hostedUrl"), posted))
+                       j.get("hostedUrl"), posted, pay=pay, payn=payn,
+                       wp=norm_wp(j.get("workplaceType")), et=norm_et(c.get("commitment"))))
     return out
 
 
 def ashby(ats):
-    d = http_json(f"https://api.ashbyhq.com/posting-api/job-board/{ats['slug']}")
+    d = http_json(f"https://api.ashbyhq.com/posting-api/job-board/{ats['slug']}?includeCompensation=true")
     out = []
     for j in d.get("jobs", []):
         loc = j.get("location") or ""
         if IL_ONLY and not is_il(loc):   # Israel may be one of the job's other locations
             loc = next((x.get("location") for x in (j.get("secondaryLocations") or [])
                         if is_il((x or {}).get("location", ""))), loc)
-        out.append(job(j.get("title"), loc, j.get("department") or j.get("team"), j.get("jobUrl"), j.get("publishedAt")))
+        comp = j.get("compensation") or {}
+        pay, payn = parse_pay(comp.get("scrapeableCompensationSalarySummary") or comp.get("compensationTierSummary") or "")
+        out.append(job(j.get("title"), loc, j.get("department") or j.get("team"), j.get("jobUrl"), j.get("publishedAt"),
+                       pay=pay, payn=payn, wp=norm_wp(j.get("workplaceType"), j.get("isRemote")), et=norm_et(j.get("employmentType"))))
     return out
 
 
@@ -170,7 +248,9 @@ def smartrecruiters(ats):
             loc = j.get("location") or {}
             out.append(job(j.get("name"), ", ".join(filter(None, [loc.get("city"), loc.get("region"), loc.get("country", "").upper()])),
                            (j.get("department") or {}).get("label"),
-                           f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}", j.get("releasedDate")))
+                           f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}", j.get("releasedDate"),
+                           wp="hybrid" if loc.get("hybrid") else norm_wp("", loc.get("remote")),
+                           et=norm_et((j.get("typeOfEmployment") or {}).get("label"))))
         off += 100
         if off >= d.get("totalFound", 0) or off >= MAX_JOBS_PER_COMPANY:
             return out
@@ -263,7 +343,8 @@ def comeet(ats):
             title_slug = re.sub(r"[^a-z0-9]+", "-", (p.get("name") or "job").lower()).strip("-") or "job"
             url = f"{page}/{title_slug}/{p['uid']}"
         out.append(job(p.get("name"), where, p.get("department") or "",
-                       url or page + "#" + urllib.parse.quote(p.get("name") or ""), p.get("timeUpdated") or ""))
+                       url or page + "#" + urllib.parse.quote(p.get("name") or ""), p.get("timeUpdated") or "",
+                       wp=norm_wp(p.get("workplace_type")), et=norm_et(p.get("employment_type"))))
     return out
 
 

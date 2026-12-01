@@ -31,7 +31,7 @@ LEVELS = {"Student / intern": "Student / intern", "Junior": "Junior", "Mid-level
 def parse(saved):
     p = urllib.parse.parse_qs((saved or "").lstrip("#"))
     g = lambda k: (p.get(k) or [""])[0]
-    return {"q": g("q").lower().split(), "locs": {x for x in g("area").split("|") if x}, "near": g("near"), "within": float(g("within")) if g("within").replace(".", "", 1).isdigit() else 10, "remote": g("remote") == "1", "size": g("size"), "only": g("only") == "1",
+    return {"q": g("q").lower().split(), "locs": {x for x in g("area").split("|") if x}, "near": g("near"), "wp": {x for x in g("wp").split(",") if x}, "et": {x for x in g("et").split(",") if x}, "pay": g("pay") == "1", "within": float(g("within")) if g("within").replace(".", "", 1).isdigit() else 10, "remote": g("remote") == "1", "size": g("size"), "only": g("only") == "1",
             "levels": {x for x in g("level").split("|") if x in LEVELS},
             "fields": {int(x) for x in g("field").split(",") if x.isdigit() and int(x) < len(FIELDS)}}
 
@@ -92,6 +92,32 @@ def text_match(term, hay):
     return True
 
 
+def work_arrangement(j):
+    """Same guess as the website: the job board's value, else the title and place."""
+    if j.get("wp"):
+        return j["wp"]
+    t = (j.get("title") or "") + " " + (j.get("location") or "")
+    if re.search(r"\bhybrid\b", t, re.I):
+        return "hybrid"
+    if re.search(r"\bremote\b|work from home|\bwfh\b|anywhere in", t, re.I):
+        return "remote"
+    rest = re.sub(r"united states|usa|\bus\b|israel", "", j.get("location") or "", flags=re.I)
+    return "onsite" if re.search(r"[A-Za-z\u0590-\u05ff]{3}", rest) else ""
+
+
+def employment(j):
+    if j.get("et"):
+        return j["et"]
+    t = j.get("title") or ""
+    if re.search(r"\bintern(ship)?\b|\bco-?op\b|summer (student|associate)|\bstudent\b", t, re.I):
+        return "intern"
+    if re.search(r"part[- ]time", t, re.I):
+        return "part"
+    if re.search(r"\bcontract(or)?\b|\btemp(orary)?\b|freelance|\bper diem\b|\bprn\b|seasonal|fixed[- ]term", t, re.I):
+        return "contract"
+    return "full"
+
+
 def matches(f, j, company, size):
     if f["size"] and size != f["size"]: return False
     if f["levels"] and (j.get("level") or "Mid-level / unspecified") not in f["levels"]: return False
@@ -104,6 +130,9 @@ def matches(f, j, company, size):
                         j.get("category") or "", j.get("region") or ""]).lower()
         if not all(text_match(t, hay) for t in f["q"]): return False
     if not _location_ok(f, j): return False
+    if f["wp"] and work_arrangement(j) not in f["wp"]: return False
+    if f["et"] and employment(j) not in f["et"]: return False
+    if f["pay"] and not j.get("pay"): return False
     if f["only"]:
         from publish import only_here
         if not only_here(j): return False
@@ -113,6 +142,9 @@ def matches(f, j, company, size):
 def describe(f):
     parts = [LEVELS[k] for k in LEVELS if k in f["levels"]] + [FIELDS[i] for i in sorted(f["fields"])]
     parts += sorted(f["locs"])
+    parts += [{"remote": "remote", "hybrid": "hybrid", "onsite": "on-site"}[x] for x in sorted(f["wp"]) if x in ("remote", "hybrid", "onsite")]
+    parts += [{"full": "full-time", "part": "part-time", "contract": "contract", "intern": "internship"}[x] for x in sorted(f["et"]) if x in ("full", "part", "contract", "intern")]
+    if f["pay"]: parts.append("pay shown")
     if f["near"]: parts.append(f"within {f['within']:g} {UNIT} of {f['near']}")
     if f["q"]: parts.append("\u201c" + " ".join(f["q"]) + "\u201d")
     if f["size"]: parts.append("large companies" if f["size"] == "large" else "startups and mid-size")

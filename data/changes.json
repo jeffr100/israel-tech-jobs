@@ -1,5 +1,18 @@
 [
 {
+"date": "2026-12-02",
+"added": 0,
+"removed": 1,
+"added_jobs": [],
+"removed_jobs": [
+{
+"company": "Grafana Labs",
+"title": "Senior Solutions Engineer | Israel | Remote",
+"url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6231343004"
+}
+]
+},
+{
 "date": "2026-12-01",
 "added": 0,
 "removed": 0,

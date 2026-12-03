@@ -194,6 +194,51 @@ def parse_pay(text):
     interval = "hour" if re.search(r"/\s*h|hour", text, re.I) else "year"
     return fmt_pay(min(nums), max(nums), cur, interval)
 
+_PAY_WORDS = re.compile(r"salary|pay\b|pay range|compensation|base|wage|hourly|annual|per year|ote|earn|₪|NIS", re.I)
+_MONEY = r"(?:[$€£₪]|US\$|USD\s?|NIS\s?|ILS\s?)\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([kK]\b)?"
+_RANGE = re.compile(_MONEY + r"\s*(?:-|–|—|to|and)\s*" + _MONEY + r"(.{0,40})", re.S)
+# shekel ranges usually put the currency after the numbers: "25,000-32,000 NIS", "25-32 אלף ₪"
+_ILS_RANGE = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+)\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+)\s*(?:NIS|ILS|₪|ש\"ח|שח)(.{0,40})", re.S)
+
+
+def pay_from_text(text):
+    """A pay range stated in a job description ("The base salary range is $120,000 - $150,000 per year";
+    "$45.00 to $60.00 per hour"), as (pay, yearly US-dollar midpoint), or ("", None). Only ranges near pay
+    words count, so "$2M–$5M in funding" isn't mistaken for a salary."""
+    if not text:
+        return "", None
+    import html as _h
+    t = re.sub(r"<[^>]+>", " ", _h.unescape(_h.unescape(text)))
+    t = re.sub(r"\s+", " ", t)
+    for m in _RANGE.finditer(t):
+        before = t[max(0, m.start() - 160):m.start()]
+        after = m.group(5) or ""
+        if not (_PAY_WORDS.search(before) or _PAY_WORDS.search(after)):
+            continue
+        lo = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+        hi = float(m.group(3).replace(",", "")) * (1000 if m.group(4) else 1)
+        if hi < lo:
+            continue
+        sym = m.group(0).lstrip()[:1]
+        cur = {"$": "USD", "€": "EUR", "£": "GBP", "₪": "ILS"}.get(sym, "ILS" if re.match(r"\s?(NIS|ILS)", m.group(0)) else "USD")
+        if re.search(r"/\s*h(ou)?r|per hour|an hour|hourly", after, re.I) or (hi <= 300 and re.search(r"hour", before[-60:], re.I)):
+            unit = "hour"
+        elif re.search(r"/\s*mo|per month|a month|monthly", after + before[-60:], re.I) or (cur == "ILS" and hi < 200000):
+            unit = "month"
+        else:
+            unit = "year"
+        ok = {"hour": (8, 500), "month": (1000, 200000), "year": (15000, 2000000)}[unit]
+        if not (ok[0] <= lo and hi <= ok[1]) or hi > lo * 4:
+            continue
+        return fmt_pay(lo, hi, cur, unit)
+    for m in _ILS_RANGE.finditer(t):
+        lo, hi = float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))
+        if hi < 1000:      # "25-32 אלף ₪": thousands
+            lo, hi = lo * 1000, hi * 1000
+        if 3000 <= lo <= hi <= 100000 and hi <= lo * 3:
+            return fmt_pay(lo, hi, "ILS", "month")
+    return "", None
+
 
 # ---------- board adapters ----------
 
@@ -202,8 +247,9 @@ def greenhouse(ats):
     out = []
     for j in d.get("jobs", []):
         dept = ", ".join(x.get("name", "") for x in (j.get("departments") or []))
+        pay, payn = pay_from_text(j.get("content"))   # the pay-transparency range in the description
         out.append(job(j.get("title"), (j.get("location") or {}).get("name"), dept,
-                       j.get("absolute_url"), j.get("first_published") or j.get("updated_at")))
+                       j.get("absolute_url"), j.get("first_published") or j.get("updated_at"), pay=pay, payn=payn))
     return out
 
 
@@ -218,6 +264,8 @@ def lever(ats):
             posted = dt.datetime.fromtimestamp(j["createdAt"] / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
         sr = j.get("salaryRange") or {}
         pay, payn = fmt_pay(sr.get("min"), sr.get("max"), sr.get("currency"), sr.get("interval")) if sr else ("", None)
+        if not pay:
+            pay, payn = pay_from_text(" ".join(str(j.get(k) or "") for k in ("additionalPlain", "descriptionPlain")))
         out.append(job(j.get("text"), c.get("location"), c.get("team") or c.get("department"),
                        j.get("hostedUrl"), posted, pay=pay, payn=payn,
                        wp=norm_wp(j.get("workplaceType")), et=norm_et(c.get("commitment"))))

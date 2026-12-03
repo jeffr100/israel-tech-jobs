@@ -124,6 +124,10 @@ select{width:100%;height:40px;border:1.5px solid var(--line);background:var(--pa
 .pager .gap{color:var(--mut);padding:0 2px}
 .pager .range{flex-basis:100%;text-align:center;color:var(--mut);font-size:13px;margin-top:4px}
 .co-more{color:var(--mut);font-size:13px;margin:10px 0 0}
+.minpay{display:flex;align-items:center;gap:.5rem;margin-top:.55rem;font-size:.9rem;color:var(--mut)}
+.minpay select{flex:1;min-width:0}
+.minpay span{width:2.6rem}
+.paywhy{display:block;margin-top:.35rem;color:var(--mut);font-size:.8rem}
 .tag.pay{background:color-mix(in srgb,#1f7a5a 14%,var(--card));color:#17664a;font-weight:600}
 @media (prefers-color-scheme:dark){.tag.pay{color:#7fd6b0}}
 .tag.wp{background:var(--paper);border:1px solid var(--line)}
@@ -285,7 +289,10 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
       <div class="fgroup"><h3>Work arrangement</h3><div class="chips" id="wps"></div></div>
       <div class="fgroup"><h3>Employment</h3><div class="chips" id="ets"></div></div>
       <div class="fgroup"><h3>Pay</h3>
-        <label class="sw"><input type="checkbox" id="payonly"><span>Only jobs that show pay<small id="paynote"></small></span></label></div>
+        <label class="sw"><input type="checkbox" id="payonly"><span>Only jobs that show pay<small id="paynote"></small></span></label>
+        <label class="minpay"><span>From</span><select id="minpay" aria-label="Minimum pay"></select></label>
+        <label class="minpay"><span>To</span><select id="maxpay" aria-label="Maximum pay"></select></label>
+        <small class="paywhy">Jobs whose stated range overlaps these amounts</small></div>
       <div class="fgroup"><h3>Your jobs</h3>
         <label class="sw"><input type="checkbox" id="savedonly"><span>Saved jobs only<small id="savednote">Tap ☆ on a job to save it. Kept in this browser.</small></span></label>
         <label class="sw"><input type="checkbox" id="hideopened"><span>Hide jobs I've opened<small id="openednote"></small></span></label></div>
@@ -540,10 +547,28 @@ function matchScore(j,q){let sc=0;const t=' '+j.title.toLowerCase()+' ',co=j.co.
 /* ---------- state ---------- */
 const PER=25;          // jobs per page
 let ALL=[],COS=[],page=1,HAS_COV=false,LATEST='',FIRST='';
-const S={wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
+/* Pay range filter: a job matches when its stated range overlaps From–To, in the site's usual terms
+   (US: dollars a year; Israel: shekels a month). Hourly and monthly pay are converted. */
+const PAYCFG=LOCCFG.key==='state'
+  ?{sym:'$',per:'year',steps:[40,60,80,100,120,150,180,200,250,300],label:v=>`$${v}K`,unit:'a year'}
+  :{sym:'₪',per:'month',steps:[10,15,20,25,30,35,40,50,60],label:v=>`₪${v}K`,unit:'a month'};
+function payRange(j){
+  if(!j.pay||!j.pay.includes(PAYCFG.sym))return null;
+  const n=[...j.pay.replace(/,/g,'').matchAll(/(\d+(?:\.\d+)?)\s*([KkMm]?)/g)].map(m=>+m[1]*({k:1e3,m:1e6}[m[2].toLowerCase()]||1));
+  if(!n.length)return null;
+  const t=j.pay.toLowerCase();
+  const k=(/hour/.test(t)?2080:/day/.test(t)?260:/week/.test(t)?52:/month/.test(t)?12:1)/(PAYCFG.per==='month'?12:1);
+  return [Math.min(...n)*k,Math.max(...n)*k];
+}
+function payOk(j){
+  if(!S.minPay&&!S.maxPay)return true;
+  const r=payRange(j);if(!r)return false;
+  return (!S.minPay||r[1]>=S.minPay*1000)&&(!S.maxPay||r[0]<=S.maxPay*1000);
+}
+const S={minPay:0,maxPay:0,wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
 const ago=d=>{const t=new Date((LATEST||new Date().toISOString().slice(0,10))+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-d);return t.toISOString().slice(0,10)};
 // Posting-date windows, in days before the latest check ("Today" = posted on the day of the check).
-const DATES=[['','Any time'],['1','Today'],['3','Last 3 days'],['7','Last week'],['14','Last 2 weeks'],['30','Last month'],['90','Last 3 months'],['new','New since last check']];
+const DATES=[['','Any time'],['1','Today'],['3','Last 3 days'],['7','Last week'],['14','Last 2 weeks'],['30','Last month'],['new','New since last check']];
 // A job's date: the employer's posting date if the board gives one; otherwise the day this site first
 // saw it, unless that was the very first check (when every job was "first seen" on the same day).
 const dateOf=j=>j.posted?j.posted.slice(0,10):(j.first_seen&&j.first_seen!==FIRST?j.first_seen:'');
@@ -629,7 +654,7 @@ function filt(){
     &&locOK(j)
     &&inWindow(j,S.dt)
     &&(!S.onlyHere||!HAS_COV||onlyHere(j))
-    &&(!S.wps.size||S.wps.has(j.wp))&&(!S.ets.size||S.ets.has(j.et))&&(!S.payOnly||j.pay)
+    &&(!S.wps.size||S.wps.has(j.wp))&&(!S.ets.size||S.ets.has(j.et))&&(!S.payOnly||j.pay)&&payOk(j)
     &&(!S.savedOnly||SAVED[j.url])&&(!S.hideOpened||!OPENED.has(j.url)));
   const s=S.sort;
   r.sort(s==='co'?(a,b)=>a.co.localeCompare(b.co)||a.title.localeCompare(b.title):s==='title'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>dateOf(b).localeCompare(dateOf(a))||b.first_seen.localeCompare(a.first_seen)||a.co.localeCompare(b.co));
@@ -710,11 +735,11 @@ function renderCos(){
 }
 
 /* ---------- URL hash keeps filters shareable ---------- */
-function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
+function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.minPay)p.set('minpay',S.minPay);if(S.maxPay)p.set('maxpay',S.maxPay);if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
 function writeHash(){const h=hashStr();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
 function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Math.max(1,+p.get('page')||1);
   S.wps=new Set((p.get('wp')||'').split(',').filter(k=>WPS.some(w=>w[0]===k)));S.ets=new Set((p.get('et')||'').split(',').filter(k=>ETS.some(w=>w[0]===k)));
-  S.payOnly=p.get('pay')==='1';$('payonly').checked=S.payOnly;S.savedOnly=p.get('saved')==='1';$('savedonly').checked=S.savedOnly;
+  S.payOnly=p.get('pay')==='1';$('payonly').checked=S.payOnly;S.minPay=+p.get('minpay')||0;$('minpay').value=String(S.minPay);S.maxPay=+p.get('maxpay')||0;$('maxpay').value=String(S.maxPay);S.savedOnly=p.get('saved')==='1';$('savedonly').checked=S.savedOnly;
   S.hideOpened=!!store('hideopened');$('hideopened').checked=S.hideOpened;
   const so=p.get('sort');if(so&&[...$('sort').options].some(o=>o.value===so)){S.sort=so;$('sort').value=so}S.q=p.get('q')||'';$('q').value=S.q;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
 
@@ -743,9 +768,14 @@ $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');
   page=+b.dataset.page;render();
   const top=$('count').getBoundingClientRect().top+scrollY-12;   // back to the top of the results
   window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false});S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';go();renderCos()});
+$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false,minPay:0,maxPay:0});$('minpay').value='0';$('maxpay').value='0';S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';go();renderCos()});
 $('cq').addEventListener('input',renderCos);
 $('payonly').addEventListener('change',e=>{S.payOnly=e.target.checked;go()});
+$('minpay').innerHTML='<option value="0">Any</option>'+PAYCFG.steps.map(v=>`<option value="${v}">${PAYCFG.label(v)} ${PAYCFG.unit}</option>`).join('');
+$('maxpay').innerHTML='<option value="0">Any</option>'+PAYCFG.steps.map(v=>`<option value="${v}">${PAYCFG.label(v)} ${PAYCFG.unit}</option>`).join('');
+// if From ends up above To, move the other one so the range still makes sense
+$('minpay').addEventListener('change',e=>{S.minPay=+e.target.value||0;if(S.maxPay&&S.minPay>S.maxPay){S.maxPay=S.minPay;$('maxpay').value=String(S.maxPay)}go()});
+$('maxpay').addEventListener('change',e=>{S.maxPay=+e.target.value||0;if(S.minPay&&S.maxPay&&S.maxPay<S.minPay){S.minPay=S.maxPay;$('minpay').value=String(S.minPay)}go()});
 $('savedonly').addEventListener('change',e=>{S.savedOnly=e.target.checked;go()});
 $('hideopened').addEventListener('change',e=>{S.hideOpened=e.target.checked;store('hideopened',S.hideOpened);go()});
 $('rows').addEventListener('click',e=>{

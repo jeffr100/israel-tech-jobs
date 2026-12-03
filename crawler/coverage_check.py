@@ -34,6 +34,18 @@ SITES = {"linkedin": "linkedin", "indeed": "indeed", "glassdoor": "glassdoor", "
 # never as "not listed".
 SEARCHED = None
 
+# Only the newest jobs are checked: LinkedIn/Indeed searches are scarce (they block quickly, and the
+# free API plans allow a few hundred a month), and whether a new job reached LinkedIn is what matters.
+NEW_DAYS = int(os.environ.get("COVERAGE_NEW_DAYS") or "7")
+
+
+def _cutoff():
+    return (dt.date.today() - dt.timedelta(days=NEW_DAYS)).isoformat() if NEW_DAYS else ""
+
+
+def _is_new(j, cut):
+    return crawl.job_date(j) >= cut
+
 
 def _searched_after(provider):
     global SEARCHED
@@ -101,10 +113,44 @@ def listings_for(company):
     return out
 
 
+API_USED = 0
+
+
+def _fallback():
+    """A Google Jobs API (SerpApi or JSearch, free plans of a few hundred searches a month) used for the
+    newest jobs when JobSpy couldn't read LinkedIn or Indeed: (provider, key) or None."""
+    if os.environ.get("SERPAPI_KEY"):
+        return "serpapi", os.environ["SERPAPI_KEY"]
+    if os.environ.get("JSEARCH_KEY"):
+        return "jsearch", os.environ["JSEARCH_KEY"]
+    return None
+
+
 def listings_for_job(company, title):
-    """Targeted search for one job: '<title> <company>'. Returns [(title, city, set_of_sites)]."""
+    """Targeted search for one job: '<title> <company>'. Returns [(title, city, set_of_sites)].
+    With JobSpy, a search where LinkedIn or Indeed refused is repeated on a Google Jobs API when one is
+    set up (SERPAPI_KEY or JSEARCH_KEY), up to COVERAGE_API_MAX searches per run (default 8, which keeps
+    a 250-a-month free plan inside its allowance with a daily crawl)."""
+    global SEARCHED, API_USED
     provider = (os.environ.get("JOBSEARCH_PROVIDER") or "").lower()
-    key = (os.environ.get("JOBSEARCH_API_KEY") or "")
+    out = _listings_for_job(company, title, provider, os.environ.get("JOBSEARCH_API_KEY") or "")
+    if provider != "jobspy":
+        return out
+    _searched_after(provider)
+    fb = _fallback()
+    cap = int(os.environ.get("COVERAGE_API_MAX") or "8")
+    if fb and API_USED < cap and not {"linkedin", "indeed"} <= (SEARCHED or set()):
+        try:
+            more = _listings_for_job(company, title, fb[0], fb[1])
+            API_USED += 1
+            SEARCHED = None      # Google Jobs shows which sites (LinkedIn, Indeed …) carry each listing
+            return out + more
+        except Exception as e:
+            print(f"coverage: {fb[0]} search failed: {e}")
+    return out
+
+
+def _listings_for_job(company, title, provider, key):
     country = (os.environ.get("JOBSEARCH_COUNTRY") or "il")
     out = []
     if provider == "jsearch":
@@ -168,9 +214,13 @@ def run(data_dir, only_new=True):
     today = dt.date.today().isoformat()
     checked = 0
     waiting, refused = [], []
-    for name, c in jobs["companies"].items():
+    cut = _cutoff()
+    order = sorted(jobs["companies"].items(),
+                   key=lambda nc: max((crawl.job_date(j) for j in nc[1]["jobs"]), default=""), reverse=True)
+    for name, c in order:
         # technology jobs only (the LinkedIn/Indeed check is shown on the tech site)
         own = [j for j in c["jobs"] if j.get("source") != "aggregator" and (j.get("category") or "group" not in j)]
+        own = [j for j in own if _is_new(j, cut)]   # only jobs listed in the past COVERAGE_NEW_DAYS days
         if not own or (only_new and all("coverage" in j for j in own)):
             continue
         try:
@@ -212,6 +262,7 @@ def per_job(jobs, today):
     default_cap = "100" if (os.environ.get("JOBSEARCH_PROVIDER") or "").lower() == "jobspy" else "200"
     cap = int((os.environ.get("COVERAGE_PER_JOB_MAX") or default_cap) or 0)
     todo = []
+    cut = _cutoff()
     for name, c in jobs["companies"].items():
         for j in c["jobs"]:
             cov = j.get("coverage") or {}
@@ -219,13 +270,15 @@ def per_job(jobs, today):
                 continue
             if cov and (cov.get("linkedin") or cov.get("indeed") or cov.get("glassdoor")):
                 continue   # already found elsewhere; nothing to confirm
-            todo.append((j.get("first_seen", ""), name, j))
+            if _is_new(j, cut):
+                todo.append((crawl.job_date(j), name, j))
     todo.sort(key=lambda x: x[0], reverse=True)
     done = 0
     for _, name, j in todo[:cap or None]:
         try:
             found = listings_for_job(name, j["title"])
-            _searched_after((os.environ.get("JOBSEARCH_PROVIDER") or "").lower())
+            if (os.environ.get("JOBSEARCH_PROVIDER") or "").lower() != "jobspy":
+                _searched_after((os.environ.get("JOBSEARCH_PROVIDER") or "").lower())
         except Exception as e:
             print(f"coverage (per job): {name} / {j['title']}: {e}")
             continue
@@ -236,7 +289,8 @@ def per_job(jobs, today):
             if jobspy_source.LAST_REASON == "blocked" and not set(jobspy_source.listings_sites()) - jobspy_source.stopped_sites():
                 print("coverage (per job): every site has blocked this server for now; stopping until the next run")
                 break
-    print(f"coverage: searched {done} jobs individually ({max(len(todo) - done, 0)} left for later runs)")
+    print(f"coverage: searched {done} of the {len(todo)} jobs from the past {NEW_DAYS} days that still need it"
+          + (f"; Google Jobs API searches used: {API_USED}" if API_USED else ""))
     _report_blocks()
 
 
@@ -244,11 +298,15 @@ def _report_blocks():
     if (os.environ.get("JOBSEARCH_PROVIDER") or "").lower() != "jobspy":
         return
     import jobspy_source
+    for line in jobspy_source.POOL_REPORT:
+        print("coverage: " + line)
     for site, n in sorted(jobspy_source.BLOCKED.items()):
         stop = " and was not asked again" if site in jobspy_source.stopped_sites() else ""
         print(f"coverage: {site} refused {n} searches so far this run{stop} (recorded as 'not checked', not 'not listed')")
-    if jobspy_source.BLOCKED and not os.environ.get("JOBSPY_PROXIES"):
-        print("coverage: these sites block GitHub's servers; the JOBSPY_PROXIES secret (paid proxy) avoids that")
+    if jobspy_source.BLOCKED and not jobspy_source.proxies_configured():
+        print("coverage: these sites block GitHub's servers; proxies in the JOBSPY_PROXIES secrets avoid that")
+    elif jobspy_source.BLOCKED and not jobspy_source.pool():
+        print("coverage: LinkedIn refused every proxy in the pool; free shared proxies are often blocked, residential ones aren't")
 
 
 if __name__ == "__main__":

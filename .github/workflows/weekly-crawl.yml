@@ -34,12 +34,12 @@ jobs:
       go: ${{ steps.check.outputs.go }}
     steps:
       - uses: actions/checkout@v5
-        with: { sparse-checkout: data/site.json, sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: data/jobs.json, sparse-checkout-cone-mode: false }
       - id: check
         env: { TZ: Asia/Jerusalem }
         run: |
           today=$(date +%Y-%m-%d); hour=$(date +%-H)
-          last=$(python3 -c "import json;print(json.load(open('data/site.json')).get('generated',''))" 2>/dev/null || true)
+          last=$(python3 -c "import json;print(json.load(open('data/jobs.json')).get('generated',''))" 2>/dev/null || true)
           go=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "$hour" -lt 6 ]; then go=false; echo "It's $(date +%H:%M) in Israel: waiting for the 6:00 run."; fi
@@ -65,6 +65,15 @@ jobs:
       JOBSEARCH_SCOPE: ${{ vars.JOBSEARCH_SCOPE || secrets.JOBSEARCH_SCOPE }}
       JOBSPY_SITES: ${{ vars.JOBSPY_SITES || secrets.JOBSPY_SITES }}
       JOBSPY_PROXIES: ${{ secrets.JOBSPY_PROXIES }}
+      JOBSPY_PROXIES_2: ${{ secrets.JOBSPY_PROXIES_2 }}
+      JOBSPY_PROXIES_3: ${{ secrets.JOBSPY_PROXIES_3 }}
+      JOBSPY_PROXIES_4: ${{ secrets.JOBSPY_PROXIES_4 }}
+      JOBSPY_PROXIES_5: ${{ secrets.JOBSPY_PROXIES_5 }}
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}      # optional backup for the newest jobs when LinkedIn refuses
+      JSEARCH_KEY: ${{ secrets.JSEARCH_KEY }}
+      COVERAGE_NEW_DAYS: ${{ vars.COVERAGE_NEW_DAYS }}   # check jobs from the past N days (default 7)
+      SITE_MAX_DAYS: ${{ vars.SITE_MAX_DAYS }}       # show jobs from the past N days (default 31)
+      JOBSPY_PROXY_SITES: ${{ vars.JOBSPY_PROXY_SITES || secrets.JOBSPY_PROXY_SITES }}
       JOBSPY_MAX_COMPANIES: ${{ vars.JOBSPY_MAX_COMPANIES || secrets.JOBSPY_MAX_COMPANIES }}
       JOBSEARCH_COUNTRY: ${{ secrets.JOBSEARCH_COUNTRY || 'il' }}
       # Optional: newsletter / blog destinations
@@ -103,7 +112,7 @@ jobs:
         run: |
           git config user.name "jobs-crawler"
           git config user.email "jobs-crawler@users.noreply.github.com"
-          git rm -q --cached --ignore-unmatch data/site-all.json data/places.json   # rebuilt on every publish
+          git rm -q --cached --ignore-unmatch data/site-all.json data/places.json data/site.json data/feed.xml   # rebuilt on every publish
           git add data/
           git diff --cached --quiet || git commit -m "Job crawl $(date -u +%Y-%m-%d)"
           # Someone may have pushed while the crawl ran (a code update, the company finder): catch up and retry.
@@ -117,14 +126,14 @@ jobs:
       - name: Check today's crawl finished
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
         run: |
-          if ! got=$(python3 -c "import json;print(json.load(open('data/site.json')).get('generated',''))" 2>&1); then
-            echo "::error::data/site.json can't be read: $got"; exit 1
+          if ! got=$(python3 -c "import json;print(json.load(open('data/jobs.json')).get('generated',''))" 2>&1); then
+            echo "::error::data/jobs.json can't be read: $got"; exit 1
           fi
           if [ "$got" != "$(date +%Y-%m-%d)" ]; then
-            echo "::error::The site data is dated $got, not today. The crawl did not finish; see the steps above."
+            echo "::error::The job data is dated $got, not today. The crawl did not finish; see the steps above."
             exit 1
           fi
-          echo "Site data is from today ($got)."
+          echo "Job data is from today ($got)."
       - name: Build the public site folder
         run: |
           # Rebuild both data files from jobs.json (tech jobs, and all jobs) and the "All jobs" page.

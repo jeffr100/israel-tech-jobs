@@ -11,3 +11,6 @@ crawler/candidates_techmap.txt
 # rebuilt on every publish
 data/site-all.json
 data/places.json
+# the website's job file and feed: rebuilt from data/jobs.json on every publish
+data/site.json
+data/feed.xml

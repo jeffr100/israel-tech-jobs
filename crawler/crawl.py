@@ -569,11 +569,12 @@ def main():
             new_titles = {(j["title"], j.get("location", "")) for j in jobs}
             for u, o in old_by_url.items():
                 if u not in new_urls and (o["title"], o.get("location", "")) not in new_titles:
-                    removed.append({"company": name, "title": o["title"], "url": u})
+                    removed.append({"company": name, "title": o.get("title", ""), "url": u})
             entry["jobs"] = jobs
             entry["last_ok"] = today
         out_companies[name] = entry
 
+    slim_old(out_companies)
     total = sum(len(v["jobs"]) for v in out_companies.values())
     json.dump(nan_safe({"generated": today, "total_jobs": total, "companies": out_companies}),
               open(jobs_path, "w"), indent=0, ensure_ascii=False)
@@ -599,6 +600,64 @@ def is_tech(j):
     return bool(j.get("category")) or "group" not in j
 
 
+SITE_MAX_DAYS = int(os.environ.get("SITE_MAX_DAYS") or "31")   # the website shows jobs from the past month only
+
+
+def job_date(j):
+    """When a job was listed: the employer's posting date when the job board gives one (and it's a real
+    date), otherwise the day the crawler first saw it. A job kept in brief ("old") is older than anything shown."""
+    if j.get("old"):
+        return ""
+    p = (j.get("posted") or "")[:10]
+    ok = re.fullmatch(r"\d{4}-\d{2}-\d{2}", p) and p <= dt_today()
+    return min(p if ok else "9999", j.get("first_seen") or "9999")
+
+
+def dt_today():
+    import datetime as _d
+    return _d.date.today().isoformat()
+
+
+def recent_only(companies_jobs, days=None):
+    """{name: {"jobs": [...]}} without jobs listed more than `days` (default SITE_MAX_DAYS) ago.
+    jobs.json keeps everything, so first-seen dates aren't lost; only the website leaves old jobs out."""
+    import datetime as _d
+    days = SITE_MAX_DAYS if days is None else days
+    if not days:
+        return companies_jobs
+    cut = (_d.date.today() - _d.timedelta(days=days)).isoformat()
+    out = {}
+    for n, c in companies_jobs.items():
+        keep = [j for j in c["jobs"] if job_date(j) >= cut]
+        if keep:
+            out[n] = dict(c, jobs=keep)
+    return out
+
+
+def slim_old(companies_jobs):
+    """Jobs listed more than SITE_MAX_DAYS ago aren't shown anywhere, so jobs.json keeps only what the next
+    crawl needs to recognise them (web address and
+    first-seen date) — not their full details. Each crawl reads every
+    job afresh from the employer's board, so nothing is lost; it only keeps the saved file (and the repository's
+    history) small. Without this record an undated job that's still open would come back as "new"."""
+    import datetime as _d
+    if not SITE_MAX_DAYS:
+        return companies_jobs
+    cut = (_d.date.today() - _d.timedelta(days=SITE_MAX_DAYS)).isoformat()
+    n = 0
+    for c in companies_jobs.values():
+        out = []
+        for j in c.get("jobs", []):
+            if job_date(j) < cut and not j.get("old"):
+                j, n = {"url": j["url"], "first_seen": j.get("first_seen", ""), "old": 1}, n + 1
+            out.append(j)
+        c["jobs"] = out
+    if n:
+        print(f"{n} jobs listed more than {SITE_MAX_DAYS} days ago kept in brief only")
+    return companies_jobs
+
+
+
 def write_site(companies=None):
     """Bundle everything index.html needs into data/site.json."""
     if companies is None:
@@ -613,13 +672,15 @@ def write_site(companies=None):
             for c in companies]
     # map coordinates for the "near a place" search, and the list of places that search offers
     import geo
-    for c in jobs["companies"].values():
+    for c in recent_only(jobs["companies"]).values():
         geo.place_jobs(c["jobs"])
     json.dump(geo.anchors(), open(os.path.join(DATA, "places.json"), "w"), separators=(",", ":"), ensure_ascii=False)
     hist = [{k: v for k, v in c.items() if k in ("date", "added", "removed")} for c in changes]
     # site.json: technology jobs only (the tech site, digests and alerts); site-all.json: every job.
-    tech = {n: {"jobs": [j for j in c["jobs"] if is_tech(j)]} for n, c in jobs["companies"].items()}
-    every = {n: {"jobs": c["jobs"]} for n, c in jobs["companies"].items()}
+    recent = recent_only(jobs["companies"])
+    tech = {n: {"jobs": [j for j in c["jobs"] if is_tech(j)]} for n, c in recent.items()}
+    tech = {n: c for n, c in tech.items() if c["jobs"]}
+    every = {n: {"jobs": c["jobs"]} for n, c in recent.items()}
     for fname, comp in (("site.json", tech), ("site-all.json", every)):
         json.dump(nan_safe({"generated": jobs["generated"], "first_run": first, "meta": meta, "companies": comp,
                             "changes": hist}),

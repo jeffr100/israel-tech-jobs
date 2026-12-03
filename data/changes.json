@@ -1,5 +1,1204 @@
 [
 {
+"date": "2026-12-03",
+"added": 105,
+"removed": 133,
+"added_jobs": [
+{
+"company": "abra",
+"title": "Network & Information Security Specialist",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/network-information-security-specialist/91.673"
+},
+{
+"company": "ACS Motion Control",
+"title": "מרכיב.ה/מריצ.ה מכני בייצור",
+"url": "https://www.comeet.com/jobs/acs/14.000/job/68.960"
+},
+{
+"company": "AITAN",
+"title": "IT & Security Operations Specialist",
+"url": "https://www.comeet.com/jobs/aitan/FA.006/it-security-operations-specialist/41.672"
+},
+{
+"company": "AlgoSec",
+"title": "AI Enablement Team Lead, Israel",
+"url": "https://www.comeet.com/jobs/algosec/71.006/ai-enablement-team-lead-israel/41.677"
+},
+{
+"company": "AppsFlyer",
+"title": "Backend Software Engineer- 2938",
+"url": "https://careers.appsflyer.com/jobs/position/8897823002?gh_jid=8897823002"
+},
+{
+"company": "Arpeely",
+"title": "Head of Information Security & IT",
+"url": "https://www.comeet.com/jobs/arpeely/57.001/head-of-information-security-it/E0.678"
+},
+{
+"company": "AudioCodes",
+"title": "Assistant Administrator",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/assistant-administrator/3E.571"
+},
+{
+"company": "AudioCodes",
+"title": "Assistant Administrator",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/assistant-administrator/3E.571-02.601"
+},
+{
+"company": "AudioCodes",
+"title": "Senior Systems & Cloud Infrastructure Engineer",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/senior-systems-cloud-infrastructure-engineer/10.675"
+},
+{
+"company": "Bet Shemesh Engines",
+"title": "System Administrator – AI Infrastructure",
+"url": "https://www.comeet.com/jobs/betshemeshengines/1A.002/system-administrator-ai-infrastructure/99.575"
+},
+{
+"company": "Bluevine",
+"title": "Database Reliability Engineer Lead",
+"url": "https://job-boards.greenhouse.io/bluevineisrael/jobs/8221675003"
+},
+{
+"company": "Cato Networks",
+"title": "Senior Software Engineer - Data Security Platform",
+"url": "https://www.catonetworks.com/careers/careers-post/5048743101?gh_jid=5048743101"
+},
+{
+"company": "Cato Networks",
+"title": "Senior Software Engineer - DSPM",
+"url": "https://www.catonetworks.com/careers/careers-post/5048733101?gh_jid=5048733101"
+},
+{
+"company": "CodeValue",
+"title": "Technology Project Manager",
+"url": "https://www.comeet.com/jobs/codevalue/81.009/technology-project-manager/77.470"
+},
+{
+"company": "Crusoe",
+"title": "Senior Cloud Support ​​Engineer",
+"url": "https://jobs.ashbyhq.com/Crusoe/b00c2d8e-89f5-41b9-977c-70a87516675a"
+},
+{
+"company": "Deloitte",
+"title": "Finance Transformation Consultant",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/finance-transformation-consultant/02.562"
+},
+{
+"company": "Deloitte",
+"title": "Finance Transformation Senior Consultant",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/finance-transformation-senior-consultant/3F.572"
+},
+{
+"company": "Deloitte",
+"title": "Product Manager",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/product-manager/3C.17D"
+},
+{
+"company": "Dream",
+"title": "Senior Backend Engineer - Detection",
+"url": "https://www.comeet.com/jobs/dreamgroup/99.002/senior-backend-engineer-detection/03.36D"
+},
+{
+"company": "Dream",
+"title": "Senior Software Engineer- Sphere OS",
+"url": "https://www.comeet.com/jobs/dreamgroup/99.002/senior-software-engineer-sphere-os/C0.677"
+},
+{
+"company": "DRIVENETS",
+"title": "QA E2E Engineer- ACO",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer-aco/51.859"
+},
+{
+"company": "DRIVENETS",
+"title": "Talent Acquisition Specialist",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/talent-acquisition-specialist/81.67A"
+},
+{
+"company": "DRS RADA TECHNOLOGIES",
+"title": "Marketing Manager",
+"url": "https://www.comeet.com/jobs/rada/73.009/marketing-manager/70.677"
+},
+{
+"company": "Eitan Medical",
+"title": "Senior Product Manager – Digital Health Platform",
+"url": "https://www.comeet.com/jobs/eitanmedical/C6.00F/senior-product-manager-digital-health-platform/B0.67A"
+},
+{
+"company": "Elastic",
+"title": "Principal Software Engineer (Java) - Security - Elasticsearch",
+"url": "https://jobs.elastic.co/jobs?gh_jid=8438486&gh_jid=8438486"
+},
+{
+"company": "Fetcherr",
+"title": "Program Manager",
+"url": "https://www.comeet.com/jobs/fetcherr/68.006/program-manager/25.57A"
+},
+{
+"company": "Forter",
+"title": "Operations Analyst Student",
+"url": "https://job-boards.greenhouse.io/forter/jobs/8968403002"
+},
+{
+"company": "Friends",
+"title": "Account Executive - AE",
+"url": "https://www.comeet.com/jobs/friends/81.00F/account-executive-ae/52.635"
+},
+{
+"company": "Friends",
+"title": "Account Executive - AE",
+"url": "https://www.comeet.com/jobs/friends/81.00F/account-executive-ae/52.635-F7.109"
+},
+{
+"company": "Gini Apps",
+"title": "Soc Manager",
+"url": "https://www.comeet.com/jobs/gini-apps/66.000/soc-manager/B0.67C"
+},
+{
+"company": "Glow",
+"title": "Solution Architect",
+"url": "https://jobs.ashbyhq.com/glow/322a269a-baf3-49d5-92c9-7484d5d72560"
+},
+{
+"company": "Guesty",
+"title": "Principal Product Designer",
+"url": "https://www.comeet.com/jobs/guesty/10.000/principal-product-designer/81.677"
+},
+{
+"company": "Helfy",
+"title": "Collections Specialist (German Speaker)",
+"url": "https://www.comeet.com/jobs/helfy/3A.008/collections-specialist-german-speaker/01.670"
+},
+{
+"company": "Helfy",
+"title": "CRO ( Conversion rate optimization ) Manager",
+"url": "https://www.comeet.com/jobs/helfy/3A.008/cro-conversion-rate-optimization-manager/19.572"
+},
+{
+"company": "Integrity Labs",
+"title": "E2E System Operator - Temporary Position",
+"url": "https://www.comeet.com/jobs/integritylabs/43.009/e2e-system-operator-temporary-position/CA.47B"
+},
+{
+"company": "IRONSCALES",
+"title": "Product Manager, Deep Fake",
+"url": "https://www.comeet.com/jobs/ironscales/1A.007/product-manager-deep-fake/98.478"
+},
+{
+"company": "irregular",
+"title": "Administrative Assistant",
+"url": "https://jobs.ashbyhq.com/Irregular/feb00925-54e7-44e4-9bdd-8facfa3e5290"
+},
+{
+"company": "ISI",
+"title": "מהנדס/ת מערכות קליטה ושידור (RF)",
+"url": "https://www.comeet.com/jobs/isi/86.000/rf/F0.675"
+},
+{
+"company": "Island",
+"title": "SecOps IR Engineer",
+"url": "https://www.comeet.com/jobs/island/09.00A/secops-ir-engineer/A9.86B"
+},
+{
+"company": "JDC",
+"title": "מנהל / מנהלת  תוכניות  - ג'וינט אלכא",
+"url": "https://www.comeet.com/jobs/jdc/F3.004/job/12.367"
+},
+{
+"company": "JFrog",
+"title": "Senior Product Manager - Business Applications",
+"url": "https://join.jfrog.com/job/?job=8169233&gh_jid=8169233"
+},
+{
+"company": "JFrog",
+"title": "Senior Software Engineer - Generative AI",
+"url": "https://join.jfrog.com/job/?job=7510102&gh_jid=7510102"
+},
+{
+"company": "Jobgether",
+"title": "Associate Director, Clinical Supply Chain",
+"url": "https://jobs.lever.co/jobgether/f3d36793-e59b-4b25-9706-ea661ea35082"
+},
+{
+"company": "Jobgether",
+"title": "Commercial Counsel",
+"url": "https://jobs.lever.co/jobgether/8a10a420-dbd1-40fb-9793-0548db4ee248"
+},
+{
+"company": "Jobgether",
+"title": "Engineering Manager - Warehouse",
+"url": "https://jobs.lever.co/jobgether/5ece3423-d294-40a5-86a7-1d999c4c95a8"
+},
+{
+"company": "Jobgether",
+"title": "FP&A AI Research Contributor",
+"url": "https://jobs.lever.co/jobgether/84345f84-bcef-4ea0-81a6-64d13fbb79df"
+},
+{
+"company": "Jobgether",
+"title": "Partnerships & Ecosystems Leader",
+"url": "https://jobs.lever.co/jobgether/bfe2f4a3-1622-44ec-93e7-d23527051e78"
+},
+{
+"company": "Jobgether",
+"title": "PR Account Executive, B2B Tech",
+"url": "https://jobs.lever.co/jobgether/20bc04d8-61ca-4160-8e71-26df42f47914"
+},
+{
+"company": "Jobgether",
+"title": "Senior Automation Quality Engineer (Web)",
+"url": "https://jobs.lever.co/jobgether/e27c54df-eb59-4a87-8ab2-558549e32a2a"
+},
+{
+"company": "Jobgether",
+"title": "Senior Infrastructure Engineer",
+"url": "https://jobs.lever.co/jobgether/5590087d-f893-44c6-9dc8-7848235fe294"
+},
+{
+"company": "Jobgether",
+"title": "SMM Manager",
+"url": "https://jobs.lever.co/jobgether/2f3b8a16-1ea2-4ab7-a19a-3928e870ba51"
+},
+{
+"company": "Kayhut",
+"title": "Embedded Systems Vulnerability Researcher",
+"url": "https://www.comeet.com/jobs/kayhut/F0.00B/embedded-systems-vulnerability-researcher/41.C6B"
+},
+{
+"company": "Kela Technologies",
+"title": "Drone Software Engineer (FC & Edge Compute)",
+"url": "https://www.comeet.com/jobs/kelasys/2A.007/drone-software-engineer-fc-edge-compute/71.673"
+},
+{
+"company": "Kendago",
+"title": "Talent Acquisition Partner",
+"url": "https://www.comeet.com/jobs/kendago/49.00E/talent-acquisition-partner/D7.576"
+},
+{
+"company": "KPMG",
+"title": "Banking & Financial Regulation Manager",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/banking-financial-regulation-manager/01.671"
+},
+{
+"company": "KPMG",
+"title": "Data Engineer - Databricks",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/data-engineer-databricks/61.67F"
+},
+{
+"company": "KPMG",
+"title": "Elastic Data Engineer",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/elastic-data-engineer/40.67F"
+},
+{
+"company": "KPMG",
+"title": "Senior Privacy & Data Protection Consultant",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/senior-privacy-data-protection-consultant/01.677"
+},
+{
+"company": "LiveU",
+"title": "Customer Project Manager",
+"url": "https://www.comeet.com/jobs/liveu/90.00C/customer-project-manager/7E.57B"
+},
+{
+"company": "Lumenis",
+"title": "Technical Project Engineer",
+"url": "https://www.comeet.com/jobs/lumenis/A1.00C/technical-project-engineer/F0.679"
+},
+{
+"company": "Mentee Robotics",
+"title": "SLAM Algorithm Engineer",
+"url": "https://www.comeet.com/jobs/mentee_robotics/6A.002/slam-algorithm-engineer/00.67F"
+},
+{
+"company": "Mitiga",
+"title": "Senior AI Security Researcher",
+"url": "https://www.comeet.com/jobs/mitiga/26.00B/senior-ai-security-researcher/C0.674"
+},
+{
+"company": "monday.com",
+"title": "Senior Software Engineer, AI Foundations- BigBrain",
+"url": "https://jobs.ashbyhq.com/monday.com/d1dda5b9-f544-41de-928d-96735f8b28bb"
+},
+{
+"company": "monday.com",
+"title": "Partner Sales Executive - Middle East",
+"url": "https://jobs.ashbyhq.com/monday.com/d6e04c63-8846-48ca-b931-b8641b2d7533"
+},
+{
+"company": "myheritage",
+"title": "Bookkeeper",
+"url": "https://careers.myheritage.com/jobs/8427570?gh_jid=8427570"
+},
+{
+"company": "Navan",
+"title": "Senior Full-Stack AI Engineer, Ava",
+"url": "https://navan.com/careers/openings?gh_jid=8080389"
+},
+{
+"company": "Navan",
+"title": "Staff Full-Stack Engineer, Ava",
+"url": "https://navan.com/careers/openings?gh_jid=8311606"
+},
+{
+"company": "Nayax",
+"title": "Risk & Controls Manager",
+"url": "https://www.comeet.com/jobs/nayax/13.009/risk-controls-manager/01.672"
+},
+{
+"company": "Nayax",
+"title": "Risk and Compliance Operations Manager",
+"url": "https://www.comeet.com/jobs/nayax/13.009/risk-and-compliance-operations-manager/9F.57E"
+},
+{
+"company": "Nebius",
+"title": "Operations Specialist - P2P",
+"url": "https://careers.nebius.com/?gh_jid=5044225101"
+},
+{
+"company": "NICE",
+"title": "Application Security Lead",
+"url": "https://boards.eu.greenhouse.io/nice/jobs/5056262101?gh_jid=5056262101"
+},
+{
+"company": "NICE",
+"title": "Data Scientist",
+"url": "https://boards.eu.greenhouse.io/nice/jobs/5056086101?gh_jid=5056086101"
+},
+{
+"company": "NICE",
+"title": "Global Tax Manager- temporary",
+"url": "https://boards.eu.greenhouse.io/nice/jobs/5056883101?gh_jid=5056883101"
+},
+{
+"company": "Notch",
+"title": "Product Designer (UX & UI)",
+"url": "https://www.comeet.com/jobs/notch/CA.003/product-designer-ux-ui/E0.67D"
+},
+{
+"company": "Nova Ltd.",
+"title": "Field System Engineer- Relocation to Taiwan",
+"url": "https://www.comeet.com/jobs/nova/A5.007/field-system-engineer-relocation-to-taiwan/19.57E"
+},
+{
+"company": "Nova Ltd.",
+"title": "System Engineering Project Lead",
+"url": "https://www.comeet.com/jobs/nova/A5.007/system-engineering-project-lead/C0.670"
+},
+{
+"company": "Nym Health",
+"title": "Applied Research Engineer",
+"url": "https://www.comeet.com/jobs/nymhealth/46.005/applied-research-engineer/75.47B"
+},
+{
+"company": "Parallel Wireless",
+"title": "Junior System Integration Engineer",
+"url": "https://jobs.lever.co/parallelwireless/56786ab6-bdb3-41f2-b749-b77b7c834ef2"
+},
+{
+"company": "Payoneer",
+"title": "Finance Operations Associate",
+"url": "https://www.payoneer.com/careers/position/8208204/?gh_jid=8208204"
+},
+{
+"company": "Payoneer",
+"title": "Software Developer, Payobrain",
+"url": "https://www.payoneer.com/careers/position/8392388/?gh_jid=8392388"
+},
+{
+"company": "Pentera",
+"title": "Senior Software Engineer -  Attack Platform",
+"url": "https://www.comeet.com/jobs/pentera/C5.00D/senior-software-engineer-attack-platform/BB.47E"
+},
+{
+"company": "Pentera",
+"title": "Senior Software Engineer - Attack Infrastructure",
+"url": "https://www.comeet.com/jobs/pentera/C5.00D/senior-software-engineer-attack-infrastructure/2F.074"
+},
+{
+"company": "Realplay",
+"title": "Senior Operations Manager",
+"url": "https://www.comeet.com/jobs/realplay/9A.003/senior-operations-manager/AC.571"
+},
+{
+"company": "Rounds",
+"title": "Head of Compliance & Legal",
+"url": "https://www.comeet.com/jobs/rounds/59.005/head-of-compliance-legal/D0.679"
+},
+{
+"company": "Semperis",
+"title": "Senior DevOps Engineer",
+"url": "https://jobs.ashbyhq.com/semperis/3fcdfa95-56cf-4c43-af9a-800369258bfb"
+},
+{
+"company": "Sett",
+"title": "Senior Account Executive",
+"url": "https://www.comeet.com/jobs/sett/4A.00B/senior-account-executive/81.67C"
+},
+{
+"company": "Similarweb",
+"title": "Customer Success Manager - Enterprise",
+"url": "https://job-boards.greenhouse.io/similarweb/jobs/8437719"
+},
+{
+"company": "Smart-shooter",
+"title": "Senior Buyer",
+"url": "https://www.comeet.com/jobs/smart-shooter/0B.00A/senior-buyer/4C.475"
+},
+{
+"company": "SolarEdge",
+"title": "Junior Hardware Engineer",
+"url": "https://www.comeet.com/jobs/solaredge/71.00A/junior-hardware-engineer/30.672"
+},
+{
+"company": "Spines",
+"title": "PPC Campaign Manager",
+"url": "https://www.comeet.com/jobs/spines/2B.001/ppc-campaign-manager/41.67A"
+},
+{
+"company": "Sygnia",
+"title": "Advanced Monitoring Team Leader",
+"url": "https://www.comeet.com/jobs/sygnia/78.00A/advanced-monitoring-team-leader/E0.677"
+},
+{
+"company": "Sygnia",
+"title": "Cyber Security Consultant",
+"url": "https://www.comeet.com/jobs/sygnia/78.00A/cyber-security-consultant/0F.574"
+},
+{
+"company": "Team8",
+"title": "Team8– AI-Native VC Associate, Cybersecurity & AI Infrastructure",
+"url": "https://www.comeet.com/jobs/team8/61.003/team8-ai-native-vc-associate-cybersecurity-ai-infrastructure/E0.679"
+},
+{
+"company": "Team8",
+"title": "Wisor- Deployment Strategist (DS)",
+"url": "https://www.comeet.com/jobs/team8/61.003/wisor-deployment-strategist-ds/E0.67C"
+},
+{
+"company": "The Jewish Agency for Israel",
+"title": "רכז/ת תפעול",
+"url": "https://www.comeet.com/jobs/jafi/C8.008/job/5D.37D"
+},
+{
+"company": "Transmit Security",
+"title": "Global Procurement Manager",
+"url": "https://www.transmitsecurity.com/about/careers/job?gh_jid=8963308002"
+},
+{
+"company": "Upwind Security",
+"title": "Office Manager",
+"url": "https://www.comeet.com/jobs/upwind/49.004/office-manager/C0.67C"
+},
+{
+"company": "Vega",
+"title": "Forward Deployed Engineer",
+"url": "https://www.comeet.com/jobs/vega/C9.009/forward-deployed-engineer/F0.674"
+},
+{
+"company": "Via",
+"title": "Technical Support Specialist",
+"url": "https://job-boards.greenhouse.io/via/jobs/8966807002"
+},
+{
+"company": "Wix",
+"title": "Business Analyst - Premium Platform",
+"url": "https://jobs.smartrecruiters.com/Wix2/744000164785479"
+},
+{
+"company": "Wix",
+"title": "B2B Finance Business Partner - Base44",
+"url": "https://jobs.smartrecruiters.com/Wix2/744000164750068"
+},
+{
+"company": "Wix",
+"title": "SOC Analyst",
+"url": "https://jobs.smartrecruiters.com/Wix2/744000164737889"
+},
+{
+"company": "XTEND",
+"title": "UAS Operator and Instructor",
+"url": "https://www.comeet.com/jobs/xtend/85.00A/uas-operator-and-instructor/BE.A67"
+},
+{
+"company": "Zero Networks",
+"title": "Customer Success Engineer",
+"url": "https://www.comeet.com/jobs/zeronetworks/39.00F/customer-success-engineer/11.674"
+},
+{
+"company": "ZIM",
+"title": "Claims Adjustor",
+"url": "https://www.comeet.com/jobs/zim/72.008/claims-adjustor/E5.57D"
+}
+],
+"removed_jobs": [
+{
+"company": "abra",
+"title": "Cloud DevOps Engineer",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/cloud-devops-engineer/08.575"
+},
+{
+"company": "abra",
+"title": "Electromechanical Quality Controller",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/electromechanical-quality-controller/20.965"
+},
+{
+"company": "abra",
+"title": "Full Stack Developer",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/full-stack-developer/4A.57F"
+},
+{
+"company": "abra",
+"title": "Infrastructure Coordination Coordinator",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/infrastructure-coordination-coordinator/B2.47B"
+},
+{
+"company": "abra",
+"title": "Mechanical Design Engineer",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/mechanical-design-engineer/E2.475"
+},
+{
+"company": "abra",
+"title": "Salesforce Project Manager",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/salesforce-project-manager/2E.B6D"
+},
+{
+"company": "abra",
+"title": "Senior SOC Analyst",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/senior-soc-analyst/49.57E"
+},
+{
+"company": "abra",
+"title": "Tech Lead DevOps",
+"url": "https://www.comeet.com/jobs/abra_rnd/15.007/tech-lead-devops/8E.477"
+},
+{
+"company": "Airobotics",
+"title": "Production Manager",
+"url": "https://www.comeet.com/jobs/airobotics/AA.005/production-manager/78.373"
+},
+{
+"company": "Aitech",
+"title": "Director of AI Enablement",
+"url": "https://www.comeet.com/jobs/aitechsystems/88.004/director-of-ai-enablement/44.E61"
+},
+{
+"company": "AllCloud",
+"title": "DevOps Engineer",
+"url": "https://www.comeet.com/jobs/allcloud/71.008/devops-engineer/09.E62"
+},
+{
+"company": "AppsFlyer",
+"title": "Bookkeeper - temporary position (Herzliya)- 2904",
+"url": "https://careers.appsflyer.com/jobs/position/8813084002?gh_jid=8813084002"
+},
+{
+"company": "AudioCodes",
+"title": "Logistics Administrator",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/logistics-administrator/3E.571"
+},
+{
+"company": "AudioCodes",
+"title": "Logistics Administrator",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/logistics-administrator/3E.571-02.601"
+},
+{
+"company": "AudioCodes",
+"title": "Sysadmin & Cloud Infrastructure Engineer",
+"url": "https://www.comeet.com/jobs/audiocodes/85.004/sysadmin-cloud-infrastructure-engineer/10.675"
+},
+{
+"company": "Bet Shemesh Engines",
+"title": "מנהל/ת מערכות – תשתיות     AI",
+"url": "https://www.comeet.com/jobs/betshemeshengines/1A.002/ai/99.575"
+},
+{
+"company": "BIRD Aerosystems",
+"title": "RT SW Developer",
+"url": "https://www.comeet.com/jobs/birdaero/97.006/rt-sw-developer/4D.549"
+},
+{
+"company": "Blockaid",
+"title": "Security Researcher",
+"url": "https://www.comeet.com/jobs/blockaid/69.00B/security-researcher/3E.C6A"
+},
+{
+"company": "Cardo Systems",
+"title": "Android Engineer",
+"url": "https://www.comeet.com/jobs/cardosystems/F2.003/android-engineer/E8.37B"
+},
+{
+"company": "Chainalysis",
+"title": "Senior Software Engineer, Aggregation & Search",
+"url": "https://jobs.ashbyhq.com/chainalysis-careers/7fa2cc83-7fe1-4340-b6f7-43ef3fe1b87d"
+},
+{
+"company": "Checkmarx",
+"title": "Senior Software Engineer",
+"url": "https://www.comeet.com/jobs/checkmarx/C0.008/senior-software-engineer/35.27F"
+},
+{
+"company": "Claroty",
+"title": "Product Analyst",
+"url": "https://www.comeet.com/jobs/claroty/F2.004/product-analyst/7C.27C"
+},
+{
+"company": "CommIT",
+"title": "Software Engineer",
+"url": "https://www.comeet.com/jobs/comm-it/76.008/software-engineer/A4.47B"
+},
+{
+"company": "Crusoe",
+"title": "Staff Technical Program Manager",
+"url": "https://jobs.ashbyhq.com/Crusoe/e2b175b1-71ad-4e91-952d-a2e9d913098c"
+},
+{
+"company": "D-Fend Solutions",
+"title": "Market Intelligence Analyst (Drone & Counter-Drone Systems)",
+"url": "https://jobs.lever.co/d-fendsolutions/6a52d9de-ec0e-48f7-8c4f-ba409b0dd256"
+},
+{
+"company": "D-Fend Solutions",
+"title": "Senior Organizational Development (OD) Lead",
+"url": "https://jobs.lever.co/d-fendsolutions/67b5b100-6c79-4c61-a159-7fe815339187"
+},
+{
+"company": "Deloitte",
+"title": "Finance Systems Implementer",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/finance-systems-implementer/02.562"
+},
+{
+"company": "Deloitte",
+"title": "Product Manager- R&D and Innovation Center",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/product-manager-r-d-and-innovation-center/3C.17D"
+},
+{
+"company": "Directeam",
+"title": "Assistant Controller",
+"url": "https://www.comeet.com/jobs/directeam/29.008/assistant-controller/4C.37A"
+},
+{
+"company": "Dream",
+"title": "Senior Program Manager- Temporary",
+"url": "https://www.comeet.com/jobs/dreamgroup/99.002/senior-program-manager-temporary/19.473"
+},
+{
+"company": "DRIVENETS",
+"title": "QA E2E Engineer",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer/51.859"
+},
+{
+"company": "DRIVENETS",
+"title": "Receptionist & People Operations Coordinator",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/receptionist-people-operations-coordinator/4A.371"
+},
+{
+"company": "DRIVENETS",
+"title": "System Architect",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/system-architect/CA.B64"
+},
+{
+"company": "DRS RADA TECHNOLOGIES",
+"title": "Global Growth Manager",
+"url": "https://www.comeet.com/jobs/rada/73.009/global-growth-manager/CF.E69"
+},
+{
+"company": "DRS RADA TECHNOLOGIES",
+"title": "Service Desk Specialist",
+"url": "https://www.comeet.com/jobs/rada/73.009/service-desk-specialist/0B.374"
+},
+{
+"company": "Enlight",
+"title": "Chief Development Officer- Enlight Local",
+"url": "https://www.comeet.com/jobs/enlightenergy/99.006/chief-development-officer-enlight-local/F3.274"
+},
+{
+"company": "Exodigo",
+"title": "Logistics Manager",
+"url": "https://www.comeet.com/jobs/exodigo/89.005/logistics-manager/C0.470"
+},
+{
+"company": "Figma",
+"title": "Manager, Brand - Figma Weave (Tel Aviv, Israel)",
+"url": "https://boards.greenhouse.io/figma/jobs/6266099004?gh_jid=6266099004"
+},
+{
+"company": "Figma",
+"title": "Manager, Designer Advocates - Figma Weave (Tel Aviv, Israel)",
+"url": "https://boards.greenhouse.io/figma/jobs/6266096004?gh_jid=6266096004"
+},
+{
+"company": "Gini Apps",
+"title": "Full Stack Developer",
+"url": "https://www.comeet.com/jobs/gini-apps/66.000/full-stack-developer/43.B69"
+},
+{
+"company": "Global-e",
+"title": "Assistant Controller",
+"url": "https://www.comeet.com/jobs/global-e/62.002/assistant-controller/DA.566"
+},
+{
+"company": "Gong",
+"title": "Senior Data Scientist - AI Research & Reliability",
+"url": "https://job-boards.greenhouse.io/gongio/jobs/4699279006"
+},
+{
+"company": "Gong",
+"title": "Senior Product Writer",
+"url": "https://job-boards.greenhouse.io/gongio/jobs/4724638006"
+},
+{
+"company": "Gong",
+"title": "Software Architect, AI Applications",
+"url": "https://job-boards.greenhouse.io/gongio/jobs/4712289006"
+},
+{
+"company": "groundcover",
+"title": "Director of Talent Acquisition",
+"url": "https://www.comeet.com/jobs/groundcover/88.008/director-of-talent-acquisition/C9.475"
+},
+{
+"company": "Grove Ventures",
+"title": "Rite- Algorithm Developer",
+"url": "https://www.comeet.com/jobs/groveventures/5A.002/rite-algorithm-developer/E7.379"
+},
+{
+"company": "Helfy",
+"title": "CRO ( Conversation rate optimization ) Manager",
+"url": "https://www.comeet.com/jobs/helfy/3A.008/cro-conversation-rate-optimization-manager/19.572"
+},
+{
+"company": "Hello Heart",
+"title": "Machine Learning Engineer",
+"url": "https://job-boards.greenhouse.io/helloheart/jobs/8675737002"
+},
+{
+"company": "INFINIDAT",
+"title": "Hardware Validation Team Lead",
+"url": "https://www.comeet.com/jobs/infinidat/D6.003/hardware-validation-team-lead/C5.57B"
+},
+{
+"company": "INFINIDAT",
+"title": "QA & Automation Team Lead",
+"url": "https://www.comeet.com/jobs/infinidat/D6.003/qa-automation-team-lead/C5.579"
+},
+{
+"company": "INFINIDAT",
+"title": "Scale Testing Team Leader",
+"url": "https://www.comeet.com/jobs/infinidat/D6.003/scale-testing-team-leader/4C.D6F"
+},
+{
+"company": "IRONSCALES",
+"title": "Data Scientist",
+"url": "https://www.comeet.com/jobs/ironscales/1A.007/data-scientist/BC.D6D"
+},
+{
+"company": "IRONSCALES",
+"title": "Product Manager, MSP",
+"url": "https://www.comeet.com/jobs/ironscales/1A.007/product-manager-msp/C7.371"
+},
+{
+"company": "Ivix",
+"title": "Bookkeeper",
+"url": "https://www.comeet.com/jobs/ivix/09.002/bookkeeper/49.471"
+},
+{
+"company": "JFrog",
+"title": "Senior Talent Acquisition Partner",
+"url": "https://join.jfrog.com/job/?job=8401762&gh_jid=8401762"
+},
+{
+"company": "Jobgether",
+"title": "Engineering Productivity Engineer",
+"url": "https://jobs.lever.co/jobgether/a8715c20-8a65-471a-b0c8-5a587d603b91"
+},
+{
+"company": "Jobgether",
+"title": "Head of Payments",
+"url": "https://jobs.lever.co/jobgether/a1a2b6e8-1f06-4067-814a-6ac65bd71a23"
+},
+{
+"company": "Jobgether",
+"title": "Head of Trading Desk Platform (C++)",
+"url": "https://jobs.lever.co/jobgether/714f098e-9000-4341-85e3-dc95c88fd4a5"
+},
+{
+"company": "Jobgether",
+"title": "Human Resources Director | Head Office",
+"url": "https://jobs.lever.co/jobgether/977887e6-0796-4916-9d4b-6e9179cab0f6"
+},
+{
+"company": "Jobgether",
+"title": "Marketing Science Lead",
+"url": "https://jobs.lever.co/jobgether/d560a3b1-8800-46e4-807b-07dd4d12dd6e"
+},
+{
+"company": "Jobgether",
+"title": "Producer (Video Production)",
+"url": "https://jobs.lever.co/jobgether/9b7b598e-bb37-405b-a324-b53752cca020"
+},
+{
+"company": "Jobgether",
+"title": "Senior Executive, Quality Systems",
+"url": "https://jobs.lever.co/jobgether/d3a30e01-0484-49c5-b571-76f0428f4f40"
+},
+{
+"company": "Jobgether",
+"title": "Staff Product Manager, Fintech",
+"url": "https://jobs.lever.co/jobgether/2724cabe-2e5f-4c69-acf4-69577dc25588"
+},
+{
+"company": "Kela Technologies",
+"title": "Support Engineer (NOC / Tier 1)",
+"url": "https://www.comeet.com/jobs/kelasys/2A.007/support-engineer-noc-tier-1/81.A6C"
+},
+{
+"company": "Keshet media group",
+"title": "עוזר.ת אישי.ת למנכ\"ל החטיבה המסחרית",
+"url": "https://www.comeet.com/jobs/keshet/26.009/job/C3.574"
+},
+{
+"company": "KPMG",
+"title": "עו\"ד לביקורת משרדי עו\"ד",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/job/34.070"
+},
+{
+"company": "Medison Pharma",
+"title": "Regulatory Affairs Specialist, Israel",
+"url": "https://www.comeet.com/jobs/medison/67.00A/regulatory-affairs-specialist-israel/D0.472"
+},
+{
+"company": "Medison Pharma",
+"title": "Senior NetSuite Logistics Specialist",
+"url": "https://www.comeet.com/jobs/medison/67.00A/senior-netsuite-logistics-specialist/8B.477"
+},
+{
+"company": "Mindspace",
+"title": "Director of Corporate Development",
+"url": "https://www.comeet.com/jobs/mindspace/71.00B/director-of-corporate-development/FB.475"
+},
+{
+"company": "Mitiga",
+"title": "Principal Cloud Security Researcher",
+"url": "https://www.comeet.com/jobs/mitiga/26.00B/principal-cloud-security-researcher/45.768"
+},
+{
+"company": "Mitiga",
+"title": "Senior SW Engineer",
+"url": "https://www.comeet.com/jobs/mitiga/26.00B/senior-sw-engineer/A5.271"
+},
+{
+"company": "Mixtiles",
+"title": "General Counsel",
+"url": "https://www.mixtiles.com/positions/8595229002?gh_jid=8595229002"
+},
+{
+"company": "Mize",
+"title": "Data Analyst",
+"url": "https://www.comeet.com/jobs/mize/88.000/data-analyst/5F.57A"
+},
+{
+"company": "monday.com",
+"title": "Senior Product Manager - monday agents",
+"url": "https://jobs.ashbyhq.com/monday.com/cca7782a-621d-4d1a-bb58-55204cf80456"
+},
+{
+"company": "monday.com",
+"title": "Senior Software Engineer, AI Foundations (BigBrain)",
+"url": "https://jobs.ashbyhq.com/monday.com/4593c8be-6387-4a61-b498-22997c3090e2"
+},
+{
+"company": "mongodb",
+"title": "Senior Solutions Architect",
+"url": "https://www.mongodb.com/careers/job/?gh_jid=8429866"
+},
+{
+"company": "Moon Active",
+"title": "IP and Brand Protection Specialist - Student Position",
+"url": "https://jobs.ashbyhq.com/moonactive/0c73e027-0efa-4f07-8318-b67661917cce"
+},
+{
+"company": "morning",
+"title": "Business Product Analyst",
+"url": "https://www.comeet.com/jobs/morning/67.000/business-product-analyst/89.378"
+},
+{
+"company": "Nanit",
+"title": "Talent Acquisition Specialist – 12 Months Contract",
+"url": "https://www.nanit.com/pages/careers?gh_jid=6206303004"
+},
+{
+"company": "Nayax",
+"title": "Senior Field Marketing Manager",
+"url": "https://www.comeet.com/jobs/nayax/13.009/senior-field-marketing-manager/C4.476"
+},
+{
+"company": "Nebius",
+"title": "Security Risk Lead",
+"url": "https://careers.nebius.com/?gh_jid=4967584101"
+},
+{
+"company": "NICE",
+"title": "Engineering Group Lead",
+"url": "https://boards.eu.greenhouse.io/nice/jobs/5044085101?gh_jid=5044085101"
+},
+{
+"company": "NICE",
+"title": "Payroll Accountant part-time",
+"url": "https://boards.eu.greenhouse.io/nice/jobs/5010070101?gh_jid=5010070101"
+},
+{
+"company": "Nova Ltd.",
+"title": "Revenue Assistant Controller",
+"url": "https://www.comeet.com/jobs/nova/A5.007/revenue-assistant-controller/AA.47C"
+},
+{
+"company": "Nym Health",
+"title": "NLP Research Engineer",
+"url": "https://www.comeet.com/jobs/nymhealth/46.005/nlp-research-engineer/75.47B"
+},
+{
+"company": "Orbit Communication Systems",
+"title": "Operations Project Manager",
+"url": "https://www.comeet.com/jobs/orbit_communication_systems/2B.008/operations-project-manager/10.67F"
+},
+{
+"company": "OX Security",
+"title": "AI Security Team Leader (Backend Focus)",
+"url": "https://www.comeet.com/jobs/ox_security/F8.006/ai-security-team-leader-backend-focus/B4.074"
+},
+{
+"company": "pagayais",
+"title": "Senior Product Manager",
+"url": "https://job-boards.greenhouse.io/pagayais/jobs/8220151003"
+},
+{
+"company": "Pango",
+"title": "Engineering TL- Growth Team",
+"url": "https://www.comeet.com/jobs/pango/59.002/engineering-tl-growth-team/12.C62"
+},
+{
+"company": "Pango",
+"title": "Product Manager- Billing Platform",
+"url": "https://www.comeet.com/jobs/pango/59.002/product-manager-billing-platform/E1.373"
+},
+{
+"company": "PAPAYA",
+"title": "Treasury Manager",
+"url": "https://www.comeet.com/jobs/papayagaming/46.00B/treasury-manager/E0.479"
+},
+{
+"company": "Paragon",
+"title": "Backend Engineer - Platform",
+"url": "https://www.comeet.com/jobs/paragon/76.006/backend-engineer-platform/C0.D65"
+},
+{
+"company": "Paragon",
+"title": "Security Operation Specialist",
+"url": "https://www.comeet.com/jobs/paragon/76.006/security-operation-specialist/8F.57B"
+},
+{
+"company": "Paragon",
+"title": "Software Engineer",
+"url": "https://www.comeet.com/jobs/paragon/76.006/software-engineer/0F.941"
+},
+{
+"company": "Paragon",
+"title": "Software Engineer - Access infrastructure",
+"url": "https://www.comeet.com/jobs/paragon/76.006/software-engineer-access-infrastructure/E5.24E"
+},
+{
+"company": "Passportcard",
+"title": "נציג/ת Back Office",
+"url": "https://www.comeet.com/jobs/passportcard/92.00A/back-office/AB.476"
+},
+{
+"company": "Pendo",
+"title": "CONTRACTOR: Forward Deployed Engineer, Pendo Predict",
+"url": "https://job-boards.greenhouse.io/pendo/jobs/8839291002"
+},
+{
+"company": "Pentera",
+"title": "Senior Backend Engineer",
+"url": "https://www.comeet.com/jobs/pentera/C5.00D/senior-backend-engineer/2F.074"
+},
+{
+"company": "Pentera",
+"title": "Senior Software Engineer -  Platform",
+"url": "https://www.comeet.com/jobs/pentera/C5.00D/senior-software-engineer-platform/BB.47E"
+},
+{
+"company": "Port",
+"title": "Social Media Manager",
+"url": "https://www.comeet.com/jobs/port/59.004/social-media-manager/26.D62"
+},
+{
+"company": "Realplay",
+"title": "Collectibles Operations Manager",
+"url": "https://www.comeet.com/jobs/realplay/9A.003/collectibles-operations-manager/AC.571"
+},
+{
+"company": "Riskified",
+"title": "Full-Stack Engineer",
+"url": "https://www.riskified.com/careers/job-description/?gh_jid=8785367002"
+},
+{
+"company": "riverside.fm",
+"title": "Account Executive",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/account-executive/99.E6A"
+},
+{
+"company": "riverside.fm",
+"title": "Backend Platform Engineer",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/backend-platform-engineer/3E.576"
+},
+{
+"company": "riverside.fm",
+"title": "DevOps Engineer",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/devops-engineer/9D.C5F"
+},
+{
+"company": "riverside.fm",
+"title": "IT Specialist",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/it-specialist/70.678"
+},
+{
+"company": "riverside.fm",
+"title": "Junior Software Engineer",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/junior-software-engineer/9E.571"
+},
+{
+"company": "riverside.fm",
+"title": "Senior Marketing Designer",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/senior-marketing-designer/FD.270"
+},
+{
+"company": "riverside.fm",
+"title": "Senior Product Designer",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/senior-product-designer/0A.568"
+},
+{
+"company": "riverside.fm",
+"title": "Senior Software Engineer, Live Call Team",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/senior-software-engineer-live-call-team/34.D6E"
+},
+{
+"company": "riverside.fm",
+"title": "VP Marketing",
+"url": "https://www.comeet.com/jobs/riverside-fm/66.009/vp-marketing/17.27F"
+},
+{
+"company": "Rocoto",
+"title": "Lab Student",
+"url": "https://www.comeet.com/jobs/amimon/50.00C/lab-student/5D.471"
+},
+{
+"company": "Rocoto",
+"title": "RF & Regulatory Compliance Engineer",
+"url": "https://www.comeet.com/jobs/amimon/50.00C/rf-regulatory-compliance-engineer/58.47C"
+},
+{
+"company": "Sett",
+"title": "Delivery Operations Manager",
+"url": "https://www.comeet.com/jobs/sett/4A.00B/delivery-operations-manager/9D.A69"
+},
+{
+"company": "Skapion",
+"title": "Senior DevOps Engineer",
+"url": "https://www.comeet.com/jobs/skapion/2B.00F/senior-devops-engineer/7E.470"
+},
+{
+"company": "Smart-shooter",
+"title": "Procurement Specialist",
+"url": "https://www.comeet.com/jobs/smart-shooter/0B.00A/procurement-specialist/4C.475"
+},
+{
+"company": "Smart-shooter",
+"title": "מהנדס/ת בקרה",
+"url": "https://www.comeet.com/jobs/smart-shooter/0B.00A/job/46.37E"
+},
+{
+"company": "SolarEdge",
+"title": "Senior Thermal Analysis Engineer",
+"url": "https://www.comeet.com/jobs/solaredge/71.00A/senior-thermal-analysis-engineer/C6.470"
+},
+{
+"company": "Sygnia",
+"title": "FP&A Analyst",
+"url": "https://www.comeet.com/jobs/sygnia/78.00A/fp-a-analyst/21.470"
+},
+{
+"company": "SysAid Technologies",
+"title": "Brand Designer (Maternity Leave Cover)",
+"url": "https://www.comeet.com/jobs/sysaid/43.00A/brand-designer-maternity-leave-cover/B6.470"
+},
+{
+"company": "Team8",
+"title": "Popai Health- Senior Product Manager",
+"url": "https://www.comeet.com/jobs/team8/61.003/popai-health-senior-product-manager/35.27E"
+},
+{
+"company": "The Jewish Agency for Israel",
+"title": "ממונה מערכות מידע בכיר/ה",
+"url": "https://www.comeet.com/jobs/jafi/C8.008/job/47.572"
+},
+{
+"company": "The Jewish Agency for Israel",
+"title": "מנהל/ת פרויקט הקמת בית העצמאות",
+"url": "https://www.comeet.com/jobs/jafi/C8.008/job/8E.47C"
+},
+{
+"company": "Transmit Security",
+"title": "IT Manager",
+"url": "https://www.transmitsecurity.com/about/careers/job?gh_jid=8533931002"
+},
+{
+"company": "Trigo",
+"title": "Data Engineer",
+"url": "https://www.comeet.com/jobs/trigo/A6.005/data-engineer/92.A5A"
+},
+{
+"company": "Tufin",
+"title": "Assistant Controller",
+"url": "https://www.comeet.com/jobs/tufin/A1.00B/assistant-controller/8E.472"
+},
+{
+"company": "U.P.PRO",
+"title": "AI Developer – Agentic AI",
+"url": "https://www.comeet.com/jobs/uppro/18.003/ai-developer-agentic-ai/E6.D62"
+},
+{
+"company": "Upwind Security",
+"title": "Full Stack Engineer",
+"url": "https://www.comeet.com/jobs/upwind/49.004/full-stack-engineer/8F.570"
+},
+{
+"company": "We Ankor",
+"title": "AWS Engineer / Architect",
+"url": "https://www.comeet.com/jobs/weankor/C6.008/aws-engineer-architect/AF.C67"
+},
+{
+"company": "We Ankor",
+"title": "Cyber Security Analyst",
+"url": "https://www.comeet.com/jobs/weankor/C6.008/cyber-security-analyst/3A.479"
+},
+{
+"company": "Welo Global",
+"title": "Junior Hebrew Linguist",
+"url": "https://jobs.lever.co/weloglobal/86127b53-2652-4d4a-9a2a-57c1235e95aa"
+},
+{
+"company": "Xsight Labs",
+"title": "HR Business Partner (HRBP)",
+"url": "https://www.comeet.com/jobs/xsightlabs/46.00C/hr-business-partner-hrbp/C7.479"
+},
+{
+"company": "Zafran Security",
+"title": "Senior Software Engineer – Remediation Workflows",
+"url": "https://jobs.ashbyhq.com/zafran-security/62b02f77-ef83-4bcb-b5ee-330a247085a5"
+}
+]
+},
+{
 "date": "2026-12-02",
 "added": 0,
 "removed": 1,

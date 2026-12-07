@@ -31,6 +31,7 @@ def sync_share_tags(html):
 swap('<script src="site.config.js"></script>',
      '<script src="../site.config.js"></script>\n<script>window.PAGE={all:true,data:"../data/site-all.json"}</script>')
 swap('href="data/feed.xml"', 'href="../data/feed.xml"')
+swap('<link rel="preload" href="data/site.json" as="fetch"', '<link rel="preload" href="../data/site-all.json" as="fetch"')
 swap('<a class="brand" href="./">', '<a class="brand" href="../">')
 swap('<a class="nav" href="all/" id="otherpage">All jobs in Israel</a>', '<a class="nav" href="../" id="otherpage">Tech jobs only</a>')
 start = s.index("<title>"); end = s.index("</title>") + len("</title>")

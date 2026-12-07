@@ -101,9 +101,25 @@ jobs:
       - name: Install JobSpy (only used when JOBSEARCH_PROVIDER is jobspy)
         if: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl)) && env.JOBSEARCH_PROVIDER == 'jobspy' }}
         run: pip install python-jobspy
+      # Full job descriptions (for the job pages) live on the "desc-data" branch, replaced each run,
+      # so they never enter the main branch's history.
+      - name: Saved job descriptions from the desc-data branch
+        run: |
+          if git fetch -q --depth 1 origin desc-data 2>/dev/null; then
+            git show origin/desc-data:desc.json.gz > data/desc.json.gz && echo "descriptions: $(du -h data/desc.json.gz | cut -f1)"
+          fi
       - name: Crawl job boards (Israel tech jobs)
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
         run: python3 crawler/crawl.py
+      - name: Save job descriptions to the desc-data branch
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
+        continue-on-error: true
+        run: |
+          if [ ! -f data/desc.json.gz ]; then exit 0; fi
+          rm -rf /tmp/dd && mkdir -p /tmp/dd && cp data/desc.json.gz /tmp/dd/
+          cd /tmp/dd && git init -q -b desc-data
+          git add -A && git -c user.name=jobs-crawler -c user.email=jobs-crawler@users.noreply.github.com commit -q -m "Job descriptions $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" desc-data
       - name: Write digest and publish to newsletter / WordPress (if configured)
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
         run: python3 crawler/publish.py
@@ -144,8 +160,11 @@ jobs:
           cp all/index.html _site/all/
           cp data/site.json data/site-all.json data/places.json data/feed.xml _site/data/
           for f in data/kw.json data/kw-all.json; do if [ -f "$f" ]; then cp "$f" _site/data/; fi; done
+          if [ ! -f data/desc.json.gz ] && git fetch -q --depth 1 origin desc-data 2>/dev/null; then
+            git show origin/desc-data:desc.json.gz > data/desc.json.gz || true
+          fi
           # one page per job (for Google job search), sitemap.xml and robots.txt
-          python3 crawler/make_job_pages.py --out _site --site-url "$SITE_URL" --name "Tech Jobs in Israel" --country IL --pages all/ || echo "::warning::job pages not built"
+          python3 crawler/make_job_pages.py --out _site --site-url "$SITE_URL" --name "Tech Jobs in Israel" --noun Tech --country IL --pages all/ || echo "::warning::job pages not built"
           touch _site/.nojekyll
       - if: ${{ vars.HOSTING != 'netlify' }}
         uses: actions/configure-pages@v5

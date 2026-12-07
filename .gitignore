@@ -16,3 +16,5 @@ data/site.json
 data/feed.xml
 # search words for the pages: rebuilt on every publish
 data/kw*.json
+# full job descriptions: kept on the desc-data branch
+data/desc.json.gz

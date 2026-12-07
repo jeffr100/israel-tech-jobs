@@ -9,8 +9,12 @@
 <meta property="og:title" content="All jobs in Israel — openings from company career pages">
 <meta property="og:description" content="Every job in Israel we can read straight from company career pages: technology, sales, finance, healthcare, operations, retail and more, checked every day.">
 <meta name="twitter:card" content="summary">
+<!-- the job list starts downloading before anything else; fonts load without holding up the page -->
+<link rel="preload" href="../data/site-all.json" as="fetch" crossorigin="anonymous" id="predata">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="alternate" type="application/rss+xml" title="New jobs" href="../data/feed.xml">
 <script src="../site.config.js"></script>
 <script>window.PAGE={all:true,data:"../data/site-all.json"}</script>
@@ -308,6 +312,13 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
         <label class="minpay"><span>From</span><select id="minpay" aria-label="Minimum pay"></select></label>
         <label class="minpay"><span>To</span><select id="maxpay" aria-label="Maximum pay"></select></label>
         <small class="paywhy">Jobs whose stated range overlaps these amounts</small></div>
+      <div class="fgroup" id="reqgroup" hidden><h3>Requirements</h3>
+        <label class="minpay"><span>Degree</span><select id="deg" aria-label="Your highest degree"><option value="">Any</option><option value="bs">I have a bachelor's</option><option value="ms">I have a master's</option><option value="phd">I have a PhD</option><option value="phdonly">PhD jobs only</option></select></label>
+        <label class="minpay"><span>Years</span><select id="yx" aria-label="Years of experience asked for"><option value="">Any</option><option value="2">Asks for 0–2 years</option><option value="5">Asks for up to 5 years</option><option value="9">Asks for up to 9 years</option><option value="10">Asks for 10+ years</option></select></label>
+        <label class="sw"><input type="checkbox" id="visayes"><span>Mentions visa sponsorship</span></label>
+        <label class="sw"><input type="checkbox" id="visano"><span>Hide jobs that won't sponsor a visa</span></label>
+        <label class="sw"><input type="checkbox" id="noclr"><span>Hide jobs needing a security clearance</span></label>
+        <small class="paywhy">Read from each job's description where the employer's board shares it. Jobs that don't say are kept, except with "PhD jobs only", "10+ years" or "Mentions visa sponsorship".</small></div>
       <div class="fgroup"><h3>Your jobs</h3>
         <label class="sw"><input type="checkbox" id="savedonly"><span>Saved jobs only<small id="savednote">Tap ☆ on a job to save it. Kept in this browser.</small></span></label>
         <label class="sw"><input type="checkbox" id="hideopened"><span>Hide jobs I've opened<small id="openednote"></small></span></label>
@@ -377,7 +388,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
   <section class="lower">
     <div>
       <h2>Companies</h2>
-      <p class="co-az" id="coaz" hidden><a href="companies/">Every company A–Z, with its own page of jobs</a></p>
+      <p class="co-az" id="coaz" hidden><a href="companies/">Every company A–Z, with its own page of jobs</a> · <a href="find/">Browse by field and place</a></p>
       <div class="co-tools"><input id="cq" type="search" placeholder="Find a company" aria-label="Find a company">
         <label><input type="checkbox" id="onlyjobs" checked> With jobs listed</label><span id="ccount" style="color:var(--mut);font-size:13px"></span></div>
       <div class="co-list" id="cos"></div>
@@ -612,7 +623,7 @@ function payOk(j){
   const r=payRange(j);if(!r)return false;
   return (!S.minPay||r[1]>=S.minPay*1000)&&(!S.maxPay||r[0]<=S.maxPay*1000);
 }
-const S={showHidden:false,in:'',minPay:0,maxPay:0,wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
+const S={deg:'',yx:'',visaYes:false,visaNo:false,noClr:false,showHidden:false,in:'',minPay:0,maxPay:0,wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
 // date windows count back from today, the same way the "Posted 3 days ago" labels do
 const ago=d=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()-d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // Posting-date windows, in days before the latest check ("Today" = posted on the day of the check).
@@ -623,12 +634,15 @@ const dateOf=j=>j.posted?j.posted.slice(0,10):(j.first_seen&&j.first_seen!==FIRS
 const inWindow=(j,w)=>{if(!w)return true;if(w==='new')return j.first_seen===LATEST&&LATEST!==FIRST;if(w==='visit')return !!PREV_VISIT&&j.first_seen>PREV_VISIT&&j.first_seen!==FIRST;const d=dateOf(j);return !!d&&d>=ago(+w-1)};
 
 function load(d){
-  LATEST=d.generated;FIRST=d.first_run;STEMMED=false;
+  LATEST=d.generated;FIRST=d.first_run;STEMMED=false;setTimeout(()=>{const g=$('reqgroup');if(g)g.hidden=!ALL.some(j=>j.deg||j.yx!=null||j.vs||j.clr)},0);
   const meta=Object.fromEntries((d.meta||[]).map(c=>[c.name,c]));
   for(const [name,c] of Object.entries(d.companies)){
     const m=meta[name]||{};
     let ji=0;
     for(const j of c.jobs){const _i=ji++;
+      if(c.u)j.url=c.u+j.url;                       // compact form: shared address prefix
+      if(!j.first_seen)j.first_seen=j.posted||FIRST;  // and "first seen" left out when it equals the posting date
+      if(j.cv){const v=x=>x==='1'?true:x==='0'?false:null;j.coverage={linkedin:v(j.cv[0]),indeed:v(j.cv[1]),glassdoor:v(j.cv[2]),google:v(j.cv[3])}}
       const lv=LV[j.level]?j.level:'Mid-level / unspecified';
       ALL.push({...j,co:name,size:m.size||'small',from:j.source==='aggregator'?'aggregator':'board',reg:j.region?[j.region]:[],lv,
         fld:[fieldIndex(j.category||j.group)],_i,
@@ -705,7 +719,7 @@ function filt(){
     &&inWindow(j,S.dt)
     &&(!S.onlyHere||!HAS_COV||onlyHere(j))
     &&(!S.wps.size||S.wps.has(j.wp))&&(!S.ets.size||S.ets.has(j.et))&&(!S.payOnly||j.pay)&&payOk(j)
-    &&(!S.savedOnly||SAVED[j.url])&&(!S.hideOpened||!OPENED.has(j.url))&&(S.showHidden||S.savedOnly||!isHidden(j)));
+    &&(!S.savedOnly||SAVED[j.url])&&(!S.hideOpened||!OPENED.has(j.url))&&(S.showHidden||S.savedOnly||!isHidden(j))&&reqOK(j));
   const s=S.sort;
   r.sort(s==='co'?(a,b)=>a.co.localeCompare(b.co)||a.title.localeCompare(b.title):s==='title'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>dateOf(b).localeCompare(dateOf(a))||b.first_seen.localeCompare(a.first_seen)||a.co.localeCompare(b.co));
   if(s==='pay')return r.sort((a,b)=>(b.payn||0)-(a.payn||0));
@@ -734,13 +748,27 @@ function onSite(j){
   const age=Math.round((new Date(TODAY_STR+'T12:00')-new Date(LATEST+'T12:00'))/864e5);
   if(age>2)return'';
   return `<span class="tag ok" title="Listed on ${esc(j.co)}'s own job board when we checked ${age<=0?'today':age===1?'yesterday':'2 days ago'}">✓ Open on company site</span>`}
+/* Requirements read from descriptions: deg = the lowest degree the posting accepts, yx = fewest years asked for,
+   vs = visa sponsorship ("yes"/"no"), clr = security clearance. Jobs that don't say pass every "up to" filter. */
+const DEGN={bs:1,ms:2,phd:3};
+function reqOK(j){
+  if(S.deg==='phdonly'){if(j.deg!=='phd')return false}
+  else if(S.deg&&j.deg&&DEGN[j.deg]>DEGN[S.deg])return false;
+  if(S.yx==='10'){if(!(j.yx>=10))return false}
+  else if(S.yx&&j.yx!=null&&j.yx>+S.yx)return false;
+  if(S.visaYes&&j.vs!=='yes')return false;
+  if(S.visaNo&&j.vs==='no')return false;
+  if(S.noClr&&j.clr)return false;
+  return true}
+function reqTags(j){return (j.vs==='yes'?'<span class="tag wp">Visa sponsorship</span>':'')+(j.clr?'<span class="tag wp">Clearance</span>':'')
+  +(j.deg==='phd'?'<span class="tag">PhD</span>':'')+(j.yx!=null&&j.yx>0?`<span class="tag">${j.yx}+ yrs</span>`:'')}
 function row(j){
   const isNew=(j.first_seen===LATEST&&LATEST!==FIRST)||(!!PREV_VISIT&&j.first_seen>PREV_VISIT&&j.first_seen!==FIRST);
   const day=j.posted||j.first_seen,when=(j.posted?'Posted ':'Found ')+whenText(day);
   return `<article class="job${OPENED.has(j.url)?' opened':''}" data-url="${esc(j.url)}"><div class="tick" style="background:${LV[j.lv].color}" title="${LV[j.lv].name}"></div><div class="mono t${coTint(j.co)}" aria-hidden="true">${esc(initials(j.co))}</div><div>
     <h4><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h4>
     <div class="co"><button type="button" data-co="${esc(j.co)}">${esc(j.co)}</button>${j.location?`<span class="dot">${esc(j.location.length>70?j.location.slice(0,67)+'…':j.location)}</span>`:''}${j.size==='large'?'<span class="dot">large company</span>':''}${j.from==='aggregator'?`<span class="dot">via ${esc(j.via||'job search')}</span>`:''}</div>
-    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${covTag(j)}${onSite(j)}</div>
+    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${reqTags(j)}${covTag(j)}${onSite(j)}</div>
     <div class="hidebar" hidden>Hide <button type="button" data-hide-job>this job</button><button type="button" data-hide-co>every job at ${esc(j.co)}</button><button type="button" data-hide-x>Cancel</button></div>
   </div><div class="side"><button class="star" type="button" data-save aria-pressed="${!!SAVED[j.url]}" aria-label="${SAVED[j.url]?'Saved. Tap to remove':'Save this job'}" title="${SAVED[j.url]?'Saved':'Save'}">${SAVED[j.url]?'★':'☆'}</button><button class="star act" type="button" data-share aria-label="Share this job" title="Share">↗</button><button class="star act" type="button" data-hide aria-label="Hide this job" title="Hide">✕</button>${isNew?'<div class="new">New</div>':''}<div class="ago" title="${esc(day||'')}">${esc(when)}</div>${OPENED.has(j.url)?'<div class="opened-l">Opened</div>':''}</div></article>`;
 }
@@ -793,11 +821,11 @@ function renderCos(){
 }
 
 /* ---------- URL hash keeps filters shareable ---------- */
-function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.in)p.set('in',S.in);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.minPay)p.set('minpay',S.minPay);if(S.maxPay)p.set('maxpay',S.maxPay);if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
+function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.in)p.set('in',S.in);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.minPay)p.set('minpay',S.minPay);if(S.maxPay)p.set('maxpay',S.maxPay);if(S.deg)p.set('deg',S.deg);if(S.yx)p.set('yx',S.yx);if(S.visaYes)p.set('visa','yes');if(S.visaNo)p.set('novisa','hide');if(S.noClr)p.set('clr','hide');if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
 function writeHash(){const h=hashStr();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
 function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Math.max(1,+p.get('page')||1);
   S.wps=new Set((p.get('wp')||'').split(',').filter(k=>WPS.some(w=>w[0]===k)));S.ets=new Set((p.get('et')||'').split(',').filter(k=>ETS.some(w=>w[0]===k)));
-  S.payOnly=p.get('pay')==='1';$('payonly').checked=S.payOnly;S.minPay=+p.get('minpay')||0;$('minpay').value=String(S.minPay);S.maxPay=+p.get('maxpay')||0;$('maxpay').value=String(S.maxPay);S.savedOnly=p.get('saved')==='1';$('savedonly').checked=S.savedOnly;
+  S.payOnly=p.get('pay')==='1';$('payonly').checked=S.payOnly;S.minPay=+p.get('minpay')||0;$('minpay').value=String(S.minPay);S.maxPay=+p.get('maxpay')||0;$('maxpay').value=String(S.maxPay);S.deg=['bs','ms','phd','phdonly'].includes(p.get('deg'))?p.get('deg'):'';$('deg').value=S.deg;S.yx=['2','5','9','10'].includes(p.get('yx'))?p.get('yx'):'';$('yx').value=S.yx;S.visaYes=p.get('visa')==='yes';$('visayes').checked=S.visaYes;S.visaNo=p.get('novisa')==='hide';$('visano').checked=S.visaNo;S.noClr=p.get('clr')==='hide';$('noclr').checked=S.noClr;S.savedOnly=p.get('saved')==='1';$('savedonly').checked=S.savedOnly;
   S.hideOpened=!!store('hideopened');$('hideopened').checked=S.hideOpened;
   const so=p.get('sort');if(so&&[...$('sort').options].some(o=>o.value===so)){S.sort=so;$('sort').value=so}S.q=p.get('q')||'';$('q').value=S.q;S.in=['title','co'].includes(p.get('in'))?p.get('in'):'';$('qin').value=S.in;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
 
@@ -814,6 +842,11 @@ document.addEventListener('click',e=>{
 for(const cb of document.querySelectorAll('[data-t]'))cb.addEventListener('change',()=>{S.tog[cb.dataset.t]=cb.checked;go();renderCos()});
 $('onlyhere').addEventListener('change',e=>{S.onlyHere=e.target.checked;go()});
 $('qin').addEventListener('change',e=>{S.in=e.target.value;go()});
+$('deg').addEventListener('change',e=>{S.deg=e.target.value;go()});
+$('yx').addEventListener('change',e=>{S.yx=e.target.value;go()});
+$('visayes').addEventListener('change',e=>{S.visaYes=e.target.checked;go()});
+$('visano').addEventListener('change',e=>{S.visaNo=e.target.checked;go()});
+$('noclr').addEventListener('change',e=>{S.noClr=e.target.checked;go()});
 if(!KWURL)$('qin').options[0].text='Everything (title, company, place)';   // no description words on this page
 let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value;go()},150)});
 for(const k of ['sort'])$(k).addEventListener('change',e=>{S[k]=e.target.value;go()});
@@ -828,7 +861,7 @@ $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');
   page=+b.dataset.page;render();
   const top=$('count').getBoundingClientRect().top+scrollY-12;   // back to the top of the results
   window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',in:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false,minPay:0,maxPay:0});$('minpay').value='0';$('maxpay').value='0';S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';$('qin').value='';go();renderCos()});
+$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',in:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false,minPay:0,maxPay:0,deg:'',yx:'',visaYes:false,visaNo:false,noClr:false});$('minpay').value='0';$('maxpay').value='0';$('deg').value='';$('yx').value='';$('visayes').checked=false;$('visano').checked=false;$('noclr').checked=false;S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';$('qin').value='';go();renderCos()});
 $('cq').addEventListener('input',renderCos);
 $('payonly').addEventListener('change',e=>{S.payOnly=e.target.checked;go()});
 $('minpay').innerHTML='<option value="0">Any</option>'+PAYCFG.steps.map(v=>`<option value="${v}">${PAYCFG.label(v)} ${PAYCFG.unit}</option>`).join('');
@@ -947,7 +980,7 @@ function ads(){
   }
 }
 
-fetch(PAGE.data).then(r=>r.json()).then(load).catch(()=>{
+fetch(PAGE.data).then(r=>r.json()).then(d=>new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(d),0)))).then(load).catch(()=>{
   $('count').textContent=location.protocol==='file:'?'Start the local server to load jobs':'Could not load the job data';
   $('empty').hidden=false;$('empty').textContent=location.protocol==='file:'?'This page needs a small local web server to read its data. Double-click start_site.command (Mac) or start_site.bat (Windows), or run "python3 -m http.server 8000" in this folder, then open http://localhost:8000.':'data/site.json is missing or unreadable. Run python3 crawler/crawl.py to create it.';
 });

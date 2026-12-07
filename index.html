@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech Jobs in Israel — computer science and high-tech openings from company career pages</title>
 <meta name="description" content="Search software, data, AI, security, chip, hardware, engineering and medtech jobs in Israel, read straight from company career pages every day.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tech Jobs in Israel — computer science and high-tech openings from company career pages">
+<meta property="og:description" content="Search software, data, AI, security, chip, hardware, engineering and medtech jobs in Israel, read straight from company career pages every day.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="New jobs" href="data/feed.xml">
@@ -58,6 +62,8 @@ aside{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;paddi
 .search{position:relative;display:block}
 .search input{width:100%;height:44px;border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r1);padding:0 12px 0 36px;font-size:15px}
 .search input:focus{border-color:var(--hem-2);outline:none}
+.qin{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.85rem;color:var(--mut)}
+.qin select{flex:1;min-width:0}
 .search svg{position:absolute;left:11px;top:13px;color:var(--mut)}
 select{width:100%;height:40px;border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r1);padding:0 10px}
 .multi{border:1.5px solid var(--line);border-radius:var(--r1);background:var(--paper)}
@@ -131,6 +137,13 @@ select{width:100%;height:40px;border:1.5px solid var(--line);background:var(--pa
 .tag.pay{background:color-mix(in srgb,#1f7a5a 14%,var(--card));color:#17664a;font-weight:600}
 @media (prefers-color-scheme:dark){.tag.pay{color:#7fd6b0}}
 .tag.wp{background:var(--paper);border:1px solid var(--line)}
+.co-az{margin:-4px 0 10px;font-size:13.5px}
+.star.act{font-size:14px;opacity:.55}.star.act:hover,.star.act:focus-visible{opacity:1}
+.tag.ok{background:transparent;border:1px solid var(--line);color:var(--ok)}
+.hidebar{margin-top:8px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hidebar button,.hidnote button{all:unset;cursor:pointer;color:var(--hem-2);text-decoration:underline;text-underline-offset:2px}
+.hidebar button:focus-visible,.hidnote button:focus-visible{outline:2px solid var(--hem-2);outline-offset:2px}
+.hidnote{margin-top:8px;font-size:12.5px;color:var(--mut)}
 .star{all:unset;cursor:pointer;font-size:19px;line-height:1;color:var(--mut);padding:2px 4px;border-radius:6px}
 .star:hover{color:var(--hem)}.star[aria-pressed="true"]{color:#c48a00}
 .star:focus-visible{outline:2px solid var(--hem-2)}
@@ -282,7 +295,8 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
     <div class="fbox" id="fbox" data-open="false">
       <div class="fgroup">
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Title, company, skill or city" aria-label="Search jobs"></label>
+        <input id="q" type="search" placeholder="Title, company, skill or tool" aria-label="Search jobs"></label>
+        <div class="qin"><label for="qin">Search in</label><select id="qin"><option value="">Everything, including job descriptions</option><option value="title">Job titles only</option><option value="co">Company names only</option></select></div>
       </div>
       <div class="fgroup"><h3>Seniority</h3><div class="chips" id="levels"></div></div>
       <div class="fgroup"><h3>Job type</h3><div class="chips" id="fields"></div></div>
@@ -295,7 +309,8 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
         <small class="paywhy">Jobs whose stated range overlaps these amounts</small></div>
       <div class="fgroup"><h3>Your jobs</h3>
         <label class="sw"><input type="checkbox" id="savedonly"><span>Saved jobs only<small id="savednote">Tap ☆ on a job to save it. Kept in this browser.</small></span></label>
-        <label class="sw"><input type="checkbox" id="hideopened"><span>Hide jobs I've opened<small id="openednote"></small></span></label></div>
+        <label class="sw"><input type="checkbox" id="hideopened"><span>Hide jobs I've opened<small id="openednote"></small></span></label>
+        <div class="hidnote" id="hidnote" hidden></div></div>
       <div class="fgroup"><h3>Location</h3>
         <details class="multi"><summary id="locsum">All of Israel</summary><div class="mlist" id="loc" role="group" aria-label="Areas"></div></details>
         <div class="near"><input id="near" type="search" list="nearlist" placeholder="Near a city or town (English or Hebrew)" autocomplete="off" aria-label="Near a city or town"><select id="within" aria-label="Distance"><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="40">40 km</option></select></div>
@@ -331,7 +346,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
 
   <main>
     <div class="rhead">
-      <h2 id="count">Loading jobs…</h2>
+      <h2 id="count" aria-live="polite">Loading jobs…</h2>
       <div class="r"><button class="alertbtn" id="alertbtn" type="button" hidden>Email me these jobs</button><span id="gen"></span>
         <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="match">Best match (with a search)</option><option value="pay">Highest pay</option><option value="near">Nearest first (with “Near”)</option><option value="co">Company A–Z</option><option value="title">Title A–Z</option></select></div>
     </div>
@@ -361,6 +376,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
   <section class="lower">
     <div>
       <h2>Companies</h2>
+      <p class="co-az" id="coaz" hidden><a href="companies/">Every company A–Z, with its own page of jobs</a></p>
       <div class="co-tools"><input id="cq" type="search" placeholder="Find a company" aria-label="Find a company">
         <label><input type="checkbox" id="onlyjobs" checked> With jobs listed</label><span id="ccount" style="color:var(--mut);font-size:13px"></span></div>
       <div class="co-list" id="cos"></div>
@@ -514,11 +530,34 @@ function alts(w){   // the roots a typed word may match
     else if(s.length>=6&&!VOCAB.has(s)&&near1(s,v))out.add(v);   // one typo, only for a word found nowhere on the site
   }
   const r=[...out];ALTS.set(w,r);return r}
+/* What the search box looks in: everything (title, company, place, department and, once loaded, the
+   words picked from each job's full description), the job title only, or the company name only. */
+let KW=null,KWP=null,STEMMED=false;
+const KWURL=PAGE.sharded?null:PAGE.data.replace(/site([^/]*)\.json$/,'kw$1.json');
+function loadKW(){
+  if(KWP||!KWURL)return KWP;
+  KWP=fetch(KWURL).then(r=>r.ok?r.json():null).then(d=>{
+    KW=d&&d.kw||{};
+    for(const j of ALL){const w=KW[j.co]&&KW[j.co][j._i];if(w){j.kw=w;j._hay=null;j._st=null}}
+    go();
+  }).catch(()=>{KW={}});
+  return KWP}
+function ensureStems(){if(STEMMED)return;STEMMED=true;for(const j of ALL)stOf(j)}   // fills VOCAB for typo matching
+function stOf(j){return j.st||(j.st=stems(j._ss))}
+function scopeHay(j){
+  if(S.in==='title')return j._ht||(j._ht=' '+(j.title||'').toLowerCase());
+  if(S.in==='co')return j._hc||(j._hc=' '+j.co.toLowerCase());
+  return j._hay||(j._hay=j.hay+(j.kw?' '+j.kw:''));}
+function scopeSt(j){
+  if(S.in==='title')return j._sT||(j._sT=stems(j.title||''));
+  if(S.in==='co')return j._sC||(j._sC=stems(j.co));
+  return j._st||(j._st=stOf(j)+(j.kw?stems(j.kw)+' ':''));}
 function textMatch(j,q){
+  const hay=scopeHay(j),st=scopeSt(j);
   return q.every(t=>{const ws=words(t);
     // a whole word ("biologist") must match a whole root (not "biologics"); a part-word ("bioinf") matches word starts
-    return !ws.length?j.hay.includes(t):ws.every(w=>{const whole=stem(w)!==w;
-      return j.hay.includes(whole?w:' '+w)||j.hay.startsWith(w)||alts(w).some(a=>j.st.includes(' '+a+(whole?' ':'')))})})}
+    return !ws.length?hay.includes(t):ws.every(w=>{const whole=stem(w)!==w;
+      return hay.includes(whole?w:' '+w)||hay.startsWith(w)||alts(w).some(a=>st.includes(' '+a+(whole?' ':'')))})})}
 
 /* ---------- work arrangement, employment type, pay, saved and opened jobs ---------- */
 const WPS=[['remote','Remote'],['hybrid','Hybrid'],['onsite','On-site']];
@@ -538,11 +577,18 @@ function inferEt(j){
 const SITE_KEY=location.pathname.split('/').filter(Boolean)[0]||'jobs';
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(SITE_KEY+':'+k)||'null');localStorage.setItem(SITE_KEY+':'+k,JSON.stringify(v))}catch(e){return null}}
 const SAVED=store('saved')||{};let OPENED=new Set(store('opened')||[]);
+// Hidden jobs and companies (the "hide" button on a job), and the day of the previous visit.
+let HIDDEN=new Set(store('hidden')||[]),HIDCOS=new Set(store('hidcos')||[]);
+function hideJob(url){HIDDEN.add(url);store('hidden',[...HIDDEN].slice(-5000))}
+function hideCo(co){HIDCOS.add(co);store('hidcos',[...HIDCOS])}
+const TODAY_STR=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
+let PREV_VISIT=store('prevvisit')||'';{const last=store('lastvisit');if(last&&last<TODAY_STR){PREV_VISIT=last;store('prevvisit',last)}store('lastvisit',TODAY_STR)}
+const isHidden=j=>HIDDEN.has(j.url)||HIDCOS.has(j.co);
 function saveToggle(url,j){if(SAVED[url])delete SAVED[url];else SAVED[url]={t:j.title,co:j.co,at:new Date().toISOString().slice(0,10)};store('saved',SAVED)}
 function markOpened(url){if(OPENED.has(url))return;OPENED.add(url);const a=[...OPENED];store('opened',a.slice(-5000))}
 // "Best match": how well a job matches the words searched for (title words count most).
 function matchScore(j,q){let sc=0;const t=' '+j.title.toLowerCase()+' ',co=j.co.toLowerCase();
-  for(const w of q){if(t.includes(' '+w+' '))sc+=6;else if(t.includes(w))sc+=4;else if(alts(w).some(a=>j.st.includes(' '+a)))sc+=2;if(co.includes(w))sc+=3}
+  for(const w of q){if(t.includes(' '+w+' '))sc+=6;else if(t.includes(w))sc+=4;else if(alts(w).some(a=>stOf(j).includes(' '+a)))sc+=2;else if(j.kw&&(' '+j.kw).includes(' '+w))sc+=1;if(co.includes(w))sc+=3}
   return sc}
 /* ---------- state ---------- */
 const PER=25;          // jobs per page
@@ -565,27 +611,29 @@ function payOk(j){
   const r=payRange(j);if(!r)return false;
   return (!S.minPay||r[1]>=S.minPay*1000)&&(!S.maxPay||r[0]<=S.maxPay*1000);
 }
-const S={minPay:0,maxPay:0,wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
-const ago=d=>{const t=new Date((LATEST||new Date().toISOString().slice(0,10))+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-d);return t.toISOString().slice(0,10)};
+const S={showHidden:false,in:'',minPay:0,maxPay:0,wps:new Set(),ets:new Set(),payOnly:false,savedOnly:false,hideOpened:false,q:'',locs:new Set(),near:'',nearPt:null,within:LOCCFG.def,nearRemote:false,dt:'',sort:'new',levels:new Set(),fields:new Set(),onlyHere:false,tog:{large:true,small:true,board:true,aggregator:true}};
+// date windows count back from today, the same way the "Posted 3 days ago" labels do
+const ago=d=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()-d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // Posting-date windows, in days before the latest check ("Today" = posted on the day of the check).
 const DATES=[['','Any time'],['1','Today'],['3','Last 3 days'],['7','Last week'],['14','Last 2 weeks'],['30','Last month'],['new','New since last check']];
 // A job's date: the employer's posting date if the board gives one; otherwise the day this site first
 // saw it, unless that was the very first check (when every job was "first seen" on the same day).
 const dateOf=j=>j.posted?j.posted.slice(0,10):(j.first_seen&&j.first_seen!==FIRST?j.first_seen:'');
-const inWindow=(j,w)=>{if(!w)return true;if(w==='new')return j.first_seen===LATEST&&LATEST!==FIRST;const d=dateOf(j);return !!d&&d>=ago(+w-1)};
+const inWindow=(j,w)=>{if(!w)return true;if(w==='new')return j.first_seen===LATEST&&LATEST!==FIRST;if(w==='visit')return !!PREV_VISIT&&j.first_seen>PREV_VISIT&&j.first_seen!==FIRST;const d=dateOf(j);return !!d&&d>=ago(+w-1)};
 
 function load(d){
-  LATEST=d.generated;FIRST=d.first_run;
+  LATEST=d.generated;FIRST=d.first_run;STEMMED=false;
   const meta=Object.fromEntries((d.meta||[]).map(c=>[c.name,c]));
   for(const [name,c] of Object.entries(d.companies)){
     const m=meta[name]||{};
-    for(const j of c.jobs){
+    let ji=0;
+    for(const j of c.jobs){const _i=ji++;
       const lv=LV[j.level]?j.level:'Mid-level / unspecified';
       ALL.push({...j,co:name,size:m.size||'small',from:j.source==='aggregator'?'aggregator':'board',reg:j.region?[j.region]:[],lv,
-        fld:[fieldIndex(j.category||j.group)],
+        fld:[fieldIndex(j.category||j.group)],_i,
         wp:inferWp({...j}),et:inferEt(j),
         hay:(j.title+' '+name+' '+j.location+' '+(j.department||'')+' '+(j.category||j.group||'')+' '+(j.region||'')).toLowerCase(),
-        st:stems(j.title+' '+name+' '+(j.department||'')+' '+(j.category||j.group||''))});
+        _ss:j.title+' '+name+' '+(j.department||'')+' '+(j.category||j.group||'')});   // search roots worked out on the first search (see stOf)
     }
   }
   COS=(d.meta||[]).map(m=>({...m,n:(d.companies[m.name]?.jobs||[]).length}));
@@ -647,6 +695,7 @@ function mixCompanies(r){
 }
 function filt(){
   const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if(q.length){ensureStems();if(!S.in)loadKW()}
   const r=ALL.filter(j=>S.tog[j.size]&&S.tog[j.from]
     &&(!S.levels.size||S.levels.has(j.lv))
     &&(!S.fields.size||j.fld.some(i=>S.fields.has(i)))
@@ -655,7 +704,7 @@ function filt(){
     &&inWindow(j,S.dt)
     &&(!S.onlyHere||!HAS_COV||onlyHere(j))
     &&(!S.wps.size||S.wps.has(j.wp))&&(!S.ets.size||S.ets.has(j.et))&&(!S.payOnly||j.pay)&&payOk(j)
-    &&(!S.savedOnly||SAVED[j.url])&&(!S.hideOpened||!OPENED.has(j.url)));
+    &&(!S.savedOnly||SAVED[j.url])&&(!S.hideOpened||!OPENED.has(j.url))&&(S.showHidden||S.savedOnly||!isHidden(j)));
   const s=S.sort;
   r.sort(s==='co'?(a,b)=>a.co.localeCompare(b.co)||a.title.localeCompare(b.title):s==='title'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>dateOf(b).localeCompare(dateOf(a))||b.first_seen.localeCompare(a.first_seen)||a.co.localeCompare(b.co));
   if(s==='pay')return r.sort((a,b)=>(b.payn||0)-(a.payn||0));
@@ -677,23 +726,31 @@ function initials(n){const w=n.replace(/\(.*?\)/g,' ').split(/[\s\-&.,/]+/).filt
 function whenText(d){if(!d)return'';const t=new Date(d.slice(0,10)+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
   const k=Math.round((n-t)/864e5);if(k<=0)return'today';if(k===1)return'yesterday';if(k<7)return k+' days ago';
   return t.toLocaleDateString('en-US',{month:'short',day:'numeric',...(t.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})})}
+/* "On company site": the job was on the employer's own job board at the latest check (not a copy
+   found elsewhere), and that check is recent. */
+function onSite(j){
+  if(j.from==='aggregator'||!LATEST)return'';
+  const age=Math.round((new Date(TODAY_STR+'T12:00')-new Date(LATEST+'T12:00'))/864e5);
+  if(age>2)return'';
+  return `<span class="tag ok" title="Listed on ${esc(j.co)}'s own job board when we checked ${age<=0?'today':age===1?'yesterday':'2 days ago'}">✓ Open on company site</span>`}
 function row(j){
-  const isNew=j.first_seen===LATEST&&LATEST!==FIRST;
+  const isNew=(j.first_seen===LATEST&&LATEST!==FIRST)||(!!PREV_VISIT&&j.first_seen>PREV_VISIT&&j.first_seen!==FIRST);
   const day=j.posted||j.first_seen,when=(j.posted?'Posted ':'Found ')+whenText(day);
   return `<article class="job${OPENED.has(j.url)?' opened':''}" data-url="${esc(j.url)}"><div class="tick" style="background:${LV[j.lv].color}" title="${LV[j.lv].name}"></div><div class="mono t${coTint(j.co)}" aria-hidden="true">${esc(initials(j.co))}</div><div>
     <h4><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h4>
     <div class="co"><button type="button" data-co="${esc(j.co)}">${esc(j.co)}</button>${j.location?`<span class="dot">${esc(j.location.length>70?j.location.slice(0,67)+'…':j.location)}</span>`:''}${j.size==='large'?'<span class="dot">large company</span>':''}${j.from==='aggregator'?`<span class="dot">via ${esc(j.via||'job search')}</span>`:''}</div>
-    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${covTag(j)}</div>
-  </div><div class="side"><button class="star" type="button" data-save aria-pressed="${!!SAVED[j.url]}" aria-label="${SAVED[j.url]?'Saved. Tap to remove':'Save this job'}" title="${SAVED[j.url]?'Saved':'Save'}">${SAVED[j.url]?'★':'☆'}</button>${isNew?'<div class="new">New</div>':''}<div class="ago" title="${esc(day||'')}">${esc(when)}</div>${OPENED.has(j.url)?'<div class="opened-l">Opened</div>':''}</div></article>`;
+    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${covTag(j)}${onSite(j)}</div>
+    <div class="hidebar" hidden>Hide <button type="button" data-hide-job>this job</button><button type="button" data-hide-co>every job at ${esc(j.co)}</button><button type="button" data-hide-x>Cancel</button></div>
+  </div><div class="side"><button class="star" type="button" data-save aria-pressed="${!!SAVED[j.url]}" aria-label="${SAVED[j.url]?'Saved. Tap to remove':'Save this job'}" title="${SAVED[j.url]?'Saved':'Save'}">${SAVED[j.url]?'★':'☆'}</button><button class="star act" type="button" data-share aria-label="Share this job" title="Share">↗</button><button class="star act" type="button" data-hide aria-label="Hide this job" title="Hide">✕</button>${isNew?'<div class="new">New</div>':''}<div class="ago" title="${esc(day||'')}">${esc(when)}</div>${OPENED.has(j.url)?'<div class="opened-l">Opened</div>':''}</div></article>`;
 }
 function adHTML(slot,cls){return `<div class="${cls} adbox" data-ad="${slot}"></div>`}
-function renderDates(){
+function renderDates(){renderHidden();
   const keep=S.dt;S.dt='';const base=filt();S.dt=keep;
   const undated=base.filter(j=>!dateOf(j)).length;
-  $('dates').innerHTML='<span class="lab">Posted</span>'+DATES.filter(([k])=>k!=='new'||LATEST!==FIRST).map(([k,label])=>{
+  $('dates').innerHTML='<span class="lab">Posted</span>'+[...DATES,['visit','New since your last visit']].filter(([k])=>(k!=='new'||LATEST!==FIRST)&&(k!=='visit'||(PREV_VISIT&&PREV_VISIT>=FIRST&&ALL.some(j=>j.first_seen>PREV_VISIT&&j.first_seen<LATEST)))).map(([k,label])=>{
     const n=k?base.filter(j=>inWindow(j,k)).length:base.length;
     return `<button class="chip" type="button" data-dt="${k}" aria-pressed="${S.dt===k}">${label}<span class="n">${fmt(n)}</span></button>`}).join('')
-    +(S.dt&&S.dt!=='new'&&undated?`<span class="hint">${fmt(undated)} matching job${undated===1?'':'s'} have no posting date on the employer's site and appear only under "Any time".</span>`:'');
+    +(S.dt&&S.dt!=='new'&&S.dt!=='visit'&&undated?`<span class="hint">${fmt(undated)} matching job${undated===1?'':'s'} have no posting date on the employer's site and appear only under "Any time".</span>`:'');
 }
 function render(){
   renderDates();
@@ -735,13 +792,13 @@ function renderCos(){
 }
 
 /* ---------- URL hash keeps filters shareable ---------- */
-function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.minPay)p.set('minpay',S.minPay);if(S.maxPay)p.set('maxpay',S.maxPay);if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
+function hashStr(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.in)p.set('in',S.in);locHash(p);if(S.dt)p.set('posted',S.dt);if(S.levels.size)p.set('level',[...S.levels].join('|'));if(S.fields.size)p.set('field',[...S.fields].join(','));if(S.onlyHere)p.set('only','1');if(S.tog.large!==S.tog.small)p.set('size',S.tog.large?'large':'small');if(S.wps.size)p.set('wp',[...S.wps].join(','));if(S.ets.size)p.set('et',[...S.ets].join(','));if(S.payOnly)p.set('pay','1');if(S.minPay)p.set('minpay',S.minPay);if(S.maxPay)p.set('maxpay',S.maxPay);if(S.savedOnly)p.set('saved','1');if(S.sort!=='new')p.set('sort',S.sort);if(page>1)p.set('page',page);return p.toString()}
 function writeHash(){const h=hashStr();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
 function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Math.max(1,+p.get('page')||1);
   S.wps=new Set((p.get('wp')||'').split(',').filter(k=>WPS.some(w=>w[0]===k)));S.ets=new Set((p.get('et')||'').split(',').filter(k=>ETS.some(w=>w[0]===k)));
   S.payOnly=p.get('pay')==='1';$('payonly').checked=S.payOnly;S.minPay=+p.get('minpay')||0;$('minpay').value=String(S.minPay);S.maxPay=+p.get('maxpay')||0;$('maxpay').value=String(S.maxPay);S.savedOnly=p.get('saved')==='1';$('savedonly').checked=S.savedOnly;
   S.hideOpened=!!store('hideopened');$('hideopened').checked=S.hideOpened;
-  const so=p.get('sort');if(so&&[...$('sort').options].some(o=>o.value===so)){S.sort=so;$('sort').value=so}S.q=p.get('q')||'';$('q').value=S.q;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
+  const so=p.get('sort');if(so&&[...$('sort').options].some(o=>o.value===so)){S.sort=so;$('sort').value=so}S.q=p.get('q')||'';$('q').value=S.q;S.in=['title','co'].includes(p.get('in'))?p.get('in'):'';$('qin').value=S.in;readLocHash(p);S.dt=p.get('posted')||'';S.levels=new Set((p.get('level')||'').split('|').filter(k=>LV[k]));S.fields=new Set((p.get('field')||'').split(',').filter(Boolean).map(Number));S.onlyHere=p.get('only')==='1';$('onlyhere').checked=S.onlyHere;const sz=p.get('size');if(sz==='large'||sz==='small'){S.tog.large=sz==='large';S.tog.small=sz==='small';for(const k of ['large','small'])document.querySelector(`[data-t="${k}"]`).checked=S.tog[k]}}
 
 /* ---------- events ---------- */
 const go=()=>{page=1;render()};
@@ -751,10 +808,12 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){const i=+f.dataset.f;S.fields.has(i)?S.fields.delete(i):S.fields.add(i);go();return}
   const w=e.target.closest('[data-wp]');if(w){const k=w.dataset.wp;S.wps.has(k)?S.wps.delete(k):S.wps.add(k);go();return}
   const et=e.target.closest('[data-et]');if(et){const k=et.dataset.et;S.ets.has(k)?S.ets.delete(k):S.ets.add(k);go();return}
-  const co=e.target.closest('[data-co]');if(co){S.q=co.dataset.co;$('q').value=S.q;go();$('count').scrollIntoView({behavior:'smooth',block:'start'})}
+  const co=e.target.closest('[data-co]');if(co){S.q=co.dataset.co;$('q').value=S.q;S.in='co';$('qin').value='co';go();$('count').scrollIntoView({behavior:'smooth',block:'start'})}
 });
 for(const cb of document.querySelectorAll('[data-t]'))cb.addEventListener('change',()=>{S.tog[cb.dataset.t]=cb.checked;go();renderCos()});
 $('onlyhere').addEventListener('change',e=>{S.onlyHere=e.target.checked;go()});
+$('qin').addEventListener('change',e=>{S.in=e.target.value;go()});
+if(!KWURL)$('qin').options[0].text='Everything (title, company, place)';   // no description words on this page
 let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value;go()},150)});
 for(const k of ['sort'])$(k).addEventListener('change',e=>{S[k]=e.target.value;go()});
 $('loc').addEventListener('change',e=>{const v=e.target.value;e.target.checked?S.locs.add(v):S.locs.delete(v);locSum();go()});
@@ -768,7 +827,7 @@ $('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');
   page=+b.dataset.page;render();
   const top=$('count').getBoundingClientRect().top+scrollY-12;   // back to the top of the results
   window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false,minPay:0,maxPay:0});$('minpay').value='0';$('maxpay').value='0';S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';go();renderCos()});
+$('reset').addEventListener('click',()=>{Object.assign(S,{q:'',in:'',dt:'',onlyHere:false,payOnly:false,savedOnly:false,minPay:0,maxPay:0});$('minpay').value='0';$('maxpay').value='0';S.wps.clear();S.ets.clear();$('payonly').checked=false;$('savedonly').checked=false;clearLoc();S.levels.clear();S.fields.clear();for(const k in S.tog)S.tog[k]=true;for(const cb of document.querySelectorAll('[data-t]'))cb.checked=true;$('onlyhere').checked=false;$('q').value='';$('qin').value='';go();renderCos()});
 $('cq').addEventListener('input',renderCos);
 $('payonly').addEventListener('change',e=>{S.payOnly=e.target.checked;go()});
 $('minpay').innerHTML='<option value="0">Any</option>'+PAYCFG.steps.map(v=>`<option value="${v}">${PAYCFG.label(v)} ${PAYCFG.unit}</option>`).join('');
@@ -777,6 +836,12 @@ $('maxpay').innerHTML='<option value="0">Any</option>'+PAYCFG.steps.map(v=>`<opt
 $('minpay').addEventListener('change',e=>{S.minPay=+e.target.value||0;if(S.maxPay&&S.minPay>S.maxPay){S.maxPay=S.minPay;$('maxpay').value=String(S.maxPay)}go()});
 $('maxpay').addEventListener('change',e=>{S.maxPay=+e.target.value||0;if(S.minPay&&S.maxPay&&S.maxPay<S.minPay){S.minPay=S.maxPay;$('minpay').value=String(S.minPay)}go()});
 $('savedonly').addEventListener('change',e=>{S.savedOnly=e.target.checked;go()});
+function renderHidden(){const nj=HIDDEN.size,nc=HIDCOS.size,el=$('hidnote');if(!el)return;
+  el.hidden=!nj&&!nc;if(el.hidden)return;
+  el.innerHTML=`Hidden: ${nj?fmt(nj)+' job'+(nj===1?'':'s'):''}${nj&&nc?', ':''}${nc?fmt(nc)+' compan'+(nc===1?'y':'ies'):''}. <button type="button" id="showhid">${S.showHidden?'Hide them again':'Show them'}</button> <button type="button" id="clearhid">Unhide all</button>`}
+document.addEventListener('click',e=>{
+  if(e.target.id==='showhid'){S.showHidden=!S.showHidden;go()}
+  if(e.target.id==='clearhid'){HIDDEN=new Set();HIDCOS=new Set();store('hidden',[]);store('hidcos',[]);S.showHidden=false;go()}});
 $('hideopened').addEventListener('change',e=>{S.hideOpened=e.target.checked;store('hideopened',S.hideOpened);go()});
 $('rows').addEventListener('click',e=>{
   const art=e.target.closest('article.job');if(!art)return;const url=art.dataset.url;
@@ -784,8 +849,18 @@ $('rows').addEventListener('click',e=>{
       $('savednote').textContent=ns?`${fmt(ns)} saved in this browser`:'Tap ☆ on a job to save it. Kept in this browser.';
       const b=e.target.closest('[data-save]'),on=!!SAVED[url];b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.title=on?'Saved':'Save';
       b.setAttribute('aria-label',on?'Saved. Tap to remove':'Save this job')}return}
+  if(e.target.closest('[data-hide]')){const hb=art.querySelector('.hidebar');hb.hidden=!hb.hidden;return}
+  if(e.target.closest('[data-hide-x]')){art.querySelector('.hidebar').hidden=true;return}
+  if(e.target.closest('[data-hide-job]')){hideJob(url);go();return}
+  if(e.target.closest('[data-hide-co]')){const j=ALL.find(x=>x.url===url);if(j){hideCo(j.co);go()}return}
+  if(e.target.closest('[data-share]')){const j=ALL.find(x=>x.url===url);if(!j)return;
+    const text=`${j.title} at ${j.co}`+(j.location?` (${j.location})`:''),b=e.target.closest('[data-share]');
+    if(navigator.share)navigator.share({title:text,text,url:j.url}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(text+'\n'+j.url).then(()=>{b.textContent='✓';b.title='Link copied';setTimeout(()=>{b.textContent='↗';b.title='Share'},1500)}).catch(()=>{});
+    return}
   if(e.target.closest('h4 a')){markOpened(url);art.classList.add('opened')}});
 $('rows').addEventListener('auxclick',e=>{const a=e.target.closest('h4 a');if(a){const art=a.closest('article.job');markOpened(art.dataset.url);art.classList.add('opened')}});$('onlyjobs').addEventListener('change',renderCos);
+if(PAGE.data==='data/site.json'&&$('coaz'))$('coaz').hidden=false;   // company pages are built for the main list
 $('ftoggle').addEventListener('click',()=>{const b=$('fbox'),open=b.dataset.open!=='true';b.dataset.open=open;$('ftoggle').setAttribute('aria-expanded',open);$('ftoggle').textContent=open?'Hide filters':'Filters'});
 
 /* ---------- email sign-up ---------- */
@@ -871,7 +946,7 @@ function ads(){
   }
 }
 
-fetch(PAGE.data).then(r=>r.text()).then(t=>JSON.parse(t.replace(/:\s*(-?Infinity|NaN)\b/g,':""'))).then(load).catch(()=>{
+fetch(PAGE.data).then(r=>r.json()).then(load).catch(()=>{
   $('count').textContent=location.protocol==='file:'?'Start the local server to load jobs':'Could not load the job data';
   $('empty').hidden=false;$('empty').textContent=location.protocol==='file:'?'This page needs a small local web server to read its data. Double-click start_site.command (Mac) or start_site.bat (Windows), or run "python3 -m http.server 8000" in this folder, then open http://localhost:8000.':'data/site.json is missing or unreadable. Run python3 crawler/crawl.py to create it.';
 });

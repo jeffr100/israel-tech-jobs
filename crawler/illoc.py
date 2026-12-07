@@ -8,13 +8,13 @@ CITIES = {
     "Ramat Gan / Givatayim / Bnei Brak": r"ramat[ -]?gan|giv'?atayim|bnei[ -]?brak|bursa|kiryat[ -]?ono|רמת[ -]?גן",
     "Haifa": r"haifa|matam|\bmtm\b|חיפה",
     "Jerusalem": r"jerusalem|har hotzvim|malha|mevaseret|beit[ -]?shemesh|ירושלים",
-    "Ra'anana / Kfar Saba / Hod Hasharon": r"ra'?anana|k[e]?f[ae]r[ -]?sa[bv]a|hod[ -]?ha'?[ -]?sharon|ramat[ -]?hasharon|\bsharon\b|שרון|רעננה|כפר[ -]?סבא",
+    "Ra'anana / Kfar Saba / Hod Hasharon": r"ra'?anana|k[e]?f[ae]r[ -]?sa[bv]a|hod[ -]?ha'?[ -]?sharon|ramat[ -]?hasharon|\bsharon\b(?!,\s*(ma|ct|pa|vt|wi|massachusetts))|שרון|רעננה|כפר[ -]?סבא",
     "Netanya": r"netanya|נתניה",
     "Yokneam / Caesarea / North": r"yo[kq]ne'?am|caesarea|migdal[ -]?ha'?emek|nazareth|nof hagalil|karmiel|tefen|kiryat[ -]?shmona|misgav|tirat carmel|zichron|afula|nesher|or akiva|tel hai|kiryat[ -]?bialik|yagur|yizr[ae]'?el|beit[ -]?she'?an|krayot|kiryat[ -]?(ata|motzkin|yam|tivon)|יקנעם",
     "Rehovot / Ness Ziona / Yavne": r"rehovot|ne?ss?[ -]?ziona|yavne|gedera|רחובות",
     "Rishon / Holon / Bat Yam": r"rishon|holon|bat[ -]?yam|be'?er[ -]?ya'?a?kov",
-    "Airport City / Or Yehuda / Lod / Modi'in": r"airport|or[ -]?yehuda|\blod\b|modi'?in|yehud|shoham|rosh[ -]?ha'?ayin|el'?ad",
-    "South (Be'er Sheva / Kiryat Gat / Ashdod)": r"be'?er[ -]?sheva|beersheba|kiryat[ -]?gat|ashdod|ashkelon|sderot|dimona|omer|yeruham|eilat|באר[ -]?שבע",
+    "Airport City / Or Yehuda / Lod / Modi'in": r"airport city|or[ -]?yehuda|\blod\b|modi'?in|yehud|shoham|rosh[ -]?ha'?ayin|el'?ad",
+    "South (Be'er Sheva / Kiryat Gat / Ashdod)": r"be'?er[ -]?sheva|beersheba|kiryat[ -]?gat|ashdod|ashkelon|sderot|dimona|\bomer\b|yeruham|eilat|באר[ -]?שבע",
 }
 _CITY_RX = {k: re.compile(v, re.I) for k, v in CITIES.items()}
 _IL = re.compile(r"\bisrael\b|\bisr\b|^il\s*[-,:]|\(il\)|"

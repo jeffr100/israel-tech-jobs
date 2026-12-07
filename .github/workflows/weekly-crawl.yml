@@ -112,7 +112,7 @@ jobs:
         run: |
           git config user.name "jobs-crawler"
           git config user.email "jobs-crawler@users.noreply.github.com"
-          git rm -q --cached --ignore-unmatch data/site-all.json data/places.json data/site.json data/feed.xml   # rebuilt on every publish
+          git rm -q --cached --ignore-unmatch data/site-all.json data/places.json data/site.json data/feed.xml data/kw.json data/kw-startups.json data/kw-all.json   # rebuilt on every publish
           git add data/
           git diff --cached --quiet || git commit -m "Job crawl $(date -u +%Y-%m-%d)"
           # Someone may have pushed while the crawl ran (a code update, the company finder): catch up and retry.
@@ -143,6 +143,9 @@ jobs:
           for f in index.html site.config.js ads.txt; do if [ -f "$f" ]; then cp "$f" _site/; fi; done
           cp all/index.html _site/all/
           cp data/site.json data/site-all.json data/places.json data/feed.xml _site/data/
+          for f in data/kw.json data/kw-all.json; do if [ -f "$f" ]; then cp "$f" _site/data/; fi; done
+          # one page per job (for Google job search), sitemap.xml and robots.txt
+          python3 crawler/make_job_pages.py --out _site --site-url "$SITE_URL" --name "Tech Jobs in Israel" --country IL --pages all/ || echo "::warning::job pages not built"
           touch _site/.nojekyll
       - if: ${{ vars.HOSTING != 'netlify' }}
         uses: actions/configure-pages@v5

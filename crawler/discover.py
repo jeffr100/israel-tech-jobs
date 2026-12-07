@@ -141,6 +141,17 @@ def try_comeet(slug, uid):
     return {"platform": "comeet", "slug": slug, "uid": uid}, il, f"https://www.comeet.com/jobs/{slug}/{uid}"
 
 
+def try_any(platform, slug):
+    """Any other board system the crawler reads: (ats, Israeli openings, board address) or None."""
+    ats = {"platform": platform, "slug": slug}
+    try:
+        jobs = crawl.ADAPTERS[platform](ats)
+    except Exception:
+        return None
+    il = sum(1 for j in jobs if is_il(j.get("location") or ""))
+    return ats, il, ""
+
+
 # Links to job boards the crawler can read, as they appear on companies' own careers pages.
 _BOARD_LINKS = [
     (re.compile(r"(?:job-boards|boards)\.greenhouse\.io/(?:embed/job_board\?for=)?([a-z0-9_-]+)", re.I), lambda m: try_greenhouse(m.group(1).lower())),
@@ -150,6 +161,18 @@ _BOARD_LINKS = [
     (re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)", re.I), lambda m: try_smartrecruiters(m.group(1))),
     (re.compile(r"([a-z0-9-]+\.wd\d+\.myworkdayjobs\.com)/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)"), lambda m: try_workday(m.group(1) + "/" + m.group(2))),
     (re.compile(r"comeet\.(?:com|co)/jobs/([a-z0-9_.-]+)/([0-9A-F]{2}\.[0-9A-F]{3})", re.I), lambda m: try_comeet(m.group(1), m.group(2))),
+    (re.compile(r"apply\.workable\.com/([a-z0-9_-]+)", re.I), lambda m: try_any("workable", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.bamboohr\.com", re.I), lambda m: try_any("bamboohr", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.recruitee\.com", re.I), lambda m: try_any("recruitee", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.breezy\.hr", re.I), lambda m: try_any("breezy", m.group(1).lower())),
+    (re.compile(r"ats\.rippling\.com/([a-z0-9_-]+)", re.I), lambda m: try_any("rippling", m.group(1).lower())),
+    (re.compile(r"jobs\.gem\.com/([a-z0-9_-]+)", re.I), lambda m: try_any("gem", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.pinpointhq\.com", re.I), lambda m: try_any("pinpoint", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.jobs\.personio\.(?:de|com)", re.I), lambda m: try_any("personio", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.teamtailor\.com", re.I), lambda m: try_any("teamtailor", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+)\.icims\.com", re.I), lambda m: try_any("icims", m.group(1).lower())),
+    (re.compile(r"//([a-z0-9-]+\.fa\.[a-z0-9-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}(?:-[A-Z]{2})?/sites/(CX(?:_\d+)?)", re.I),
+     lambda m: try_any("oracle", m.group(1).lower() + "/" + m.group(2))),
 ]
 _CAREER_PATHS = ["", "careers", "jobs", "career", "he/careers", "join-us", "%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D"]
 
@@ -182,8 +205,10 @@ def try_board(kind, val):
     if kind == "comeet":
         slug, _, uid = val.partition("/")
         return try_comeet(slug, uid) if uid else None
-    return {"greenhouse": try_greenhouse, "lever": try_lever, "ashby": try_ashby,
-            "smartrecruiters": try_smartrecruiters}[kind](val)
+    if kind in ("greenhouse", "lever", "ashby", "smartrecruiters"):
+        return {"greenhouse": try_greenhouse, "lever": try_lever, "ashby": try_ashby,
+                "smartrecruiters": try_smartrecruiters}[kind](val)
+    return try_any(kind, val) if kind in crawl.ADAPTERS else None
 
 
 def probe(c):

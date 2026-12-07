@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""One small page per job, plus sitemap.xml and robots.txt, so search engines can list the jobs.
+
+Google lists jobs in its job search ("Google for Jobs") only from pages about a single job that carry
+schema.org JobPosting data. The list pages can't do that, so this writes jobs/<id>.html for every job
+on a site, each with that data, a short description, and a link to apply on the employer's own site.
+The pages are rebuilt on every publish, so a job that closes disappears from the site the same day.
+
+Run from the repository root, after crawl.write_site():
+  python3 crawler/make_job_pages.py --out _site --site-url https://example.github.io/biotech-jobs/ \
+      --name "Biotech & Genomics Jobs" --country US
+"""
+import argparse
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+
+US_STATES = {"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA",
+             "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK",
+             "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC", "PR"}
+ET = {"full": "FULL_TIME", "part": "PART_TIME", "contract": "CONTRACTOR", "intern": "INTERN"}
+
+
+def co_slug(name):
+    return (re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-") or "company")[:60] + "-" + \
+        hashlib.sha1((name or "").encode()).hexdigest()[:4]
+
+
+def job_id(url):
+    return hashlib.sha1((url or "").encode()).hexdigest()[:12]
+
+
+def _days_ago(d, n):
+    try:
+        return (datetime.date.fromisoformat(d[:10]) - datetime.timedelta(days=n)).isoformat()
+    except ValueError:
+        return ""
+
+
+def nice_date(d):
+    try:
+        x = datetime.date.fromisoformat(d[:10])
+        return f"{x:%B} {x.day}, {x.year}"
+    except ValueError:
+        return d
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def address(loc, country):
+    """schema.org PostalAddress from a free-text location ("Boston, MA", "Tel Aviv, Israel")."""
+    first = re.split(r"\s*[;|/]\s*", loc or "")[0].strip()
+    parts = [p.strip() for p in first.split(",") if p.strip()]
+    a = {"@type": "PostalAddress", "addressCountry": country}
+    if parts:
+        a["addressLocality"] = parts[0]
+    if country == "US":
+        for p in parts[1:]:
+            if p.upper() in US_STATES:
+                a["addressRegion"] = p.upper()
+                break
+    return a
+
+
+def salary(j, country):
+    """MonetaryAmount from the stated range ("$120K–$150K", "$45–$60 an hour"), or None."""
+    pay = j.get("pay") or ""
+    cur = {"$": "USD", "₪": "ILS", "€": "EUR", "£": "GBP"}.get(pay[:1])
+    if not cur:
+        return None
+    nums = [float(n.replace(",", "")) * (1000 if k.lower() == "k" else 1000000 if k.lower() == "m" else 1)
+            for n, k in re.findall(r"(\d+(?:[.,]\d+)*)\s*([KkMm]?)", pay)]
+    if not nums:
+        return None
+    unit = "HOUR" if "hour" in pay else "DAY" if "day" in pay else "WEEK" if "week" in pay else \
+        "MONTH" if "month" in pay else "YEAR"
+    v = {"@type": "QuantitativeValue", "unitText": unit, "minValue": min(nums), "maxValue": max(nums)}
+    return {"@type": "MonetaryAmount", "currency": cur, "value": v}
+
+
+def description(j, co, site_name):
+    """The job's text as far as the site has it: a summary, pay, and the topics its full posting names."""
+    bits = [f"<p>{esc(co)} is hiring a <strong>{esc(j['title'])}</strong>"
+            + (f" in {esc(j['location'])}" if j.get("location") else "") + ".</p>"]
+    facts = []
+    if j.get("department"):
+        facts.append(f"Team: {esc(j['department'])}")
+    if j.get("pay"):
+        facts.append(f"Pay: {esc(j['pay'])}")
+    if j.get("wp") in ("remote", "hybrid"):
+        facts.append("Remote" if j["wp"] == "remote" else "Hybrid")
+    if facts:
+        bits.append("<ul>" + "".join(f"<li>{f}</li>" for f in facts) + "</ul>")
+    if j.get("kw"):
+        bits.append(f"<p>The full posting mentions: {esc(', '.join(j['kw'].split()))}.</p>")
+    bits.append(f"<p>Read the full description and apply on {esc(co)}'s own job site. {esc(site_name)} lists jobs "
+                f"read straight from employers' job boards every day.</p>")
+    return "".join(bits)
+
+
+CSS = """:root{--ink:#1d1630;--mut:#5f5873;--line:#e4e0ee;--hem:#4a2d82;--paper:#fff;--bg:#f6f4fa}
+@media (prefers-color-scheme:dark){:root{--ink:#eeeaf7;--mut:#aaa3bf;--line:#353048;--hem:#b9a2f0;--paper:#1c1828;--bg:#141120}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--hem)} .back{font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:14px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px} .co{color:var(--mut);margin:0 0 14px}
+.apply{display:inline-block;background:var(--hem);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:9px;margin:10px 0 4px}
+@media (prefers-color-scheme:dark){.apply{color:#141120}}
+.more{margin-top:22px} .more li,.card li{margin:4px 0} small{color:var(--mut)}
+.cols{columns:2 240px;padding-left:1.1em}
+"""
+
+
+PAGE = """<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title_tag}</title>
+<meta name="description" content="{meta}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{title_tag}"><meta property="og:description" content="{meta}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{ld}</script>
+<link rel="stylesheet" href="job.css"></head>
+<body><main>
+<a class="back" href="{home}">← All jobs on {site_name}</a>
+<article class="card">
+<h1>{title}</h1>
+<p class="co">{co}{loc_line}</p>
+{desc}
+<a class="apply" href="{apply}" rel="nofollow noopener">Apply on {co}'s site</a><br>
+<small>Seen on {co}'s job board on {seen}.</small>
+</article>
+{more}
+</main></body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, help="the publish folder (_site)")
+    ap.add_argument("--site-url", required=True)
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--country", default="US")
+    ap.add_argument("--data", default="site.json", help="the site file in data/ to make pages for")
+    ap.add_argument("--pages", default="", help="other list pages for the sitemap, e.g. startups/,all/")
+    a = ap.parse_args()
+    base = a.site_url.rstrip("/") + "/"
+    site = json.load(open(os.path.join(DATA, a.data)))
+    kw_path = os.path.join(DATA, a.data.replace("site", "kw", 1))
+    kw = json.load(open(kw_path)).get("kw", {}) if os.path.exists(kw_path) else {}
+    meta = {m["name"]: m for m in site.get("meta", [])}
+    os.makedirs(os.path.join(a.out, "jobs"), exist_ok=True)
+    with open(os.path.join(a.out, "jobs", "job.css"), "w", encoding="utf-8") as f:
+        f.write(CSS)   # one shared style sheet keeps each page small
+    urls, n = [(base, site.get("generated", ""))] + [(base + p.strip("/") + "/", site.get("generated", ""))
+                                                    for p in a.pages.split(",") if p.strip()], 0
+    lang = "en"
+    for co, c in site.get("companies", {}).items():
+        words = kw.get(co, [])
+        jobs = c.get("jobs", [])
+        for i, j in enumerate(jobs):
+            if c.get("u"):
+                j = dict(j, url=c["u"] + j.get("url", ""))
+            if not j.get("title") or not j.get("url") or j.get("source") == "aggregator":
+                continue   # only jobs read from the employer's own board
+            if i < len(words) and words[i]:
+                j = dict(j, kw=words[i])
+            jid = job_id(j["url"])
+            page_url = f"{base}jobs/{jid}.html"
+            posted = (j.get("posted") or j.get("first_seen") or site.get("generated", ""))[:10]
+            ld = {"@context": "https://schema.org/", "@type": "JobPosting", "title": j["title"],
+                  "description": description(j, co, a.name), "datePosted": posted,
+                  "hiringOrganization": {"@type": "Organization", "name": co,
+                                         **({"sameAs": meta[co]["careers"]} if meta.get(co, {}).get("careers") else {})},
+                  "directApply": False, "url": page_url, "identifier": {"@type": "PropertyValue", "name": co, "value": jid}}
+            if j.get("wp") == "remote":
+                ld["jobLocationType"] = "TELECOMMUTE"
+                ld["applicantLocationRequirements"] = {"@type": "Country", "name": a.country}
+            if j.get("location") and j.get("wp") != "remote":
+                ld["jobLocation"] = {"@type": "Place", "address": address(j["location"], a.country)}
+            elif j.get("wp") != "remote":
+                ld["jobLocation"] = {"@type": "Place", "address": {"@type": "PostalAddress", "addressCountry": a.country}}
+            if ET.get(j.get("et") or "full"):
+                ld["employmentType"] = ET[j.get("et") or "full"]
+            sal = salary(j, a.country)
+            if sal:
+                ld["baseSalary"] = sal
+            others = [x for x in jobs if x is not jobs[i] and x.get("title") and x.get("source") != "aggregator"][:6]
+            more = ""
+            if others:
+                links = "".join(
+                    f'<li><a href="{job_id((c.get("u") or "") + x.get("url", ""))}.html">{esc(x["title"])}</a>'
+                    + (f' <small>{esc(x.get("location", ""))}</small>' if x.get("location") else "") + "</li>"
+                    for x in others)
+                more = (f'<section class="more"><h2>More jobs at {esc(co)}</h2><ul>{links}</ul>'
+                        f'<p><a href="../companies/{co_slug(co)}.html">All {len(jobs)} jobs at {esc(co)}</a></p></section>')
+            title_tag = f"{j['title']} at {co}" + (f" — {j['location']}" if j.get("location") else "")
+            out = PAGE.format(
+                lang=lang, title_tag=esc(title_tag[:110]), url=esc(page_url), home=esc(base), site_name=esc(a.name),
+                meta=esc(f"{j['title']} at {co}" + (f" in {j['location']}" if j.get("location") else "")
+                         + (f". Pay: {j['pay']}" if j.get("pay") else "") + ". Apply on the employer's own site."),
+                ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+                title=esc(j["title"]), co=esc(co), loc_line=f" · {esc(j['location'])}" if j.get("location") else "",
+                desc=ld["description"], apply=esc(j["url"]), seen=esc(nice_date(site.get("generated", ""))), more=more)
+            with open(os.path.join(a.out, "jobs", f"{jid}.html"), "w", encoding="utf-8") as f:
+                f.write(out)
+            urls.append((page_url, j.get("first_seen") or posted))
+            n += 1
+    # one page per company: its open jobs, careers link and hiring pace; and an A–Z list of companies
+    os.makedirs(os.path.join(a.out, "companies"), exist_ok=True)
+    shutil.copy(os.path.join(a.out, "jobs", "job.css"), os.path.join(a.out, "companies", "job.css"))
+    cos = []
+    for co, c in site.get("companies", {}).items():
+        jobs = [dict(x, url=(c.get("u") or "") + x.get("url", "")) for x in c.get("jobs", [])
+                if x.get("title") and x.get("source") != "aggregator"]
+        if not jobs:
+            continue
+        jobs.sort(key=lambda x: x.get("posted") or x.get("first_seen") or "", reverse=True)
+        m = meta.get(co, {})
+        since = _days_ago(site.get("generated", ""), 14)
+        # (not counted while the site itself is under two weeks old: every job would look new)
+        recent = 0 if (site.get("first_run") or "") >= since else \
+            sum(1 for x in jobs if (x.get("first_seen") or "") >= since)
+        slug = co_slug(co)
+        cos.append((co, slug, len(jobs)))
+        rows = "".join(
+            f'<li><a href="../jobs/{job_id(x["url"])}.html">{esc(x["title"])}</a>'
+            + (f' <small>{esc(x.get("location", ""))}' + (f" · {esc(x['pay'])}" if x.get("pay") else "") + "</small>"
+               if x.get("location") or x.get("pay") else "") + "</li>" for x in jobs[:300])
+        facts = [f"{len(jobs)} open job{'s' if len(jobs) != 1 else ''}"]
+        if recent:
+            facts.append(f"{recent} new in the last two weeks")
+        if m.get("yc"):
+            facts.append(f"Y Combinator {esc(m['yc'])}")
+        careers = m.get("careers") or ""
+        body = (f'<a class="back" href="{esc(base)}">← All jobs on {esc(a.name)}</a>'
+                f'<article class="card"><h1>Jobs at {esc(co)}</h1><p class="co">{" · ".join(facts)}</p>'
+                + (f'<p><a href="{esc(careers)}" rel="nofollow noopener">{esc(co)}\'s careers site</a></p>' if careers else "")
+                + f'<ul>{rows}</ul>'
+                + (f"<p><small>Showing the newest 300.</small></p>" if len(jobs) > 300 else "")
+                + f'<p><a href="{esc(base)}#q={urllib.parse.quote(co)}&in=co">Search and filter {esc(co)}\'s jobs</a></p></article>')
+        title_tag = f"Jobs at {co} — {len(jobs)} open"
+        page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+                f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title_tag)}</title>'
+                f'<meta name="description" content="{esc(f"{len(jobs)} open jobs at {co}, read from its own job board.")}">'
+                f'<link rel="canonical" href="{esc(base)}companies/{slug}.html"><link rel="stylesheet" href="job.css">'
+                f'</head><body><main>{body}</main></body></html>')
+        with open(os.path.join(a.out, "companies", f"{slug}.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+        urls.append((f"{base}companies/{slug}.html", site.get("generated", "")))
+    cos.sort(key=lambda x: x[0].lower())
+    items = "".join(f'<li><a href="{s_}.html">{esc(n_)}</a> <small>{k_}</small></li>' for n_, s_, k_ in cos)
+    with open(os.path.join(a.out, "companies", "index.html"), "w", encoding="utf-8") as f:
+        f.write(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+                f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Companies hiring — {esc(a.name)}</title>'
+                f'<link rel="canonical" href="{esc(base)}companies/"><link rel="stylesheet" href="job.css"></head><body><main>'
+                f'<a class="back" href="{esc(base)}">← All jobs on {esc(a.name)}</a><article class="card"><h1>Companies hiring</h1>'
+                f'<p class="co">{len(cos):,} companies with open jobs</p><ul class="cols">{items}</ul></article></main></body></html>')
+    urls.append((f"{base}companies/", site.get("generated", "")))
+    print(f"company pages: {len(cos):,}")
+
+    # sitemap(s): at most 50,000 addresses each
+    chunks = [urls[i:i + 50000] for i in range(0, len(urls), 50000)] or [[]]
+    names = []
+    for k, ch in enumerate(chunks):
+        name = "sitemap.xml" if len(chunks) == 1 else f"sitemap-{k + 1}.xml"
+        names.append(name)
+        with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            for u, d in ch:
+                f.write(f"<url><loc>{esc(u)}</loc>" + (f"<lastmod>{esc(d[:10])}</lastmod>" if d else "") + "</url>\n")
+            f.write("</urlset>\n")
+    if len(chunks) > 1:
+        with open(os.path.join(a.out, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            for name in names:
+                f.write(f"<sitemap><loc>{esc(base + name)}</loc></sitemap>\n")
+            f.write("</sitemapindex>\n")
+    with open(os.path.join(a.out, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+    print(f"job pages: {n:,} written, sitemap with {len(urls):,} addresses")
+
+
+if __name__ == "__main__":
+    main()

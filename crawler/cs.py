@@ -104,9 +104,11 @@ def level(title):
     t = title or ""
     if re.search(r"\bintern\b|internship|student|\bco-?op\b", t, re.I):
         return "Student / intern"
-    if re.search(r"junior|\bjr\b|entry|graduate|new grad|associate", t, re.I):
+    # "Associate Director" / "Associate Principal" are senior titles, so leadership and seniority words win
+    junior = re.search(r"junior|\bjr\b|entry|graduate|new grad", t, re.I)
+    if junior or (re.search(r"associate", t, re.I) and not re.search(r"director|principal|\bvp\b|head of", t, re.I)):
         return "Junior"
-    if re.search(r"director|\bvp\b|vice president|head of|\bcto\b|\bciso\b|group manager|(?<!product )(?<!program )(?<!project )manager|team lead|tech lead|team leader|\blead\b", t, re.I):
+    if re.search(r"(?<!lead )(?<!lead-)director|\bvp\b|vice president|head of|\bcto\b|\bciso\b|group manager|(?<!product )(?<!program )(?<!project )manager|team lead|tech lead|team leader|\blead\b(?! generation)", t, re.I):
         return "Lead / manager"
     if re.search(r"senior|\bsr\b|staff|principal|expert|architect|distinguished", t, re.I):
         return "Senior"

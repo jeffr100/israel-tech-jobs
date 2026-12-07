@@ -14,3 +14,5 @@ data/places.json
 # the website's job file and feed: rebuilt from data/jobs.json on every publish
 data/site.json
 data/feed.xml
+# search words for the pages: rebuilt on every publish
+data/kw*.json

@@ -81,11 +81,11 @@ def http_json(url, body=None, headers=None, tries=3):
     raise last
 
 
-def http_text(url, tries=3):
+def http_text(url, tries=3, headers=None):
     last = None
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
@@ -109,7 +109,7 @@ def nan_safe(o):
     return o
 
 
-def job(title, location, dept, url, posted, source="board", via="", pay="", payn=None, wp="", et=""):
+def job(title, location, dept, url, posted, source="board", via="", pay="", payn=None, wp="", et="", desc=None):
     """One job. Optional: pay (as the employer shows it), payn (yearly pay in US dollars, for sorting),
     wp (work arrangement: remote/hybrid/onsite) and et (job type: full/part/contract/intern)."""
     d = {
@@ -122,6 +122,11 @@ def job(title, location, dept, url, posted, source="board", via="", pay="", payn
     if source != "board":
         d["source"] = source
         d["via"] = via
+    if desc:
+        import keywords
+        t = keywords.text_of(desc)
+        if t:
+            d["_d"] = t          # read for search words by keywords.build(), never saved
     if pay:
         d["pay"] = pay
     if payn:
@@ -249,7 +254,8 @@ def greenhouse(ats):
         dept = ", ".join(x.get("name", "") for x in (j.get("departments") or []))
         pay, payn = pay_from_text(j.get("content"))   # the pay-transparency range in the description
         out.append(job(j.get("title"), (j.get("location") or {}).get("name"), dept,
-                       j.get("absolute_url"), j.get("first_published") or j.get("updated_at"), pay=pay, payn=payn))
+                       j.get("absolute_url"), j.get("first_published"), pay=pay, payn=payn,
+                       desc=j.get("content")))
     return out
 
 
@@ -268,7 +274,9 @@ def lever(ats):
             pay, payn = pay_from_text(" ".join(str(j.get(k) or "") for k in ("additionalPlain", "descriptionPlain")))
         out.append(job(j.get("text"), c.get("location"), c.get("team") or c.get("department"),
                        j.get("hostedUrl"), posted, pay=pay, payn=payn,
-                       wp=norm_wp(j.get("workplaceType")), et=norm_et(c.get("commitment"))))
+                       wp=norm_wp(j.get("workplaceType")), et=norm_et(c.get("commitment")),
+                       desc=[j.get("descriptionPlain"), [x.get("text", "") + " " + str(x.get("content", "")) for x in j.get("lists") or []],
+                             j.get("additionalPlain")]))
     return out
 
 
@@ -283,7 +291,8 @@ def ashby(ats):
         comp = j.get("compensation") or {}
         pay, payn = parse_pay(comp.get("scrapeableCompensationSalarySummary") or comp.get("compensationTierSummary") or "")
         out.append(job(j.get("title"), loc, j.get("department") or j.get("team"), j.get("jobUrl"), j.get("publishedAt"),
-                       pay=pay, payn=payn, wp=norm_wp(j.get("workplaceType"), j.get("isRemote")), et=norm_et(j.get("employmentType"))))
+                       pay=pay, payn=payn, wp=norm_wp(j.get("workplaceType"), j.get("isRemote")), et=norm_et(j.get("employmentType")),
+                       desc=j.get("descriptionPlain") or j.get("descriptionHtml")))
     return out
 
 
@@ -391,13 +400,14 @@ def comeet(ats):
             title_slug = re.sub(r"[^a-z0-9]+", "-", (p.get("name") or "job").lower()).strip("-") or "job"
             url = f"{page}/{title_slug}/{p['uid']}"
         out.append(job(p.get("name"), where, p.get("department") or "",
-                       url or page + "#" + urllib.parse.quote(p.get("name") or ""), p.get("timeUpdated") or "",
-                       wp=norm_wp(p.get("workplace_type")), et=norm_et(p.get("employment_type"))))
+                       url or page + "#" + urllib.parse.quote(p.get("name") or ""), "",   # Comeet gives only an update time
+                       wp=norm_wp(p.get("workplace_type")), et=norm_et(p.get("employment_type")),
+                       desc=[x.get("value") for x in p.get("details") or [] if isinstance(x, dict)]))
     return out
 
 
 def workday_date(text):
-    """Turn Workday's 'Posted 3 Days Ago' into a date (blank for '30+ Days Ago')."""
+    """Turn Workday's 'Posted 3 Days Ago' into a date ('30+ Days Ago' becomes 31 days ago)."""
     import re
     today = dt.date.today()
     if "Today" in text:
@@ -407,6 +417,8 @@ def workday_date(text):
     m = re.search(r"(\d+)(\+?) Days? Ago", text)
     if m and not m.group(2):
         return (today - dt.timedelta(days=int(m.group(1)))).isoformat()
+    if m:   # "30+ Days Ago": over a month old, so it's treated as such (not as new)
+        return (today - dt.timedelta(days=int(m.group(1)) + 1)).isoformat()
     return ""
 
 
@@ -509,8 +521,254 @@ def merge_aggregator(c, board_jobs):
     return merged, None
 
 
+
+def _place(*parts):
+    return ", ".join(p for p in parts if p and isinstance(p, str))
+
+
+def workable(ats):
+    # Workable's public careers widget: {"name": ..., "jobs": [...]}
+    d = http_json(f"https://apply.workable.com/api/v1/widget/accounts/{ats['slug']}")
+    out = []
+    for j in d.get("jobs", []):
+        locs = j.get("locations") or [{"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
+        loc = "; ".join(_place(l.get("city"), l.get("region"), l.get("country")) for l in locs if l) or \
+            ("Remote" if j.get("telecommuting") else "")
+        link = j.get("url") or j.get("shortlink") or \
+            (f"https://apply.workable.com/{ats['slug']}/j/{j['shortcode']}/" if j.get("shortcode") else "")
+        out.append(job(j.get("title"), loc, j.get("department"), link, j.get("published_on") or j.get("created_at"),
+                       wp=norm_wp("", j.get("telecommuting")), et=norm_et(j.get("employment_type"))))
+    return out
+
+
+def bamboohr(ats):
+    # BambooHR careers page data: {"result": [{"id", "jobOpeningName", "location": {...}, ...}]}
+    d = http_json(f"https://{ats['slug']}.bamboohr.com/careers/list", headers={"Accept": "application/json"})
+    out = []
+    for j in d.get("result", []):
+        l = j.get("atsLocation") or j.get("location") or {}
+        loc = _place(l.get("city"), l.get("state") or l.get("province"), l.get("country")) or \
+            ("Remote" if j.get("isRemote") else "")
+        out.append(job(j.get("jobOpeningName"), loc, j.get("departmentLabel"),
+                       f"https://{ats['slug']}.bamboohr.com/careers/{j.get('id')}", "",
+                       wp=norm_wp(j.get("locationType"), j.get("isRemote")), et=norm_et(j.get("employmentStatusLabel"))))
+    return out
+
+
+def recruitee(ats):
+    d = http_json(f"https://{ats['slug']}.recruitee.com/api/offers/")
+    out = []
+    for j in d.get("offers", []):
+        sal = j.get("salary") or {}
+        pay, payn = fmt_pay(sal.get("min"), sal.get("max"), sal.get("currency"), sal.get("period")) \
+            if isinstance(sal, dict) and sal.get("max") else pay_from_text(j.get("description"))
+        out.append(job(j.get("title"), j.get("location") or _place(j.get("city"), j.get("state_name"), j.get("country")),
+                       j.get("department"), j.get("careers_url"), j.get("published_at"), pay=pay, payn=payn,
+                       wp="remote" if j.get("remote") else "", et=norm_et(j.get("employment_type_code")),
+                       desc=[j.get("description"), j.get("requirements")]))
+    return out
+
+
+def breezy(ats):
+    d = http_json(f"https://{ats['slug']}.breezy.hr/json")
+    out = []
+    for j in d if isinstance(d, list) else []:
+        l = j.get("location") or {}
+        loc = l.get("name") or _place(l.get("city"), (l.get("state") or {}).get("name"), (l.get("country") or {}).get("name"))
+        pay, payn = parse_pay(j.get("salary")) if isinstance(j.get("salary"), str) and j.get("salary") else ("", None)
+        out.append(job(j.get("name"), loc, j.get("department"), j.get("url"), j.get("published_date"), pay=pay, payn=payn))
+    return out
+
+
+def rippling(ats):
+    # Rippling lists a job once per location; merge them.
+    d = http_json(f"https://api.rippling.com/platform/api/ats/v1/board/{ats['slug']}/jobs")
+    by = {}
+    for j in d if isinstance(d, list) else []:
+        k = j.get("uuid") or j.get("url")
+        loc = (j.get("workLocation") or {}).get("label") or ""
+        if re.fullmatch(r"[A-Z]{2}", loc):
+            loc += ", US"   # sometimes only the state is given
+        if k in by:
+            if loc and loc not in by[k]["locs"]:
+                by[k]["locs"].append(loc)
+            continue
+        by[k] = {"j": j, "locs": [loc] if loc else []}
+    return [job(v["j"].get("name"), "; ".join(v["locs"]), (v["j"].get("department") or {}).get("label"),
+                v["j"].get("url"), "") for v in by.values()]
+
+
+def gem(ats):
+    d = http_json(f"https://api.gem.com/job_board/v0/{ats['slug']}/job_posts/")
+    out = []
+    for j in d if isinstance(d, list) else []:
+        locs = [(o.get("location") or {}).get("name") for o in j.get("offices") or []] or [(j.get("location") or {}).get("name")]
+        loc = "; ".join(dict.fromkeys(l for l in locs if l)) or ("Remote" if j.get("location_type") == "remote" else "")
+        pay, payn = pay_from_text(j.get("content"))
+        out.append(job(j.get("title"), loc, ", ".join(x.get("name", "") for x in j.get("departments") or []),
+                       j.get("absolute_url"), j.get("first_published_at") or j.get("created_at"),
+                       pay=pay, payn=payn, desc=j.get("content"),
+                       wp=norm_wp(j.get("location_type")), et=norm_et(j.get("employment_type"))))
+    return out
+
+# ---- more job-board systems (public feeds the boards publish for applicants) ----
+
+def pinpoint(ats):
+    # Pinpoint: https://{slug}.pinpointhq.com/postings.json
+    d = http_json(f"https://{ats['slug']}.pinpointhq.com/postings.json")
+    out = []
+    for j in d.get("data", []) if isinstance(d, dict) else []:
+        loc = j.get("location") or {}
+        where = _place(loc.get("city"), loc.get("province"), loc.get("name"))
+        pay, payn = ("", None)
+        if j.get("compensation_visible") and j.get("compensation_maximum"):
+            pay, payn = fmt_pay(j.get("compensation_minimum"), j.get("compensation_maximum"),
+                                j.get("compensation_currency"), j.get("compensation_frequency") or "year")
+        dept = ((j.get("job") or {}).get("department") or {}).get("name")
+        out.append(job(j.get("title"), where or ("Remote" if j.get("workplace_type") == "remote" else ""), dept,
+                       j.get("url"), "", pay=pay, payn=payn, wp=norm_wp(j.get("workplace_type")),
+                       et=norm_et(j.get("employment_type_text") or j.get("employment_type")),
+                       desc=[j.get("description"), j.get("key_responsibilities"), j.get("skills_knowledge_expertise")]))
+    return out
+
+
+def personio(ats):
+    # Personio: https://{slug}.jobs.personio.de/xml?language=en (the XML feed employers switch on)
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(http_text(f"https://{ats['slug']}.jobs.personio.de/xml?language=en"))
+    out = []
+    for p in root.iter("position"):
+        g = lambda t: (p.findtext(t) or "").strip()   # noqa: E731
+        offices = [g("office")] + [(o.text or "").strip() for o in p.findall("additionalOffices/office")]
+        loc = "; ".join(dict.fromkeys(o for o in offices if o))
+        url = g("applyUrl") or f"https://{ats['slug']}.jobs.personio.de/job/{g('id')}"
+        out.append(job(g("name"), loc, g("department"), url, g("createdAt")[:10],
+                       et=norm_et(g("employmentType") + " " + g("schedule")),
+                       desc=[jd.findtext("value") for jd in p.findall("jobDescriptions/jobDescription")]))
+    return out
+
+
+def teamtailor(ats):
+    # Teamtailor: the careers site's RSS feed, https://{slug}.teamtailor.com/jobs.rss
+    import email.utils
+    import xml.etree.ElementTree as ET
+    host = ats.get("host") or f"{ats['slug']}.teamtailor.com"
+    root = ET.fromstring(http_text(f"https://{host}/jobs.rss"))
+    ns = {"tt": "https://teamtailor.com/locations"}
+    out = []
+    for it in root.iter("item"):
+        locs = [_place(l.findtext("tt:city", namespaces=ns), l.findtext("tt:country", namespaces=ns))
+                for l in it.findall("tt:locations/tt:location", ns)]
+        remote = (it.findtext("remoteStatus") or "").lower()
+        posted = ""
+        try:
+            posted = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
+        except (TypeError, ValueError):
+            pass
+        out.append(job(it.findtext("title"), "; ".join(l for l in locs if l) or ("Remote" if remote == "fully" else ""),
+                       it.findtext("tt:department", namespaces=ns) or "", it.findtext("link"), posted,
+                       wp="remote" if remote == "fully" else norm_wp(remote), desc=it.findtext("description")))
+    return out
+
+
+
+# ---- iCIMS and Oracle Recruiting Cloud ----
+
+ICIMS_MAX_PAGES = int(os.environ.get("ICIMS_MAX_PAGES") or "20")      # 50 jobs a page
+_ICIMS_ROW = re.compile(r'<li class="iCIMS_JobCardItem"', re.I)
+
+
+def _icims_place(raw):
+    """iCIMS writes places as "US-NJ-Moorestown" (country-state-city); several are joined with " | "."""
+    out = []
+    for p in re.split(r"\s*\|\s*|\s*;\s*", raw or ""):
+        m = re.match(r"^([A-Z]{2})-([A-Z]{2,3})-(.+)$", p.strip())
+        if m:
+            out.append(f"{m.group(3).strip()}, {m.group(2)}" + ("" if m.group(1) == "US" else f", {m.group(1)}"))
+        elif re.match(r"^[A-Z]{2}-[A-Z]{2,3}$", p.strip()):
+            out.append(p.strip()[3:] + ", " + p.strip()[:2])
+        elif p.strip():
+            out.append(p.strip())
+    return "; ".join(out)
+
+
+def icims(ats):
+    # iCIMS careers portals: https://{slug}.icims.com/jobs/search?pr={page}&in_iframe=1 (the HTML iCIMS serves
+    # inside the employer's own careers page; it needs the headers a browser sends for an embedded page).
+    host = ats["slug"] if "." in ats["slug"] else f"{ats['slug']}.icims.com"
+    hdr = {"Sec-Fetch-Dest": "iframe", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Site": "same-origin",
+           "Referer": f"https://{host}/jobs/search", "Upgrade-Insecure-Requests": "1",
+           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
+    out, seen = [], set()
+    for page in range(ICIMS_MAX_PAGES):
+        html_ = http_text(f"https://{host}/jobs/search?pr={page}&in_iframe=1", headers=hdr)
+        rows = _ICIMS_ROW.split(html_)[1:]
+        new = 0
+        for r in rows:
+            m = re.search(r'href="(https?://[^"]+?/jobs/(\d+)/[^"?]+/job)', r)
+            if not m or m.group(2) in seen:
+                continue
+            seen.add(m.group(2))
+            new += 1
+            title = re.search(r"<h3[^>]*>(.*?)</h3>", r, re.S)
+            loc = re.search(r'field-label">Job Locations</span>\s*<span[^>]*>(.*?)</span>', r, re.S)
+
+            def field(name):
+                f = re.search(r">\s*" + name + r"\s*</dt>\s*<dd[^>]*>\s*<span[^>]*>(.*?)</span>", r, re.S | re.I)
+                return re.sub(r"<[^>]+>|\s+", " ", f.group(1)).strip() if f else ""
+            when = re.search(r"\((\d{1,2})/(\d{1,2})/(\d{4})[^)]*\)", r)
+            posted = f"{when.group(3)}-{int(when.group(1)):02d}-{int(when.group(2)):02d}" if when else ""
+            desc = re.search(r'class="col-xs-12 description">(.*?)</div>', r, re.S)
+            place = _icims_place(re.sub(r"<[^>]+>", "", loc.group(1)).strip() if loc else "")
+            out.append(job(re.sub(r"<[^>]+>|\s+", " ", title.group(1)).strip() if title else "", place,
+                           field("Category"), m.group(1), posted, wp=norm_wp(field("Location Type")),
+                           et=norm_et(field("Position Type")), desc=desc.group(1) if desc else None))
+        if not new or len(rows) < 20:
+            break
+    return out
+
+
+ORACLE_DAYS = int(os.environ.get("ORACLE_DAYS") or "45")     # read the newest jobs, back this many days
+
+
+def oracle(ats):
+    # Oracle Recruiting Cloud (careers sites at *.oraclecloud.com/hcmUI/CandidateExperience/…/sites/CX_n):
+    # the public job search the site itself calls, newest first, 200 at a time.
+    host, _, site = ats["slug"].partition("/")
+    site = ats.get("site") or site or "CX_1"
+    import datetime as _dt
+    cut = (_dt.date.today() - _dt.timedelta(days=ORACLE_DAYS)).isoformat()
+    out = []
+    for offset in range(0, 4000, 200):
+        d = http_json(f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+                      f"&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},"
+                      f"limit=200,offset={offset},sortBy=POSTING_DATES_DESC")
+        items = (d or {}).get("items") or [{}]
+        reqs = items[0].get("requisitionList") or []
+        old = 0
+        for r in reqs:
+            posted = (r.get("PostedDate") or "")[:10]
+            if posted and posted < cut:
+                old += 1
+                continue
+            locs = [r.get("PrimaryLocation") or ""] + [x.get("Name") or "" for x in r.get("secondaryLocations") or []]
+            out.append(job(r.get("Title"), "; ".join(dict.fromkeys(l for l in locs if l)),
+                           r.get("JobFamily") or r.get("JobFunction") or r.get("Department") or "",
+                           f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get('Id')}", posted,
+                           wp=norm_wp(r.get("WorkplaceType") or r.get("WorkplaceTypeCode")),
+                           et=norm_et(" ".join(str(r.get(k) or "") for k in ("JobSchedule", "WorkerType", "ContractType"))),
+                           desc=[r.get("ShortDescriptionStr"), r.get("ExternalResponsibilitiesStr"),
+                                 r.get("ExternalQualificationsStr")]))
+        if len(reqs) < 200 or old == len(reqs):
+            break
+    return out
+
+
 ADAPTERS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby,
-            "smartrecruiters": smartrecruiters, "workday": workday, "comeet": comeet}
+            "smartrecruiters": smartrecruiters, "workday": workday, "comeet": comeet,
+            "workable": workable, "bamboohr": bamboohr, "recruitee": recruitee, "breezy": breezy, "rippling": rippling,
+            "gem": gem, "pinpoint": pinpoint, "personio": personio, "teamtailor": teamtailor,
+            "icims": icims, "oracle": oracle}
 
 
 def keep(jobs, company=""):
@@ -622,6 +880,8 @@ def main():
             entry["last_ok"] = today
         out_companies[name] = entry
 
+    import keywords
+    keywords.build(out_companies)   # search words from this run's job descriptions (descriptions not saved)
     slim_old(out_companies)
     total = sum(len(v["jobs"]) for v in out_companies.values())
     json.dump(nan_safe({"generated": today, "total_jobs": total, "companies": out_companies}),
@@ -729,7 +989,11 @@ def write_site(companies=None):
     tech = {n: {"jobs": [j for j in c["jobs"] if is_tech(j)]} for n, c in recent.items()}
     tech = {n: c for n, c in tech.items() if c["jobs"]}
     every = {n: {"jobs": c["jobs"]} for n, c in recent.items()}
+    import keywords
     for fname, comp in (("site.json", tech), ("site-all.json", every)):
+        # search words from the job descriptions go in kw*.json, which the page loads only when searching
+        keywords.write(os.path.join(DATA, fname.replace("site", "kw", 1)), comp, jobs["generated"])
+        comp = {n: {"jobs": keywords.strip(c["jobs"])} for n, c in comp.items()}
         json.dump(nan_safe({"generated": jobs["generated"], "first_run": first, "meta": meta, "companies": comp,
                             "changes": hist}),
                   open(os.path.join(DATA, fname), "w"), separators=(",", ":"), ensure_ascii=False)
@@ -741,7 +1005,9 @@ def write_feed(jobs, site_url=None, limit=500):
     from xml.sax.saxutils import escape
     site_url = site_url or (os.environ.get("SITE_URL") or "")
     latest = jobs["generated"]
-    items = [(n, j) for n, c in jobs["companies"].items() for j in c["jobs"] if j.get("first_seen") == latest]
+    # jobs kept in brief ("old": listed over a month ago) are never news
+    items = [(n, j) for n, c in jobs["companies"].items() for j in c["jobs"]
+             if j.get("first_seen") == latest and not j.get("old")]
     first_run = all(j.get("first_seen") == latest for c in jobs["companies"].values() for j in c["jobs"])
     if first_run:
         items = []  # nothing is "new" on the very first crawl

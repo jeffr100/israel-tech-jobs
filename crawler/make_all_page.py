@@ -16,6 +16,18 @@ def swap(a, b):
         raise SystemExit(f"make_all_page: can't find {a[:60]!r} in index.html")
     s = s.replace(a, b)
 
+def sync_share_tags(html):
+    """Link previews (Slack, WhatsApp …) show the page's own title and description."""
+    import re as _re
+    t = _re.search(r"<title>(.*?)</title>", html, _re.S)
+    d = _re.search(r'<meta name="description" content="(.*?)">', html)
+    if t:
+        html = _re.sub(r'<meta property="og:title" content=".*?">', lambda m: f'<meta property="og:title" content="{t.group(1)}">', html)
+    if d:
+        html = _re.sub(r'<meta property="og:description" content=".*?">', lambda m: f'<meta property="og:description" content="{d.group(1)}">', html)
+    return html
+
+
 swap('<script src="site.config.js"></script>',
      '<script src="../site.config.js"></script>\n<script>window.PAGE={all:true,data:"../data/site-all.json"}</script>')
 swap('href="data/feed.xml"', 'href="../data/feed.xml"')
@@ -31,5 +43,5 @@ start = s.index('<p class="lede">'); end = s.index("</p>", start) + len("</p>")
 s = s[:start] + ('<p class="lede">Every opening in Israel we can read straight from company career pages, technology '
                  'and everything else: sales, finance, healthcare, operations, retail and more. Checked every morning.</p>') + s[end:]
 os.makedirs(os.path.join(ROOT, "all"), exist_ok=True)
-open(os.path.join(ROOT, "all", "index.html"), "w", encoding="utf-8").write(s)
+open(os.path.join(ROOT, "all", "index.html"), "w", encoding="utf-8").write(sync_share_tags(s))
 print("wrote all/index.html")

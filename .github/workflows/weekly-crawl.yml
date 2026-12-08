@@ -6,10 +6,10 @@ on:
   # GitHub often starts scheduled runs late (sometimes hours) and occasionally skips one, mostly at :00,
   # so the times are off the hour and there are two backups; the check below crawls only once a day.
   schedule:
-    - cron: "7 3 * * *"      # 6:07 Israel summer time
-    - cron: "7 4 * * *"      # 6:07 Israel winter time
-    - cron: "37 7 * * *"     # backup
-    - cron: "37 12 * * *"    # backup
+    # Tried every hour; the "when" job below lets the first one at or after 6:00 Israel time crawl, and the
+    # rest of the day's tries stop after a few seconds. GitHub often starts scheduled runs hours late or
+    # drops some, and a failed crawl is simply tried again the next hour.
+    - cron: "23 * * * *"
   # Pushing a change to the page or its settings republishes the site straight away (no crawl).
   push:
     branches: [main]
@@ -24,7 +24,6 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   # Decides whether a scheduled run should crawl: only at or after 6:00 Israel time, and only if
   # today's crawl hasn't happened yet. Runs started by hand always go ahead.
@@ -50,6 +49,7 @@ jobs:
   crawl:
     needs: when
     if: ${{ needs.when.outputs.go == 'true' }}
+    concurrency: { group: pages, cancel-in-progress: false }
     runs-on: ubuntu-latest
     timeout-minutes: 180
     # Each attempt uploads the site under its own name, so re-running a run never leaves
@@ -78,13 +78,13 @@ jobs:
       JOBSEARCH_COUNTRY: ${{ secrets.JOBSEARCH_COUNTRY || 'il' }}
       # Optional: newsletter / blog destinations
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-      BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
-      BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME }}
-      BREVO_LIST_DAILY: ${{ vars.BREVO_LIST_DAILY }}
-      BREVO_LIST_WEEKLY: ${{ vars.BREVO_LIST_WEEKLY }}
-      BREVO_LIST_MONTHLY: ${{ vars.BREVO_LIST_MONTHLY }}
-      BREVO_SEND: ${{ vars.BREVO_SEND }}
-      BREVO_ALERT_LIST: ${{ vars.BREVO_ALERT_LIST }}
+      BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL || 'jobs@myjobspotter.com' }}
+      BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME || 'My Job Spotter Israel' }}
+      BREVO_LIST_DAILY: ${{ vars.BREVO_LIST_DAILY || '9' }}
+      BREVO_LIST_WEEKLY: ${{ vars.BREVO_LIST_WEEKLY || '10' }}
+      BREVO_LIST_MONTHLY: ${{ vars.BREVO_LIST_MONTHLY || '11' }}
+      BREVO_SEND: ${{ vars.BREVO_SEND || '1' }}
+      BREVO_ALERT_LIST: ${{ vars.BREVO_ALERT_LIST || '13' }}
       ALERT_ATTR: ${{ vars.ALERT_ATTR }}
       ALERT_MAX: ${{ vars.ALERT_MAX }}
       BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
@@ -96,6 +96,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: "${{ github.event.repository.default_branch }}" }   # the latest data, not the commit the run started from
+      - name: Site address (the custom domain from Settings > Pages, if one is set)
+        if: ${{ !vars.SITE_URL }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cname=$(gh api "repos/${{ github.repository }}/pages" --jq '.cname // empty' 2>/dev/null || true)
+          if [ -n "$cname" ]; then echo "SITE_URL=https://$cname/" >> "$GITHUB_ENV"; echo "site address: https://$cname/"; fi
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Install JobSpy (only used when JOBSEARCH_PROVIDER is jobspy)
@@ -110,7 +116,14 @@ jobs:
           fi
       - name: Crawl job boards (Israel tech jobs)
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
-        run: python3 crawler/crawl.py
+        run: |
+          set -o pipefail
+          if ! python3 crawler/crawl.py 2>&1 | tee crawl.log; then
+            # the last lines of the error, as a note on the run that can be read without signing in
+            msg=$(tail -n 25 crawl.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Crawl failed::${msg}"
+            exit 1
+          fi
       - name: Save job descriptions to the desc-data branch
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
         continue-on-error: true

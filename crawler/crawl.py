@@ -985,7 +985,8 @@ def main():
         jobs, err = results[name]
         old = prev.get("companies", {}).get(name, {})
         old_by_url = {j["url"]: j for j in old.get("jobs", [])}
-        old_by_title = {(j["title"], j.get("location", "")): j for j in old.get("jobs", [])}
+        # (jobs kept in brief — listed over a month ago — have only a web address and a date)
+        old_by_title = {(j["title"], j.get("location", "")): j for j in old.get("jobs", []) if j.get("title")}
         entry = {"checked": today, "error": err}
         searched = SEARCH_ALLOWED is None or name in SEARCH_ALLOWED
         if old.get("searched") or searched:
@@ -1006,17 +1007,30 @@ def main():
             new_urls = {j["url"] for j in jobs}
             new_titles = {(j["title"], j.get("location", "")) for j in jobs}
             for u, o in old_by_url.items():
-                if u not in new_urls and (o["title"], o.get("location", "")) not in new_titles:
+                if u not in new_urls and o.get("title") and (o["title"], o.get("location", "")) not in new_titles:
                     removed.append({"company": name, "title": o.get("title", ""), "url": u})
             entry["jobs"] = jobs
             entry["last_ok"] = today
         out_companies[name] = entry
 
     import keywords
-    keywords.build(out_companies)   # search words and requirements from this run's job descriptions
-    slim_old(out_companies)
-    # the descriptions themselves, for the job pages (kept on the desc-data branch, not in this history)
-    print(f"descriptions saved for {keywords.save_descriptions(os.path.join(DATA, 'desc.json.gz'), out_companies):,} jobs")
+    # The extras below never stop a crawl: if one fails, the jobs are still saved and published.
+    try:
+        keywords.build(out_companies)   # search words and requirements from this run's job descriptions
+    except Exception as e:
+        print(f"::warning::search words skipped: {type(e).__name__}: {e}")
+    for c in out_companies.values():    # descriptions are never saved in jobs.json
+        for j in c.get("jobs", []):
+            j.pop("_d", None)
+    try:
+        slim_old(out_companies)
+    except Exception as e:
+        print(f"::warning::old jobs not shortened: {type(e).__name__}: {e}")
+    try:
+        # the descriptions themselves, for the job pages (kept on the desc-data branch, not in this history)
+        print(f"descriptions saved for {keywords.save_descriptions(os.path.join(DATA, 'desc.json.gz'), out_companies):,} jobs")
+    except Exception as e:
+        print(f"::warning::descriptions not saved: {type(e).__name__}: {e}")
     total = sum(len(v["jobs"]) for v in out_companies.values())
     json.dump(nan_safe({"generated": today, "total_jobs": total, "companies": out_companies}),
               open(jobs_path, "w"), indent=0, ensure_ascii=False)

@@ -28,6 +28,7 @@ import html
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -90,8 +91,12 @@ def render(latest, by_co, site_url="", period=""):
 
 def post_json(url, payload, headers):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", **headers})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read() or b"{}")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:   # keep the service's own explanation in the error
+        detail = e.read()[:300].decode("utf-8", "replace")
+        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
 
 
 def send_buttondown(title, md, tag=None):
@@ -181,7 +186,10 @@ def main():
             try:
                 send_brevo(title, body_html, f)
             except Exception as e:   # one failed list shouldn't stop the others
-                print(f"brevo ({f}): failed: {e}")
+                if "no contacts associated" in str(e):
+                    print(f"brevo ({f}): no subscribers on this list yet - nothing sent")
+                else:
+                    print(f"::warning::brevo ({f}): failed: {e}")
         if os.environ.get("BUTTONDOWN_API_KEY"):
             send_buttondown(title, md, f)
         if f == "weekly" and os.environ.get("WP_URL") and os.environ.get("WP_APP_PASSWORD"):

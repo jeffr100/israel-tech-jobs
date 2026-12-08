@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-8320655952951692">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech Jobs in Israel — computer science and high-tech openings from company career pages</title>
 <meta name="description" content="Search software, data, AI, security, chip, hardware, engineering and medtech jobs in Israel, read straight from company career pages every day.">
@@ -968,6 +970,7 @@ function ads(){
   if(ON_GITHUB_PAGES&&AD.disableOnGithubPages!==false){for(const el of slots)el.remove();return}
   const unit=k=>{const u=(AD.slots||{})[k];return typeof u==='string'?{slot:u,layoutKey:(AD.layoutKeys||{})[k]||''}:(u||{})};
   if(AD.client){
+    if(!adsLoaded&&document.querySelector('script[src*="adsbygoogle.js"]'))adsLoaded=true;
     if(!adsLoaded){const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(AD.client);document.head.appendChild(s);adsLoaded=true}
     for(const el of slots){const u=unit(el.dataset.ad);el.dataset.done=1;if(!u.slot){el.remove();continue}
       // In-feed (native) unit: fluid size, styled in AdSense with the "Text only" template.

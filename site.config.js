@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
   // Create one unit per spot below and copy its data-ad-slot and data-ad-layout-key here.
   // After approval, paste your publisher ID ("ca-pub-…") and copy ads.txt.example to ads.txt.
   adsense: {
-    client: "",                  // e.g. "ca-pub-1234567890123456"
+    client: "ca-pub-8320655952951692",   // AdSense publisher ID (account approved separately in AdSense)
     slots: {
       top:  { slot: "", layoutKey: "" },   // 3rd item in the job list
       feed: { slot: "", layoutKey: "" },   // repeats inside the job list

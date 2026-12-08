@@ -934,7 +934,7 @@ const STOP=new URLSearchParams(location.hash.slice(1)).get('stopalert');
 function alertSummary(){const parts=[...S.levels].map(k=>LV[k].name).concat([...S.fields].map(i=>FIELDS[i].n));
   parts.push(...locSummary());if(S.q.trim())parts.push('“'+S.q.trim()+'”');
   if(S.tog.large!==S.tog.small)parts.push(S.tog.large?'large companies':'startups and mid-size');if(S.onlyHere)parts.push('not on LinkedIn or Indeed');return parts}
-function alertPost(email,filters,freq){const fd=new FormData();fd.append('EMAIL',email);fd.append(AL.filtersField,filters);fd.append(AL.freqField,freq);fd.append('email_address_check','');fd.append('locale','en');return fetch(AL.form,{method:'POST',body:fd,mode:'no-cors'})}
+function alertPost(email,filters,freq){const fd=new FormData();fd.append('EMAIL',email);fd.append(AL.filtersField,filters);fd.append(AL.freqField,freq);fd.append('email_address_check','');fd.append('locale','en');return fetch(AL.form,{method:'POST',body:fd}).then(r=>{if(!r.ok)throw new Error('sign-up '+r.status);return r})}
 function openAlert(stop){
   const f=$('alertform'),msg=f.querySelector('.msg'),parts=stop?[]:alertSummary();msg.textContent='';
   f.dataset.mode=stop?'stop':'save';$('alertfreq').hidden=!!stop;
@@ -953,7 +953,7 @@ if(AL.form&&AL.filtersField&&AL.freqField){
     const freq=(f.querySelector('[name=afreq]:checked')||{}).value||'weekly';
     msg.style.color='var(--mut)';msg.textContent='Saving…';
     try{await alertPost(email,stop?'stop':hashStr(),stop?'off':freq);msg.style.color='var(--ok)';
-      msg.textContent=stop?'Done. Your job alert is off.':`Saved. You'll get ${freq} emails when new jobs match. To change it later, set new filters and save again with the same email.`}
+      msg.textContent=stop?'Done. Your job alert is off.':`Almost done: check your inbox for an email from My Job Spotter and click the link to confirm. Then you'll get ${freq} emails when new jobs match. To change it later, set new filters and save again with the same email.`}
     catch(err){msg.style.color='var(--eos)';msg.textContent='Couldn\'t reach the sign-up service. Check your connection and try again.'}
   });
   if(STOP)setTimeout(()=>openAlert(STOP),0);

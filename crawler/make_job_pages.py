@@ -165,7 +165,7 @@ h1{font-size:26px;line-height:1.25;margin:0 0 6px} .co{color:var(--mut);margin:0
 
 
 PAGE = """<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-8320655952951692"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title_tag}</title>
 <meta name="description" content="{meta}">
 <link rel="canonical" href="{url}">
@@ -289,7 +289,7 @@ def landing_pages(a, site, base, lang, urls):
         intro = (f"{len(items):,} open {esc(title[0].lower() + title[1:] if not title[:2].isupper() else title)}, read from the employers' "
                  f"own job boards and updated every day. Most jobs here are at "
                  + ", ".join(f'<a href="../companies/{co_slug(n_)}.html">{esc(n_)}</a>' for n_, _ in top[:5]) + "." + pay_line)
-        page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+        page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-8320655952951692"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script>'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} — {len(items):,} open | {esc(a.name)}</title>'
                 f'<meta name="description" content="{esc(f"{len(items):,} open {title.lower()}, straight from employers’ job boards and updated daily.")}">'
                 f'<link rel="canonical" href="{esc(base)}find/{slug}.html"><link rel="stylesheet" href="job.css"></head><body><main>'
@@ -305,7 +305,7 @@ def landing_pages(a, site, base, lang, urls):
     made.sort(key=lambda t: (not t[4], not t[3], t[0]))
     lis = "".join(f'<li><a href="{s_}.html">{esc(t_)}</a> <small>{k_:,}</small></li>' for t_, s_, k_, _, _ in made)
     with open(os.path.join(a.out, "find", "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        fh.write(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-8320655952951692"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1">'
                  f'<title>Browse jobs by field and place — {esc(a.name)}</title><link rel="canonical" href="{esc(base)}find/">'
                  f'<link rel="stylesheet" href="job.css"></head><body><main><a class="back" href="{esc(base)}">← All jobs on {esc(a.name)}</a>'
                  f'<article class="card"><h1>Browse jobs by field and place</h1><ul class="cols">{lis}</ul></article></main></body></html>')
@@ -428,7 +428,7 @@ def main():
                 + (f"<p><small>Showing the newest 300.</small></p>" if len(jobs) > 300 else "")
                 + f'<p><a href="{esc(base)}#q={urllib.parse.quote(co)}&in=co">Search and filter {esc(poss(co))} jobs</a></p></article>')
         title_tag = f"Jobs at {co} — {len(jobs)} open"
-        page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+        page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-8320655952951692"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script>'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title_tag)}</title>'
                 f'<meta name="description" content="{esc(f"{len(jobs)} open jobs at {co}, read from its own job board.")}">'
                 f'<link rel="canonical" href="{esc(base)}companies/{slug}.html"><link rel="stylesheet" href="job.css">'
@@ -439,7 +439,7 @@ def main():
     cos.sort(key=lambda x: x[0].lower())
     items = "".join(f'<li><a href="{s_}.html">{esc(n_)}</a> <small>{k_}</small></li>' for n_, s_, k_ in cos)
     with open(os.path.join(a.out, "companies", "index.html"), "w", encoding="utf-8") as f:
-        f.write(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+        f.write(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-8320655952951692"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8320655952951692" crossorigin="anonymous"></script>'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Companies hiring — {esc(a.name)}</title>'
                 f'<link rel="canonical" href="{esc(base)}companies/"><link rel="stylesheet" href="job.css"></head><body><main>'
                 f'<a class="back" href="{esc(base)}">← All jobs on {esc(a.name)}</a><article class="card"><h1>Companies hiring</h1>'

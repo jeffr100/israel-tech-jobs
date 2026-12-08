@@ -31,7 +31,7 @@ LEVELS = {"Student / intern": "Student / intern", "Junior": "Junior", "Mid-level
 def parse(saved):
     p = urllib.parse.parse_qs((saved or "").lstrip("#"))
     g = lambda k: (p.get(k) or [""])[0]
-    return {"q": g("q").lower().split(), "locs": {x for x in g("area").split("|") if x}, "near": g("near"), "wp": {x for x in g("wp").split(",") if x}, "et": {x for x in g("et").split(",") if x}, "pay": g("pay") == "1", "within": float(g("within")) if g("within").replace(".", "", 1).isdigit() else 10, "remote": g("remote") == "1", "size": g("size"), "only": g("only") == "1",
+    return {"q": parse_q(g("q")), "locs": {x for x in g("area").split("|") if x}, "near": g("near"), "wp": {x for x in g("wp").split(",") if x}, "et": {x for x in g("et").split(",") if x}, "pay": g("pay") == "1", "within": float(g("within")) if g("within").replace(".", "", 1).isdigit() else 10, "remote": g("remote") == "1", "size": g("size"), "only": g("only") == "1",
             "levels": {x for x in g("level").split("|") if x in LEVELS},
             "fields": {int(x) for x in g("field").split(",") if x.isdigit() and int(x) < len(FIELDS)}}
 
@@ -92,6 +92,73 @@ def text_match(term, hay):
     return True
 
 
+# Search syntax, the same as the website: all words match (any order); "exact phrase"; a OR b (also a|b);
+# -word or -"phrase" leaves jobs out; common abbreviations also find what they stand for.
+SYN = {'ml': ['machine learning'], 'ai': ['artificial intelligence'], 'llm': ['large language model'], 'nlp': ['natural language processing'], 'cv': ['computer vision'], 'ds': ['data scientist', 'data science'], 'de': ['data engineer'], 'swe': ['software engineer'], 'sde': ['software development engineer', 'software engineer'], 'sre': ['site reliability'], 'qa': ['quality assurance'], 'qc': ['quality control'], 'ux': ['user experience'], 'ui': ['user interface'], 'pm': ['product manager', 'project manager', 'program manager'], 'tpm': ['technical program manager'], 'bd': ['business development'], 'hr': ['human resources'], 'it': ['information technology'], 'ngs': ['next generation sequencing', 'next gen sequencing', 'sequencing'], 'ra': ['research associate'], 'rs': ['research scientist'], 'cra': ['clinical research associate'], 'crc': ['clinical research coordinator'], 'msl': ['medical science liaison'], 'gc': ['genetic counselor'], 'cls': ['clinical laboratory scientist'], 'mls': ['medical laboratory scientist'], 'mt': ['medical technologist'], 'fas': ['field application scientist'], 'fae': ['field application engineer'], 'cmc': ['chemistry manufacturing and controls'], 'gmp': ['good manufacturing practice'], 'ehs': ['environmental health and safety'], 'rnd': ['research and development'], 'r&d': ['research and development'], 'comp bio': ['computational biology'], 'compbio': ['computational biology'], 'bioinfo': ['bioinformatics'], 'rnaseq': ['rna seq'], 'scrnaseq': ['single cell rna seq'], 'sr': ['senior'], 'jr': ['junior'], 'mgr': ['manager'], 'dir': ['director'], 'vp': ['vice president'], 'eng': ['engineer', 'engineering'], 'dev': ['developer'], 'devops': ['dev ops'], 'fe': ['frontend', 'front end'], 'be': ['backend', 'back end'], 'fullstack': ['full stack'], 'postdoc': ['post doc', 'postdoctoral'], 'nyc': ['new york'], 'sf': ['san francisco'], 'sd': ['san diego'], 'la': ['los angeles'], 'dc': ['washington'], 'rtp': ['research triangle park'], 'tlv': ['tel aviv'], 'wfh': ['remote']}
+
+
+REV = {}
+for _k, _v in SYN.items():
+    for _p in _v:
+        REV.setdefault(" ".join(_words(_p)), []).append(_k)
+
+
+def parse_q(s):
+    q = {"pos": [], "neg": [], "raw": (s or "").strip()}
+    cur, join = None, False
+    for m in re.finditer(r'(-?)"([^"]*)"?|(\S+)', (s or "").lower()):
+        neg, phrase = bool(m.group(1)), m.group(2) is not None
+        t = m.group(2).strip() if phrase else m.group(3)
+        if not phrase and t in ("or", "|"):
+            join = True
+            continue
+        if not phrase and len(t) > 1 and t[0] == "-":
+            neg, t = True, t[1:]
+        if not t:
+            continue
+        alts = [t] if phrase else [x for x in t.split("|") if x]
+        if neg:
+            q["neg"] += alts
+            join = False
+            continue
+        if join and cur is not None:
+            cur += alts
+        else:
+            cur = list(alts)
+            q["pos"].append(cur)
+        join = False
+    for n in (3, 2):
+        i = 0
+        while i + n <= len(q["pos"]):
+            g = q["pos"][i:i + n]
+            ph = " ".join(c[0] for c in g)
+            if all(len(c) == 1 and len(_words(c[0])) == 1 for c in g) and ph in REV:
+                q["pos"][i:i + n] = [[ph] + REV[ph]]
+            i += 1
+    return q
+
+
+def _phrase_ok(p, hay):
+    ws = _words(p)
+    if not ws:
+        return False
+    flat = " " + " ".join(_words(hay)) + " "
+    roots = " " + " ".join(stem(w) for w in _words(hay)) + " "
+    return (" " + " ".join(ws) + " ") in flat or (" " + " ".join(stem(w) for w in ws) + " ") in roots
+
+
+def _alt_ok(t, hay):
+    if (_phrase_ok(t, hay) if len(_words(t)) > 1 else text_match(t, hay)):
+        return True
+    flat = " " + " ".join(_words(hay)) + " "
+    return (any(_phrase_ok(p, hay) for p in SYN.get(t, []))
+            or any(" " + k + " " in flat for k in REV.get(" ".join(_words(t)), [])))
+
+
+def query_match(q, hay):
+    return all(any(_alt_ok(a, hay) for a in cl) for cl in q["pos"]) and not any(_alt_ok(a, hay) for a in q["neg"])
+
+
 def work_arrangement(j):
     """Same guess as the website: the job board's value, else the title and place."""
     if j.get("wp"):
@@ -125,10 +192,10 @@ def matches(f, j, company, size):
         cat = {"Chip design & hardware": "Chip design & silicon", "Security": "Security: network, cloud & SOC"}.get(j.get("category"), j.get("category")) or "Other"
         if cat not in FIELDS: cat = "Other"
         if cat not in {FIELDS[i] for i in f["fields"]}: return False
-    if f["q"]:
+    if f["q"]["pos"] or f["q"]["neg"]:
         hay = " ".join([j.get("title") or "", company, j.get("location") or "", j.get("department") or "",
                         j.get("category") or "", j.get("region") or ""]).lower()
-        if not all(text_match(t, hay) for t in f["q"]): return False
+        if not query_match(f["q"], hay): return False
     if not _location_ok(f, j): return False
     if f["wp"] and work_arrangement(j) not in f["wp"]: return False
     if f["et"] and employment(j) not in f["et"]: return False
@@ -146,7 +213,7 @@ def describe(f):
     parts += [{"full": "full-time", "part": "part-time", "contract": "contract", "intern": "internship"}[x] for x in sorted(f["et"]) if x in ("full", "part", "contract", "intern")]
     if f["pay"]: parts.append("pay shown")
     if f["near"]: parts.append(f"within {f['within']:g} {UNIT} of {f['near']}")
-    if f["q"]: parts.append("\u201c" + " ".join(f["q"]) + "\u201d")
+    if f["q"]["raw"]: parts.append("\u201c" + f["q"]["raw"] + "\u201d")
     if f["size"]: parts.append("large companies" if f["size"] == "large" else "startups and mid-size")
     if f["only"]: parts.append("not on LinkedIn or Indeed")
     return " \u00b7 ".join(parts) or "all tech jobs"

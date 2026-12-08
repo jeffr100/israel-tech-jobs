@@ -78,7 +78,7 @@ jobs:
       JOBSEARCH_COUNTRY: ${{ secrets.JOBSEARCH_COUNTRY || 'il' }}
       # Optional: newsletter / blog destinations
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-      BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL || 'jobs@myjobspotter.com' }}
+      BREVO_SENDER_EMAIL: ${{ (vars.BREVO_SENDER_EMAIL && !contains(vars.BREVO_SENDER_EMAIL, '@gmail.')) && vars.BREVO_SENDER_EMAIL || 'jobs@myjobspotter.com' }}   # a Gmail sender fails other mail servers' checks
       BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME || 'My Job Spotter Israel' }}
       BREVO_LIST_DAILY: ${{ vars.BREVO_LIST_DAILY || '9' }}
       BREVO_LIST_WEEKLY: ${{ vars.BREVO_LIST_WEEKLY || '10' }}

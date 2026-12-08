@@ -1,5 +1,159 @@
 [
 {
+"date": "2026-12-09",
+"added": 6,
+"removed": 23,
+"added_jobs": [
+{
+"company": "Deloitte",
+"title": "Audit, SOX & Controls Consultant - Financial Sector",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/audit-sox-controls-consultant-financial-sector/CF.A66"
+},
+{
+"company": "GitLab",
+"title": "Solutions Architect - ISR",
+"url": "https://job-boards.greenhouse.io/gitlab/jobs/8972513002"
+},
+{
+"company": "Majestic Labs",
+"title": "Silicon Qualification Product Engineering Lead",
+"url": "https://www.comeet.com/jobs/majesticlabs/AA.004/silicon-qualification-product-engineering-lead/64.67C-7F.505"
+},
+{
+"company": "Mami",
+"title": "Product Designer",
+"url": "https://www.comeet.com/jobs/mami/BA.008/product-designer/74.679"
+},
+{
+"company": "Nexxen",
+"title": "Assistant Controller",
+"url": "https://jobs.ashbyhq.com/nexxen/eedfb699-35f8-4f83-a86e-3ee4f4c25adc"
+},
+{
+"company": "U.P.PRO",
+"title": "Practical Mechanical Engineer",
+"url": "https://www.comeet.com/jobs/uppro/18.003/practical-mechanical-engineer/64.67A"
+}
+],
+"removed_jobs": [
+{
+"company": "Deloitte",
+"title": "יריד תעסוקה אונ' ת\"א 14/12/26",
+"url": "https://www.comeet.com/jobs/deloitte/F7.00B/14-12-26/E2.679"
+},
+{
+"company": "JFrog",
+"title": "Senior Talent Acquisition Partner",
+"url": "https://join.jfrog.com/job/?job=8401762&gh_jid=8401762"
+},
+{
+"company": "Jobgether",
+"title": "Chief Technology Officer",
+"url": "https://jobs.lever.co/jobgether/295b9bf6-de7f-4ac7-9817-05aa5066fb9b"
+},
+{
+"company": "Jobgether",
+"title": "Corporate & International Tax AI Research Contributor",
+"url": "https://jobs.lever.co/jobgether/7634ffc5-fef4-4962-af3f-c35c42cd1701"
+},
+{
+"company": "Jobgether",
+"title": "Creative (Motion Design)",
+"url": "https://jobs.lever.co/jobgether/dab5d44f-0350-4ae4-864e-f87935350eb2"
+},
+{
+"company": "Jobgether",
+"title": "Customer Success Executive",
+"url": "https://jobs.lever.co/jobgether/2590567f-2d3e-440d-bdf4-2c5283a77d96"
+},
+{
+"company": "Jobgether",
+"title": "Customer Support (Tourism Operations)",
+"url": "https://jobs.lever.co/jobgether/13aa7363-43f7-404d-b6ce-ab06037aaa5d"
+},
+{
+"company": "Jobgether",
+"title": "Engineering Manager - Data API",
+"url": "https://jobs.lever.co/jobgether/942cadaf-2e73-478b-9e95-eb7b92716cb7"
+},
+{
+"company": "Jobgether",
+"title": "Engineering Manager - Warehouse",
+"url": "https://jobs.lever.co/jobgether/5ece3423-d294-40a5-86a7-1d999c4c95a8"
+},
+{
+"company": "Jobgether",
+"title": "Fintech Co-Founder / CCO",
+"url": "https://jobs.lever.co/jobgether/e83bd96f-3c19-4adf-ab9a-a1c4b46c3e85"
+},
+{
+"company": "Jobgether",
+"title": "FP&A AI Research Contributor",
+"url": "https://jobs.lever.co/jobgether/84345f84-bcef-4ea0-81a6-64d13fbb79df"
+},
+{
+"company": "Jobgether",
+"title": "Head of Accounting",
+"url": "https://jobs.lever.co/jobgether/c1311af2-c5ae-4ac5-a338-55ff06105abf"
+},
+{
+"company": "Jobgether",
+"title": "Pharmacovigilance Project Manager",
+"url": "https://jobs.lever.co/jobgether/94d9cafd-8ad3-432f-932b-153c9c825cd1"
+},
+{
+"company": "Jobgether",
+"title": "PHP Developer (WordPress)",
+"url": "https://jobs.lever.co/jobgether/abc6cd0a-a88c-40c6-8a3f-9107085ad7e7"
+},
+{
+"company": "Jobgether",
+"title": "Senior Full Stack Engineer",
+"url": "https://jobs.lever.co/jobgether/a9f283ed-127b-45ff-ae82-05857d803724"
+},
+{
+"company": "Jobgether",
+"title": "SMM Manager",
+"url": "https://jobs.lever.co/jobgether/2f3b8a16-1ea2-4ab7-a19a-3928e870ba51"
+},
+{
+"company": "Jobgether",
+"title": "Video Editor | Direct Response & AI-Driven Creative",
+"url": "https://jobs.lever.co/jobgether/70df7856-9ff5-47bd-8161-961208fdfa06"
+},
+{
+"company": "Quantum Machines",
+"title": "Talent Acquisition Partner",
+"url": "https://www.comeet.com/jobs/quantummachines/D6.000/talent-acquisition-partner/40.571"
+},
+{
+"company": "Sensi.AI",
+"title": "Head of Platform",
+"url": "https://www.comeet.com/jobs/sensi/E7.00F/head-of-platform/E4.47A"
+},
+{
+"company": "Sensi.AI",
+"title": "Senior Data Scientist",
+"url": "https://www.comeet.com/jobs/sensi/E7.00F/senior-data-scientist/26.47D"
+},
+{
+"company": "Sensi.AI",
+"title": "Senior Platform Engineer",
+"url": "https://www.comeet.com/jobs/sensi/E7.00F/senior-platform-engineer/5C.B6A"
+},
+{
+"company": "Sensi.AI",
+"title": "Senior Product Designer",
+"url": "https://www.comeet.com/jobs/sensi/E7.00F/senior-product-designer/C0.37E"
+},
+{
+"company": "Sensi.AI",
+"title": "Senior Software Engineer",
+"url": "https://www.comeet.com/jobs/sensi/E7.00F/senior-software-engineer/49.764"
+}
+]
+},
+{
 "date": "2026-12-08",
 "added": 230,
 "removed": 246,

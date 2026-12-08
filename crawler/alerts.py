@@ -148,7 +148,7 @@ def _phrase_ok(p, hay):
 
 
 def _alt_ok(t, hay):
-    if (_phrase_ok(t, hay) if len(_words(t)) > 1 else text_match(t, hay)):
+    if (_phrase_ok(t, hay) if len(_words(t)) > 1 or t in SYN else text_match(t, hay)):   # abbreviations: whole words
         return True
     flat = " " + " ".join(_words(hay)) + " "
     return (any(_phrase_ok(p, hay) for p in SYN.get(t, []))

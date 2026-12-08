@@ -590,7 +590,7 @@ function phraseOk(j,p){const ws=words(p);if(!ws.length)return false;
   const k='_fl'+(S.in||''),flat=j[k]||(j[k]=' '+words(scopeHay(j)).join(' ')+' ');
   return flat.includes(' '+ws.join(' ')+' ')||scopeSt(j).includes(' '+ws.map(stem).join(' ')+' ')}
 function altOk(j,a){
-  if(a.ph?phraseOk(j,a.t):wordOk(j,a.t))return true;
+  if(a.ph||SYN[a.t]?phraseOk(j,a.t):wordOk(j,a.t))return true;   // an abbreviation only as a whole word
   const n=words(a.t).join(' ');
   return (SYN[a.t]||[]).some(p=>phraseOk(j,p))||(REV[n]||[]).some(k=>(' '+words(scopeHay(j)).join(' ')+' ').includes(' '+k+' '))}
 function wordOk(j,t){

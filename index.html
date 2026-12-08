@@ -600,6 +600,34 @@ function wordOk(j,t){
     return hay.includes(whole?w:' '+w)||hay.startsWith(w)||alts(w).some(a=>st.includes(' '+a+(whole?' ':'')))})}
 function textMatch(j,Q){
   return Q.pos.every(cl=>cl.some(a=>altOk(j,a)))&&!Q.neg.some(a=>altOk(j,a))}
+/* ---------- work arrangement, employment type, pay, saved and opened jobs ---------- */
+const WPS=[['remote','Remote'],['hybrid','Hybrid'],['onsite','On-site']];
+const ETS=[['full','Full-time'],['part','Part-time'],['contract','Contract & temporary'],['intern','Internship']];
+function inferWp(j){   // the job board's own value, else what the title and place say
+  if(j.wp)return j.wp;const t=(j.title+' '+(j.location||''));
+  if(/\bhybrid\b/i.test(t))return 'hybrid';
+  if(/\bremote\b|work from home|\bwfh\b|anywhere in/i.test(t))return 'remote';
+  return /[a-z֐-׿]{3}/i.test((j.location||'').replace(/united states|usa|\bus\b|israel/ig,''))?'onsite':''}
+function inferEt(j){
+  if(j.et)return j.et;const t=j.title||'';
+  if(/\bintern(ship)?\b|\bco-?op\b|summer (student|associate)|\bstudent\b/i.test(t))return 'intern';
+  if(/part[- ]time/i.test(t))return 'part';
+  if(/\bcontract(or)?\b|\btemp(orary)?\b|freelance|\bper diem\b|\bprn\b|seasonal|fixed[- ]term/i.test(t))return 'contract';
+  return 'full'}
+// Saved and opened jobs live in this browser only (no account), one list per site.
+const SITE_KEY=location.pathname.split('/').filter(Boolean)[0]||'jobs';
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(SITE_KEY+':'+k)||'null');localStorage.setItem(SITE_KEY+':'+k,JSON.stringify(v))}catch(e){return null}}
+const SAVED=store('saved')||{};let OPENED=new Set(store('opened')||[]);
+// Hidden jobs and companies (the "hide" button on a job), and the day of the previous visit.
+let HIDDEN=new Set(store('hidden')||[]),HIDCOS=new Set(store('hidcos')||[]);
+function hideJob(url){HIDDEN.add(url);store('hidden',[...HIDDEN].slice(-5000))}
+function hideCo(co){HIDCOS.add(co);store('hidcos',[...HIDCOS])}
+const TODAY_STR=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
+let PREV_VISIT=store('prevvisit')||'';{const last=store('lastvisit');if(last&&last<TODAY_STR){PREV_VISIT=last;store('prevvisit',last)}store('lastvisit',TODAY_STR)}
+const isHidden=j=>HIDDEN.has(j.url)||HIDCOS.has(j.co);
+function saveToggle(url,j){if(SAVED[url])delete SAVED[url];else SAVED[url]={t:j.title,co:j.co,at:new Date().toISOString().slice(0,10)};store('saved',SAVED)}
+function markOpened(url){if(OPENED.has(url))return;OPENED.add(url);const a=[...OPENED];store('opened',a.slice(-5000))}
+// "Best match": how well a job matches the words searched for (title words count most).
 function matchScore(j,q){let sc=0;const t=' '+j.title.toLowerCase()+' ',co=j.co.toLowerCase();
   for(const w of q){if(t.includes(' '+w+' '))sc+=6;else if(t.includes(w))sc+=4;else if(alts(w).some(a=>stOf(j).includes(' '+a)))sc+=2;else if(j.kw&&(' '+j.kw).includes(' '+w))sc+=1;if(co.includes(w))sc+=3}
   return sc}

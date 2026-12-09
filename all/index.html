@@ -862,6 +862,10 @@ function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Mat
 
 /* ---------- events ---------- */
 const go=()=>{page=1;render()};
+// A link pasted into an open tab, or Back/Forward, changes only the part after "#": show that view.
+// (The page's own address updates use replaceState, which fires no hashchange.)
+addEventListener('hashchange',()=>{if(!ALL.length)return;if(location.hash.slice(1)===hashStr())return;
+  readHash();if(S.q)ensureStems();render()});
 document.addEventListener('click',e=>{
   const dtb=e.target.closest('[data-dt]');if(dtb){S.dt=dtb.dataset.dt;go();return}
   const lv=e.target.closest('[data-lv]');if(lv){const k=lv.dataset.lv;S.levels.has(k)?S.levels.delete(k):S.levels.add(k);go();return}

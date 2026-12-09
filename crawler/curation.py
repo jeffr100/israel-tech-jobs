@@ -1,0 +1,248 @@
+"""Clean-up applied to the jobs before they are put on the website (from the December 2026 site audit).
+
+  * employers: one curated table (data/employers.json) says, for any employer that needs it, the name to
+    show, and whether it is included, excluded, or included for life-science roles only (big tech
+    companies). Employers that look wrong but have no decision yet go to a review list
+    (data/employer-review.json); data/employer-directory.json lists every employer with its status.
+  * duplicates: the same job title at the same place, posted more than once by one employer, is shown once
+    with the number of openings ("n"). A copy found on a job aggregator is dropped when the employer's own
+    board has the job.
+  * spelling: a few misspellings that employers' boards carry, and "Oregon- Coos Bay" spacing.
+  * fields: a job's field is worked out from its title, department and description words, so software,
+    IT and business jobs no longer land in "Bioinformatics".
+"""
+import json
+import os
+import re
+
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+# ---------------------------------------------------------------- spelling
+_TYPOS = [(re.compile(r"\b" + a + r"\b", re.I), b) for a, b in [
+    ("Maitenance", "Maintenance"), ("Maintanence", "Maintenance"), ("Maintenence", "Maintenance"),
+    ("San Bernadino", "San Bernardino"), ("Assocaite", "Associate"), ("Asssociate", "Associate"),
+    ("Enginner", "Engineer"), ("Engineeer", "Engineer"), ("Laboratoy", "Laboratory"), ("Labratory", "Laboratory"),
+    ("Specialst", "Specialist"), ("Techncian", "Technician"), ("Technican", "Technician"),
+    ("Scientst", "Scientist"), ("Manger", "Manager"), ("Coordiantor", "Coordinator"), ("Cordinator", "Coordinator"),
+    ("Analyist", "Analyst"), ("Pittsburg, PA", "Pittsburgh, PA"), ("Cincinatti", "Cincinnati"),
+    ("Philadephia", "Philadelphia"), ("Massachusets", "Massachusetts"), ("Pheonix", "Phoenix")]]
+
+
+def _keep_case(old, new):
+    return new.upper() if old.isupper() else new
+
+
+def tidy(s):
+    """Fix known misspellings and odd spacing in a title or location."""
+    if not s or not isinstance(s, str):
+        return s
+    for rx, good in _TYPOS:
+        s = rx.sub(lambda m: _keep_case(m.group(0), good), s)
+    s = re.sub(r"(\w)- (?=\w)", r"\1 - ", s)      # "Oregon- Coos Bay" -> "Oregon - Coos Bay"
+    s = re.sub(r"(\w) -(?=[A-Za-z])", r"\1 - ", s)
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
+# ---------------------------------------------------------------- employers
+_table = None
+
+
+def employers():
+    global _table
+    if _table is None:
+        try:
+            _table = json.load(open(os.path.join(DATA, "employers.json")))
+        except (OSError, ValueError):
+            _table = {}
+    return _table
+
+
+# words that suggest an employer is outside life sciences (sent for review, not dropped)
+_OUT_OF_SCOPE = re.compile(r"\b(financial|bank|credit union|insurance|realty|real estate|senior (center|living)|"
+                           r"spine|chiropract|dental|dentist|aesthetic|medaesthetic|med ?spa|salon|restaurant|"
+                           r"pediatric therapy|speech therapy|school district|law firm|staffing)\b", re.I)
+_PAGE_HEADING = re.compile(r"^(welcome|careers? (at|with)|join (us|our)|job openings|current openings)\b|"
+                           r"career (center|portal|site)|!", re.I)
+
+
+def status(name, origin=None):
+    """'include', 'exclude', 'life-science' (only life-science jobs shown) or 'review'."""
+    e = employers().get(name)
+    if e:
+        return e.get("status", "include")
+    if _PAGE_HEADING.search(name):
+        return "exclude"   # the careers page's heading was read as the company name
+    if _OUT_OF_SCOPE.search(name):
+        return "review"
+    if origin == "commoncrawl" and " " not in name and len(name) >= 9 and name[1:].islower():
+        return "review"    # possibly words run together from a job-board address ("Bostonanalytical")
+    return "include"
+
+
+def display_name(name):
+    return (employers().get(name) or {}).get("display") or name
+
+
+_LIFE = re.compile(r"\bbio(log|tech|pharm|med|informat|chem|physic|statist|science)|healthcare|health ?care|"
+                   r"digital health|\bmedical\b|\bclinical\b|\bclinician|genom|genetic|drug discovery|"
+                   r"\bpharma|life.?scien|protein|molecul|patholog|chemistry|omics\b|therapeut|patient|"
+                   r"bionemo|\bclara\b|alphafold|\bhospital|radiolog|medical imaging", re.I)
+
+
+def life_science_job(j, kw=""):
+    return bool(_LIFE.search(" ".join([j.get("title") or "", j.get("department") or "", kw or ""])))
+
+
+# ---------------------------------------------------------------- fields
+# Indexes 0-7 keep their old meaning (saved links and email alerts store them); 8-11 are new.
+FIELDS = [
+    ["Bioinformatics & computational biology",
+     r"bioinformatic|computational (bio|genom|scien|chem|patholog|tox|immun|oncolog|neuro|drug|med)|genomic data|genome analy|sequencing (data|analy|scien)|"
+     r"\bngs\b.*(analy|scien|data)|cheminformatic|systems biolog|single.cell (data|analy)|omics (data|analy|scien)|"
+     r"variant (analy|interpret|scien|curat)|scientific (software|programm)|research software|biocomput|genomic(s)? scien"],
+    ["Research & development", r"scientist|research|r&d|discovery|assay develop|biolog|chemist"],
+    ["Clinical lab", r"clinical lab|laboratory|\bclia\b|molecular pathology|technologist|cytogenet|histotech|phlebotom"],
+    ["Clinical development", r"clinical (trial|research|operations|development|project|program|science|study)|\bcra\b|clinical study|medical monitor|pharmacovigil"],
+    ["Genetic counseling", r"genetic counsel"],
+    ["Manufacturing & quality", r"manufactur|quality|\bqc\b|\bqa\b|process develop|validation|\bcmc\b|bioprocess"],
+    ["Regulatory & medical", r"regulatory|medical affairs|medical science liaison|\bmsl\b"],
+    ["Sales & field", r"sales|account (executive|manager)|field application|commercial|market access|reimbursement"],
+    ["Biostatistics & clinical data",
+     r"biostat|statistic|clinical data|statistical programm|\bsas programm|clinical programm|data manag(er|ement)|"
+     r"real.world (data|evidence)|epidemiolog|\bheor\b|health economic|outcomes research"],
+    ["AI/ML & data science",
+     r"machine learning|\bml\b|\bai\b|artificial intelligence|deep learning|data scien|\bllm\b|computer vision|"
+     r"\bnlp\b|applied scientist|ai/ml|ml/ai"],
+    ["Software & IT",
+     r"software|developer|devops|\bsre\b|site reliability|full.?stack|front.?end|back.?end|platform engineer|"
+     r"cloud engineer|infrastructure engineer|data engineer|systems? (admin|engineer)|network (engineer|admin)|"
+     r"information technology|\bit (support|specialist|manager|director|analyst|engineer|administrator)\b|"
+     r"help ?desk|cyber|security engineer|database|salesforce|\berp\b|sap |web (developer|engineer)|"
+     r"robotics (software|infrastructure)|automation engineer|qa engineer|test engineer"],
+    ["Business & operations",
+     r"account(ant|ing)|finance|financial|\bfp&a\b|payroll|tax\b|treasury|controller|human resources|\bhr\b|"
+     r"people (operations|partner)|talent|recruit|legal|counsel\b|paralegal|attorney|contract|procurement|"
+     r"purchasing|buyer|supply chain|logistic|warehouse|facilities|office manager|administrative|"
+     r"executive assistant|receptionist|marketing|communications|customer (service|support)|"
+     r"business development|operations manager|project manager|program manager"],
+]
+_RX = [re.compile(r, re.I | re.A) for _, r in FIELDS]
+_BIO_DESC = re.compile(r"\b(bioinformatic\w*|genomic\w*|sequencing|ngs|rna.?seq|single.cell|variant|"
+                       r"computational biolog\w*|omics|proteomic\w*|cheminformatic\w*|phylogen\w*|gwas)\b", re.I)
+_TECHY = re.compile(r"software|engineer|developer|data|scien|analyst|programm|machine learning|\bml\b|\bai\b", re.I)
+
+
+def fields_of(title, dept, kw=""):
+    """Field indexes for a job, from its title and department, with the description words (kw) used to
+    tell a bioinformatics software or data job from a general one."""
+    s = (title or "") + " " + (dept or "")
+    out = [i for i, rx in enumerate(_RX) if rx.search(s)]
+    if 1 in out and not _RX[1].search(re.sub(r"(data|applied|research software|machine learning|ml|ai) scien\w*|"
+                                             r"research (engineer|software)", "", s, flags=re.I)):
+        out.remove(1)      # "Data Scientist" is not laboratory research
+    t = title or ""
+    if 0 not in out and _TECHY.search(t) and (_BIO_DESC.search(t) or
+                                              kw and len(set(m.lower() for m in _BIO_DESC.findall(kw))) >= 2):
+        out.insert(0, 0)   # a software/data job whose description is about genomics or sequencing
+    # a general software, IT or business job is not research, lab or bioinformatics because of a stray word
+    if (10 in out or 11 in out) and 0 not in out and not re.search(r"scientist|biolog|chemist|clinical", t, re.I):
+        out = [i for i in out if i not in (1, 2)]
+    if 11 in out and any(i in out for i in (0, 3, 4, 5, 6, 8, 9)):
+        out.remove(11)     # "Clinical Project Manager" is clinical, not business
+    return sorted(set(out))
+
+
+# ---------------------------------------------------------------- duplicates
+def _norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def dedupe(jobs):
+    """One entry per title and place; extra postings counted in "n". The employer's own board wins over an
+    aggregator copy. `jobs` is newest-first or any order; the newest posting is kept."""
+    best, order = {}, []
+    for j in jobs:
+        k = (_norm(j.get("title")), _norm(j.get("location")))
+        if not k[0]:
+            order.append(j)
+            continue
+        o = best.get(k)
+        if o is None:
+            best[k] = j
+            order.append(k)
+            continue
+        agg_o, agg_j = o.get("source") == "aggregator", j.get("source") == "aggregator"
+        if agg_o and not agg_j:
+            j = dict(j, n=o.get("n", 1))   # board copy replaces the aggregator copy; it was not a 2nd opening
+            best[k] = j
+            continue
+        if agg_j:
+            continue
+        keep = o if (o.get("posted") or o.get("first_seen") or "") >= (j.get("posted") or j.get("first_seen") or "") else j
+        best[k] = dict(keep, n=o.get("n", 1) + 1)
+    return [best[x] if isinstance(x, tuple) else x for x in order]
+
+
+# ---------------------------------------------------------------- locations
+_US = None
+
+
+def us_states(loc):
+    global _US
+    if _US is None:
+        import usloc
+        _US = getattr(usloc, "US_NAMES", None) or {}
+    return _US
+
+
+def where_kind(loc):
+    """'remote', 'multi' (one posting for several places) or '' (one place)."""
+    loc = loc or ""
+    if re.search(r"\bremote\b|anywhere|work from home|\bwfh\b", loc, re.I):
+        return "remote"
+    if loc.count(";") >= 1 or loc.count("|") >= 1 or re.search(r"multiple locations|\d+ locations|various", loc, re.I):
+        return "multi"
+    return ""
+
+
+# ---------------------------------------------------------------- the whole pass
+def clean_companies(recent, list_name="main", origins=None):
+    """`recent`: {company: {"jobs": [...]}} (jobs may carry "kw"). Returns the cleaned copy and the
+    review list. Excluded employers are left out; names are replaced by their display names."""
+    out, review = {}, []
+    for name, c in recent.items():
+        st = status(name, (origins or {}).get(name))
+        if st == "exclude":
+            continue
+        if st == "review":
+            review.append(name)
+        jobs = []
+        for j in c.get("jobs", []):
+            if st == "life-science" and not life_science_job(j, j.get("kw") if isinstance(j.get("kw"), str) else ""):
+                continue
+            j = dict(j)
+            for f in ("title", "location"):
+                if j.get(f):
+                    j[f] = tidy(j[f])
+            jobs.append(j)
+        jobs = dedupe(jobs)
+        if jobs:
+            out[display_name(name)] = dict(c, jobs=jobs)
+    return out, review
+
+
+def write_directory(companies, review):
+    """data/employer-directory.json (every employer and its status) and data/employer-review.json."""
+    rows = []
+    for c in companies:
+        n = c["name"]
+        e = employers().get(n) or {}
+        rows.append({"name": n, "display": display_name(n), "status": status(n, c.get("origin")), "size": c.get("size", ""),
+                     "careers": c.get("careers", ""), "origin": c.get("origin", ""),
+                     **({"industry": e["industry"]} if e.get("industry") else {}),
+                     **({"note": e["note"]} if e.get("note") else {})})
+    json.dump(rows, open(os.path.join(DATA, "employer-directory.json"), "w"), indent=0, ensure_ascii=False)
+    by = {c["name"]: c for c in companies}
+    json.dump([{"name": n, "careers": by.get(n, {}).get("careers", ""), "origin": by.get(n, {}).get("origin", ""),
+                "why": "name may be words run together or outside life sciences"} for n in sorted(set(review))],
+              open(os.path.join(DATA, "employer-review.json"), "w"), indent=1, ensure_ascii=False)

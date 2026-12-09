@@ -365,14 +365,14 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
 
   <main>
     <div class="rhead">
-      <h2 id="count" aria-live="polite">Loading jobs…</h2>
+      <h2 id="count" aria-live="polite" aria-busy="true"></h2>
       <div class="r"><button class="alertbtn" id="alertbtn" type="button" hidden>Set Up Email Alert</button><span id="gen"></span>
         <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="match">Best match (with a search)</option><option value="pay">Highest pay</option><option value="near">Nearest first (with “Near”)</option><option value="co">Company A–Z</option><option value="title">Title A–Z</option></select></div>
     </div>
     <div class="dates" id="dates" role="group" aria-label="Posted"></div>
     <div class="notice" id="notice" hidden></div>
     <div class="list" id="rows"></div>
-    <div class="empty" id="empty" hidden>No jobs match these filters. Try removing a seniority level or job type, or clear all filters.</div>
+    <div class="empty" id="empty" hidden role="status" data-text="No jobs match these filters. Try removing a seniority level or job type, or clear all filters."></div>
     <nav class="pager" id="pager" aria-label="Pages of jobs" hidden></nav>
 
     <section class="wide" id="subscribe">
@@ -805,7 +805,7 @@ function row(j){
   return `<article class="job${OPENED.has(j.url)?' opened':''}" data-url="${esc(j.url)}"><div class="tick" style="background:${LV[j.lv].color}" title="${LV[j.lv].name}"></div><div class="mono t${coTint(j.co)}" aria-hidden="true">${esc(initials(j.co))}</div><div>
     <h4><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h4>
     <div class="co"><button type="button" data-co="${esc(j.co)}">${esc(j.co)}</button>${j.location?`<span class="dot">${esc(j.location.length>70?j.location.slice(0,67)+'…':j.location)}</span>`:''}${j.size==='large'?'<span class="dot">large company</span>':''}${j.from==='aggregator'?`<span class="dot">via ${esc(j.via||'job search')}</span>`:''}</div>
-    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${reqTags(j)}${covTag(j)}${onSite(j)}</div>
+    <div class="meta">${j.pay?`<span class="tag pay">${esc(j.pay)}</span>`:''}<span class="tag">${LV[j.lv].name}</span>${j.n>1?`<span class="tag" title="Posted ${j.n} times for this title and place">${j.n} openings</span>`:''}${/;|\||multiple locations|\d+ locations/i.test(j.location||'')?'<span class="tag">Several locations</span>':''}${j.wp==='remote'||j.wp==='hybrid'?`<span class="tag wp">${j.wp==='remote'?'Remote':'Hybrid'}</span>`:''}${j.et!=='full'?`<span class="tag wp">${ETS.find(e=>e[0]===j.et)[1]}</span>`:''}<span class="tag">${esc(FIELDS[j.fld[0]].n)}</span>${S.nearPt&&away(j)!=null&&away(j)<=2*S.within?`<span class="tag loc">${fmtAway(away(j))} away</span>`:''}${reqTags(j)}${covTag(j)}${onSite(j)}</div>
     <div class="hidebar" hidden>Hide <button type="button" data-hide-job>this job</button><button type="button" data-hide-co>every job at ${esc(j.co)}</button><button type="button" data-hide-x>Cancel</button></div>
   </div><div class="side"><button class="star" type="button" data-save aria-pressed="${!!SAVED[j.url]}" aria-label="${SAVED[j.url]?'Saved. Tap to remove':'Save this job'}" title="${SAVED[j.url]?'Saved':'Save'}">${SAVED[j.url]?'★':'☆'}</button><button class="star act" type="button" data-share aria-label="Share this job" title="Share">↗</button><button class="star act" type="button" data-hide aria-label="Hide this job" title="Hide">✕</button>${isNew?'<div class="new">New</div>':''}<div class="ago" title="${esc(day||'')}">${esc(when)}</div>${OPENED.has(j.url)?'<div class="opened-l">Opened</div>':''}</div></article>`;
 }
@@ -827,7 +827,7 @@ function render(){
   const from=(page-1)*PER,slice=r.slice(from,from+PER);
   let h='';slice.forEach((j,i)=>{h+=row(j);if(i===2&&slice.length>3)h+=adHTML('top','adfeed');else if((i+1)%every===0&&i+1<slice.length)h+=adHTML('feed','adfeed')});
   $('rows').innerHTML=h;$('rows').hidden=!r.length;
-  $('empty').hidden=r.length>0;
+  $('empty').hidden=r.length>0;if(!r.length&&!$('empty').textContent)$('empty').textContent=$('empty').dataset.text;$('count').removeAttribute('aria-busy');
   $('pager').hidden=pages<2;
   if(pages>1){
     // 1 … 4 5 [6] 7 8 … 40
@@ -1033,6 +1033,7 @@ function ads(){
   }
 }
 
+$('count').textContent='Loading jobs…';
 fetch(PAGE.data).then(r=>r.json()).then(d=>new Promise(res=>requestAnimationFrame(()=>setTimeout(()=>res(d),0)))).then(load).catch(()=>{
   $('count').textContent=location.protocol==='file:'?'Start the local server to load jobs':'Could not load the job data';
   $('empty').hidden=false;$('empty').textContent=location.protocol==='file:'?'This page needs a small local web server to read its data. Double-click start_site.command (Mac) or start_site.bat (Windows), or run "python3 -m http.server 8000" in this folder, then open http://localhost:8000.':'data/site.json is missing or unreadable. Run python3 crawler/crawl.py to create it.';

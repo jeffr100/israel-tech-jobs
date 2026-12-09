@@ -999,7 +999,8 @@ def main():
         else:
             for j in jobs:
                 o = old_by_url.get(j["url"]) or old_by_title.get((j["title"], j.get("location", "")))
-                j["first_seen"] = o["first_seen"] if o else today
+                # a board crawled for the first time: its jobs are not news (the posting date stands in)
+                j["first_seen"] = o["first_seen"] if o else today if old or not prev.get("companies") or not j.get("posted") else ""
                 if o and "coverage" in o:
                     j["coverage"] = o["coverage"]
                 if not o and old:
@@ -1151,7 +1152,7 @@ def write_site(companies=None):
     jobs = json.load(open(os.path.join(DATA, "jobs.json")))
     ch_path = os.path.join(DATA, "changes.json")
     changes = json.load(open(ch_path)) if os.path.exists(ch_path) else []
-    first = min((j["first_seen"] for c in jobs["companies"].values() for j in c["jobs"]), default=jobs["generated"])
+    first = min((j["first_seen"] for c in jobs["companies"].values() for j in c["jobs"] if j.get("first_seen")), default=jobs["generated"])
     meta = [{"name": c["name"], "size": c.get("size", "small"), "careers": c.get("careers", ""),
              "ats": (c.get("ats") or {}).get("platform", ""),
              "partial_total": c.get("partial_total") if c.get("partial_total") and len(jobs["companies"].get(c["name"], {}).get("jobs", [])) < c.get("partial_total", 0) else None}
@@ -1164,6 +1165,9 @@ def write_site(companies=None):
     hist = [{k: v for k, v in c.items() if k in ("date", "added", "removed")} for c in changes]
     # site.json: technology jobs only (the tech site, digests and alerts); site-all.json: every job.
     recent = recent_only(jobs["companies"])
+    import curation   # duplicate postings shown once with a count, known misspellings fixed
+    recent, _ = curation.clean_companies(recent, "main", {c["name"]: c.get("origin") for c in companies})
+    meta = [dict(m, name=curation.display_name(m["name"])) for m in meta if curation.status(m["name"]) != "exclude"]
     tech = {n: {"jobs": [j for j in c["jobs"] if is_tech(j)]} for n, c in recent.items()}
     tech = {n: c for n, c in tech.items() if c["jobs"]}
     every = {n: {"jobs": c["jobs"]} for n, c in recent.items()}

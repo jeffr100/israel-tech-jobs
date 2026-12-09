@@ -154,7 +154,7 @@ def fields_of(title, dept, kw=""):
 
 # ---------------------------------------------------------------- duplicates
 def _norm(s):
-    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+    return re.sub(r"[\W_]+", " ", (s or "").lower()).strip()   # any alphabet (Hebrew, Japanese...)
 
 
 def dedupe(jobs):
@@ -162,7 +162,7 @@ def dedupe(jobs):
     aggregator copy. `jobs` is newest-first or any order; the newest posting is kept."""
     best, order = {}, []
     for j in jobs:
-        k = (_norm(j.get("title")), _norm(j.get("location")))
+        k = (_norm(j.get("title")), _loc_key(j.get("location")))
         if not k[0]:
             order.append(j)
             continue
@@ -213,6 +213,8 @@ def clean_companies(recent, list_name="main", origins=None):
     alias = aliases(recent)
     for name, c in sorted(recent.items(), key=lambda t: t[0] in alias):   # canonical names first
         st = status(name, (origins or {}).get(name))
+        if list_name != "main" and st in ("exclude", "life-science", "review"):
+            st = "include"   # off-topic for the biotech list only; the general lists keep these employers
         if st == "exclude":
             continue
         if st == "review":
@@ -234,7 +236,41 @@ def clean_companies(recent, list_name="main", origins=None):
         jobs = dedupe(jobs)
         if jobs:
             out[target] = dict(out.get(target) or c, jobs=jobs)
+    cross_dedupe(out)
     return out, review
+
+
+def _loc_key(s):
+    s = re.sub(r"\b(united states( of america)?|usa|us)\b", " ", _norm(s))
+    return " ".join(sorted(set(s.split())))
+
+
+def cross_dedupe(out):
+    """Two employer names for one employer (two boards, or an aggregator naming it differently), e.g.
+    "Precision Medicine Group" and "Precision for Medicine": when names start with the same word and share
+    several identical jobs (title and place), the copies are dropped from the one with fewer jobs."""
+    groups = {}
+    for n in out:
+        w = _norm(n).split(" ")[0] if _norm(n) else ""
+        if len(w) >= 4:
+            groups.setdefault(w, []).append(n)
+    for names in groups.values():
+        if len(names) < 2 or len(names) > 40:
+            continue
+        keys = {n: {(_norm(j.get("title")), _loc_key(j.get("location"))) for j in out[n]["jobs"] if j.get("title")} for n in names}
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if a not in out or b not in out:
+                    continue
+                both = keys[a] & keys[b]
+                small = a if len(out[a]["jobs"]) < len(out[b]["jobs"]) else b
+                if len(both) >= 2 and len(both) >= 0.3 * max(1, len(keys[small])):
+                    rest = [j for j in out[small]["jobs"] if (_norm(j.get("title")), _loc_key(j.get("location"))) not in both]
+                    if rest:
+                        out[small] = dict(out[small], jobs=rest)
+                    else:
+                        del out[small]
+                    keys[small] -= both
 
 
 _CORP = r"(laboratories|labs?|inc\.?|incorporated|corp(oration)?\.?|company|co\.|group|holdings|llc|ltd\.?|plc|"

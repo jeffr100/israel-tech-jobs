@@ -203,6 +203,9 @@ dialog::backdrop{background:rgba(20,12,40,.45)}
 dialog .subscribe{margin:0;box-shadow:0 18px 50px rgba(20,12,40,.3)}
 dialog #alertsum{color:var(--ink);font-size:14.5px}
 dialog #alertsum b{color:var(--hem)}
+.acrit{display:grid;gap:8px;margin:4px 0 12px}
+.acrit label{display:grid;gap:3px;font-size:13px;color:var(--mut);font-weight:600}
+.acrit input,.acrit select{height:38px;border:1.5px solid var(--line);border-radius:var(--r1);background:var(--paper);padding:0 10px;font:inherit;font-weight:400;color:var(--ink)}
 dialog .cancel{background:transparent;color:var(--mut);margin-top:6px;height:34px}
 dialog .cancel:hover{color:var(--ink);filter:none}
 
@@ -412,6 +415,11 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
   <form class="subscribe" id="alertform">
     <h3 id="alerttitle">Set Up Email Alert</h3>
     <p id="alertsum"></p>
+    <div id="alertcrit" class="acrit">
+      <label>Search words<input id="aq" type="search" autocomplete="off" placeholder="e.g. bioinformatics, python, -senior"></label>
+      <label>Field<select id="afield"></select></label>
+      <label>Location<select id="aloc"></select></label>
+    </div>
     <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">
     <div class="freq" role="radiogroup" aria-label="How often" id="alertfreq">
       <label><input type="radio" name="afreq" value="daily">Daily</label>
@@ -988,19 +996,39 @@ function alertSummary(){const parts=[...S.levels].map(k=>LV[k].name).concat([...
   parts.push(...locSummary());if(S.q.trim())parts.push('“'+S.q.trim()+'”');
   if(S.tog.large!==S.tog.small)parts.push(S.tog.large?'large companies':'startups and mid-size');if(S.onlyHere)parts.push('not on LinkedIn or Indeed');return parts}
 function alertPost(email,filters,freq){const fd=new FormData();fd.append('EMAIL',email);fd.append(AL.filtersField,filters);fd.append(AL.freqField,freq);fd.append('email_address_check','');fd.append('locale','en');return fetch(AL.form,{method:'POST',body:fd}).then(r=>{if(!r.ok)throw new Error('sign-up '+r.status);return r})}
-function openAlert(stop){
+function alertCrit(){   // the criteria boxes in the alert dialog mirror the page's filters
+  const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
+  $('aq').value=S.q;
+  const fs=[...S.fields];$('afield').innerHTML=opt('','Any field',!fs.length)+(fs.length>1?opt('keep',fs.length+' fields chosen on the page',true):'')
+    +FIELDS.map((f,i)=>opt(i,f.n,fs.length===1&&fs[0]===i)).join('');
+  $('afield').closest('label').hidden=!FIELDS.length;
+  const ls=[...S.locs],codes=[...document.querySelectorAll('#loc input')].map(i=>i.value);
+  $('aloc').innerHTML=opt('',LOCCFG.all,!ls.length&&!S.near)+(ls.length>1||S.near?opt('keep',locSummary().join(', '),true):'')
+    +codes.map(c=>opt(c,LOCCFG.name(c),ls.length===1&&!S.near&&ls[0]===c)).join('');
+  $('aloc').closest('label').hidden=!codes.length;
+}
+function alertChanged(){const fv=$('afield').value,lv=$('aloc').value;
+  S.q=$('aq').value;$('q').value=S.q;
+  if(fv!=='keep')S.fields=new Set(fv===''?[]:[+fv]);
+  if(lv!=='keep'){S.locs=new Set(lv===''?[]:[lv]);if(S.near){S.near='';S.nearPt=null;const n=$('near');if(n)n.value=''}}
+  go();openAlert(null,true)}
+function openAlert(stop,keep){
   const f=$('alertform'),msg=f.querySelector('.msg'),parts=stop?[]:alertSummary(),all=!stop&&!parts.length&&AL.allowAll;msg.textContent='';
   f.dataset.mode=stop?'stop':'save';$('alertfreq').hidden=!!stop;
   $('alerttitle').textContent=stop?'Stop your job alert':'Set Up Email Alert';
   $('alertsum').innerHTML=stop?'You will stop getting job-alert emails from this site. Daily, weekly or monthly digests you signed up for separately are not affected.'
-    :parts.length?'New jobs matching <b>'+parts.map(esc).join('</b> · <b>')+'</b>, as they appear.':all?'<b>Every new '+esc(AL.allName||'job')+'</b>, as it appears. To narrow it, close this, choose filters (field, location or search words), then save again.':'Choose some filters first (a seniority level, field, location or search words), then save them here as an alert.';
+    :parts.length?'New jobs matching <b>'+parts.map(esc).join('</b> · <b>')+'</b>, as they appear.':all?'<b>Every new '+esc(AL.allName||'job')+'</b>, as it appears. To narrow it, close this, choose filters (field, location or search words), then save again.':'Type search words or pick a field or location below (or use the filters on the page), then save. Or choose filters first (a seniority level, field, location or search words), then save them here as an alert.';
   $('alertsave').textContent=stop?'Stop my alert':'Save alert';$('alertsave').disabled=!stop&&!parts.length&&!all;
   if(stop)f.querySelector('[type=email]').value=stop;
-  $('alertdlg').showModal();
+  if(!stop&&parts.length&&/\d/.test($('count').textContent))$('alertsum').insertAdjacentHTML('beforeend',`<br><small style="color:var(--mut)">Right now: ${esc($('count').textContent)} on the site. You'll be emailed only about new ones.</small>`);
+  $('alertcrit').hidden=!!stop;if(!stop&&!keep)alertCrit();
+  if(!$('alertdlg').open)$('alertdlg').showModal();
 }
 if(AL.form&&AL.filtersField&&AL.freqField){
   $('alertbtn').hidden=false;$('alertbtn').addEventListener('click',()=>openAlert(null));
   $('alertcancel').addEventListener('click',()=>$('alertdlg').close());
+  {let at;$('aq').addEventListener('input',()=>{clearTimeout(at);at=setTimeout(alertChanged,300)})}
+  $('afield').addEventListener('change',alertChanged);$('aloc').addEventListener('change',alertChanged);
   $('alertform').addEventListener('submit',async e=>{
     e.preventDefault();const f=e.target,msg=f.querySelector('.msg'),email=f.querySelector('[type=email]').value.trim(),stop=f.dataset.mode==='stop';
     const freq=(f.querySelector('[name=afreq]:checked')||{}).value||'weekly';

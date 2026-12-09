@@ -15,12 +15,16 @@ Settings (GitHub variables / secrets):
   BREVO_SEND=1         actually send (otherwise it only reports what it would send)
   ALERT_MAX            most alert emails per run (default 200; Brevo's free plan sends 300 a day)
 """
+import sys
 import html
 import json
 import os
 import re
 import urllib.parse
 import urllib.request
+import os as _os2, sys as _sys2
+_sys2.path.insert(0, _os2.path.dirname(_os2.path.abspath(__file__)))
+from curation import tidy as _tidy  # noqa: E402  (known misspellings fixed in emailed titles)
 
 # Job types and levels as the crawler sets them (crawler/cs.py); the website uses the same order.
 FIELDS = ["Backend & software engineering", "Frontend & full stack", "Mobile", "Data & AI", "Algorithms & research", "Security: network, cloud & SOC", "Security: application & product", "Security: hardware & chips", "Security: research & offensive", "DevOps, cloud & SRE", "QA & testing", "Embedded & firmware", "Chip design & silicon", "IT & systems", "Technical product", "Electronics & hardware", "Optics, physics & systems", "Mechanical & manufacturing", "Medtech & life sciences", "Technical sales & solutions", "Design & UX", "Other"]

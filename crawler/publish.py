@@ -30,6 +30,9 @@ import os
 import sys
 import urllib.error
 import urllib.request
+import os as _os2, sys as _sys2
+_sys2.path.insert(0, _os2.path.dirname(_os2.path.abspath(__file__)))
+from curation import tidy as _tidy  # noqa: E402  (known misspellings fixed in emailed titles)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")

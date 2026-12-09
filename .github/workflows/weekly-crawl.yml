@@ -20,6 +20,10 @@ on:
         description: "Crawl the job boards (untick to only re-publish the current data)"
         type: boolean
         default: true
+      daily:
+        description: "Daily start (from the Cloudflare timer): crawl only if today's crawl hasn't happened yet"
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -40,7 +44,7 @@ jobs:
           today=$(date +%Y-%m-%d); hour=$(date +%-H)
           last=$(python3 -c "import json;print(json.load(open('data/jobs.json')).get('generated',''))" 2>/dev/null || true)
           go=true
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.daily }}" = "true" ]; then
             if [ "$hour" -lt 6 ]; then go=false; echo "It's $(date +%H:%M) in Israel: waiting for the 6:00 run."; fi
             if [ "$last" = "$today" ]; then go=false; echo "Already crawled today ($today)."; fi
           fi

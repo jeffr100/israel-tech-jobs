@@ -247,8 +247,8 @@ def email_html(title, saved, by_co, site, email, freq, only_here, site_name):
         rows.append(f"<h3 style=\"margin:18px 0 4px\">{html.escape(co)}</h3><ul style=\"margin:0;padding-left:18px\">")
         for j in sorted(by_co[co], key=lambda j: j["title"].lower()):
             star = "\u2605 " if only_here(j) else ""
-            rows.append(f"<li>{star}<a href=\"{html.escape(j['url'])}\">{html.escape(j['title'])}</a>"
-                        f" \u2014 {html.escape(j.get('location', ''))}</li>")
+            rows.append(f"<li>{star}<a href=\"{html.escape(j['url'])}\">{html.escape(_tidy(j['title']))}</a>"
+                        f" \u2014 {html.escape(_tidy(j.get('location', '')))}</li>")
         rows.append("</ul>")
     stop = urllib.parse.urlencode({"stopalert": email})
     return (f"<html><body style=\"font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#1d1630\">"

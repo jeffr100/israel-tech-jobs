@@ -79,8 +79,8 @@ def render(latest, by_co, site_url="", period=""):
         hl.append(f"<h2>{html.escape(name)}</h2><ul>")
         for j in sorted(by_co[name], key=lambda j: (not only_here(j), j["title"].lower())):
             star = "★ " if only_here(j) else ""
-            md.append(f"- {star}[{j['title']}]({j['url']}) — {j.get('location', '')}")
-            hl.append(f"<li>{star}<a href=\"{html.escape(j['url'])}\">{html.escape(j['title'])}</a> — {html.escape(j.get('location', ''))}</li>")
+            md.append(f"- {star}[{_tidy(j['title'])}]({j['url']}) — {_tidy(j.get('location', ''))}")
+            hl.append(f"<li>{star}<a href=\"{html.escape(j['url'])}\">{html.escape(_tidy(j['title']))}</a> — {html.escape(_tidy(j.get('location', '')))}</li>")
         md.append("")
         hl.append("</ul>")
     if site_url:

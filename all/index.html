@@ -719,6 +719,8 @@ function load(d){
   if(!liChecked){$('onlyhere').closest('label').style.display='none';S.onlyHere=false;$('onlyhere').checked=false}
   if(!hasAgg)for(const k of ['aggregator','board'])document.querySelector(`[data-t="${k}"]`).closest('label').style.display='none';
   if(!liChecked&&!hasAgg)$('srcgroup').style.display='none';
+  {const g=$('payonly').closest('.fgroup'),any=ALL.some(j=>j.pay);if(g)g.style.display=any?'':'none';   // no job here shows pay: no pay filter
+   if(!any){S.payOnly=false;S.minPay=S.maxPay=0;$('payonly').checked=false}}
   renderCos();render();ads();
 }
 

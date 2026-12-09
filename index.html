@@ -276,6 +276,10 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
   .job .side{grid-column:3;text-align:left;padding-top:6px;display:flex;gap:8px;align-items:center}.job .side .new{margin:0}
 }
 #alertsave:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+@media (max-width:700px){   /* header links get their own row and scroll sideways instead of running off the screen */
+  .top{flex-wrap:wrap}.hdr-r{display:flex;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .hdr-r::-webkit-scrollbar{display:none}.hdr-r>a{flex:none}
+}
 </style>
 </head>
 <body>

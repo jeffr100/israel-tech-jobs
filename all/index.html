@@ -870,7 +870,8 @@ function readHash(){const p=new URLSearchParams(location.hash.slice(1));page=Mat
 const go=()=>{page=1;render()};
 // A link pasted into an open tab, or Back/Forward, changes only the part after "#": show that view.
 // (The page's own address updates use replaceState, which fires no hashchange.)
-addEventListener('hashchange',()=>{if(!ALL.length)return;if(location.hash.slice(1)===hashStr())return;
+addEventListener('hashchange',()=>{if(location.hash.length>1&&!location.hash.includes('='))return;   // a plain anchor such as #subscribe
+  if(!ALL.length)return;if(location.hash.slice(1)===hashStr())return;
   readHash();if(S.q)ensureStems();render()});
 document.addEventListener('click',e=>{
   const dtb=e.target.closest('[data-dt]');if(dtb){S.dt=dtb.dataset.dt;go();return}
@@ -954,7 +955,13 @@ for(const form of document.querySelectorAll('[data-sub]')){
   if(!live.some(r=>r.checked))live[0].checked=true;
   if(live.length===1)live[0].closest('label').parentElement.hidden=true;
 }
-if(![...document.querySelectorAll('[data-sub]')].some(f=>!f.hidden&&!f.closest('[hidden]')))for(const a of document.querySelectorAll('a.sub'))a.hidden=true;
+{const box=$('subscribe'),hasForm=[...document.querySelectorAll('[data-sub]')].some(f=>!f.hidden&&!f.closest('[hidden]')),hasAlert=!!(NL.alerts&&NL.alerts.form);
+ for(const a of document.querySelectorAll('a.sub')){
+  if(!hasForm&&!hasAlert){a.hidden=true;continue}
+  a.addEventListener('click',e=>{e.preventDefault();   // keep the filters in the address
+    if(hasForm&&box&&!box.hidden){box.scrollIntoView({behavior:'smooth',block:'start'});const em=box.querySelector('[type=email]');if(em)setTimeout(()=>em.focus({preventScroll:true}),450)}
+    else if(hasAlert)openAlert()});
+ }}
 for(const form of document.querySelectorAll('[data-sub]')){
   form.addEventListener('submit',async e=>{
     e.preventDefault();

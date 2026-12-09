@@ -9,10 +9,12 @@ window.SITE_CONFIG = {
   // and paste it below. Visitors' choice of daily / weekly / monthly picks the form.
   newsletter: {
     provider: "brevo",           // "brevo", "buttondown" or "custom"
+    // Sign-ups go through the mail helper (mail-worker/ in the biotech-jobs repo): Brevo sends a
+    // confirm-your-email message and adds the address to the list (Brevo's own hosted forms stopped working).
     brevoForms: {
-      daily:   "https://8361b465.sibforms.com/serve/MUIFABmgaGDTOOQNZvp2eoIJ1tA1QfaNUxPdMF13tIYt5jYKA6hTbVPSpzAPFa3JCCKBrARyNlSI3ecf2mAJPdLWIMMN9OXl2ayghuUlwAkPKjU4d6XSpOLhKRj_sTiMbMp3qXJ5Fpxq54DD0T2CrnVGIezPVox30kD5sL9c5URzZlwMBkKbKaLGfOUatx67SEjOlTBrgqcgCImcTA",
-      weekly:  "https://8361b465.sibforms.com/serve/MUIFAInRD5NhQ7VROVy_Oyjirq_6Z6j01OQKVxxHURBeOSjmDxQTAYe0sq4qW7IKkudQBzEee2ANrij_c8i9on7nWlfzVZ9d2p-aUDCEyZlgdP1HmHzXiycFbVCZiMlpQrbMlj6LXcm5FCuRn5djsuTIITKLT8kNCQApGzU7z3QZlczD3vZu4jZXIs66xbVn3cF76WUAs_4hNO7kSQ",
-      monthly: "https://8361b465.sibforms.com/serve/MUIFABFUG3TMwe5DFPGbr8Tlv2P_SVzFYCsBhXQJZ2eSoOqB4GGSgnpQdCbtz6B9GrXyhLS4lXebeB3F0d6WGSSSdS6L6bNFct9gRlcK5Qawd1Trn4SINKJ7xIekezjgua6OnxAmeBmSBxeA-9PAGNnMWVK8r2Ze9-YyH6CfGf8sLS6mF0coDfaAKwEkKAGZmu2qYHWS9UMzYdj25g"
+      daily:   "https://mail.myjobspotter.com/subscribe?list=9",
+      weekly:  "https://mail.myjobspotter.com/subscribe?list=10",
+      monthly: "https://mail.myjobspotter.com/subscribe?list=11"
     },
     // Personal job alerts: sign-ups go to the mail helper (mail-worker/ in the biotech-jobs repo), which
     // saves the visitor's filters on their Brevo contact after they confirm their email.

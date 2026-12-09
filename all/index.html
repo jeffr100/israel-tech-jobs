@@ -963,8 +963,12 @@ for(const form of document.querySelectorAll('[data-sub]')){
     if(!tg){msg.style.color='var(--eos)';msg.textContent='Email sign-up isn\'t connected yet. Add your Brevo form addresses to site.config.js to turn it on.';return}
     const fd=new FormData();for(const [k,v] of Object.entries(tg.fields))fd.append(k,v===null?email:v);
     msg.style.color='var(--mut)';msg.textContent='Subscribing…';
-    try{await fetch(tg.url,{method:'POST',body:fd,mode:'no-cors'});msg.style.color='var(--ok)';msg.textContent=`Thanks, you're signed up for ${freq} emails.`;form.reset()}
-    catch(err){msg.style.color='var(--eos)';msg.textContent='Couldn\'t reach the sign-up service. Check your connection and try again.'}
+    // Our own sign-up service answers properly, so a failure is shown instead of a false "signed up".
+    const own=/(^|\.)myjobspotter\.com$/.test(new URL(tg.url).hostname);
+    try{const res=await fetch(tg.url,own?{method:'POST',body:fd}:{method:'POST',body:fd,mode:'no-cors'});
+      if(own&&!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d.error||res.status)}
+      msg.style.color='var(--ok)';msg.textContent=own?`Almost done: check your inbox for an email from My Job Spotter and click the link to confirm your ${freq} emails.`:`Thanks, you're signed up for ${freq} emails.`;form.reset()}
+    catch(err){msg.style.color='var(--eos)';msg.textContent=String(err.message)==='email'?'That email address doesn\'t look right. Check it and try again.':'Couldn\'t reach the sign-up service. Check your connection and try again.'}
   });
 }
 

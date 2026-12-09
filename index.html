@@ -360,7 +360,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
   <main>
     <div class="rhead">
       <h2 id="count" aria-live="polite">Loading jobs…</h2>
-      <div class="r"><button class="alertbtn" id="alertbtn" type="button" hidden>Email me these jobs</button><span id="gen"></span>
+      <div class="r"><button class="alertbtn" id="alertbtn" type="button" hidden>Set Up Email Alert</button><span id="gen"></span>
         <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="match">Best match (with a search)</option><option value="pay">Highest pay</option><option value="near">Nearest first (with “Near”)</option><option value="co">Company A–Z</option><option value="title">Title A–Z</option></select></div>
     </div>
     <div class="dates" id="dates" role="group" aria-label="Posted"></div>
@@ -404,7 +404,7 @@ h1{font-size:clamp(26px,3.3vw,40px);max-width:26ch}
 
 <dialog id="alertdlg" aria-labelledby="alerttitle">
   <form class="subscribe" id="alertform">
-    <h3 id="alerttitle">Email me these jobs</h3>
+    <h3 id="alerttitle">Set Up Email Alert</h3>
     <p id="alertsum"></p>
     <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">
     <div class="freq" role="radiogroup" aria-label="How often" id="alertfreq">
@@ -968,7 +968,7 @@ function alertPost(email,filters,freq){const fd=new FormData();fd.append('EMAIL'
 function openAlert(stop){
   const f=$('alertform'),msg=f.querySelector('.msg'),parts=stop?[]:alertSummary();msg.textContent='';
   f.dataset.mode=stop?'stop':'save';$('alertfreq').hidden=!!stop;
-  $('alerttitle').textContent=stop?'Stop your job alert':'Email me these jobs';
+  $('alerttitle').textContent=stop?'Stop your job alert':'Set Up Email Alert';
   $('alertsum').innerHTML=stop?'You will stop getting job-alert emails from this site. Daily, weekly or monthly digests you signed up for separately are not affected.'
     :parts.length?'New jobs matching <b>'+parts.map(esc).join('</b> · <b>')+'</b>, as they appear.':'Choose some filters first (a seniority level, field, location or search words), then save them here as an alert.';
   $('alertsave').textContent=stop?'Stop my alert':'Save alert';$('alertsave').disabled=!stop&&!parts.length;

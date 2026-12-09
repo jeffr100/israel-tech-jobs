@@ -2,7 +2,7 @@
 """Personal job alerts: each subscriber gets only the new jobs matching the filters they saved.
 
 On the website, a visitor sets filters (job type, seniority, area, search words, company size...) and
-clicks "Email me these jobs". The filters are saved on their Brevo contact as the same text the site
+clicks "Set Up Email Alert". The filters are saved on their Brevo contact as the same text the site
 keeps after the # in its address (for example  level=Senior&field=3&area=Tel+Aviv&q=python ), together
 with how often they want emails. Every run, this script reads the alert list from Brevo, finds the new
 jobs that match each person's filters, and sends each person one email (skipped when nothing matches).

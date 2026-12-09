@@ -210,7 +210,8 @@ def clean_companies(recent, list_name="main", origins=None):
     """`recent`: {company: {"jobs": [...]}} (jobs may carry "kw"). Returns the cleaned copy and the
     review list. Excluded employers are left out; names are replaced by their display names."""
     out, review = {}, []
-    for name, c in recent.items():
+    alias = aliases(recent)
+    for name, c in sorted(recent.items(), key=lambda t: t[0] in alias):   # canonical names first
         st = status(name, (origins or {}).get(name))
         if st == "exclude":
             continue
@@ -225,10 +226,35 @@ def clean_companies(recent, list_name="main", origins=None):
                 if j.get(f):
                     j[f] = tidy(j[f])
             jobs.append(j)
+        target = alias.get(name) or display_name(name)
+        if target in out:   # another name for an employer already listed: drop its aggregator copies
+            have = out[target]["jobs"]
+            titles = {_norm(j.get("title")) for j in have if j.get("source") != "aggregator"}
+            jobs = have + [j for j in jobs if not (j.get("source") == "aggregator" and _norm(j.get("title")) in titles)]
         jobs = dedupe(jobs)
         if jobs:
-            out[display_name(name)] = dict(c, jobs=jobs)
+            out[target] = dict(out.get(target) or c, jobs=jobs)
     return out, review
+
+
+_CORP = r"(laboratories|labs?|inc\.?|incorporated|corp(oration)?\.?|company|co\.|group|holdings|llc|ltd\.?|plc|"
+_CORP += r"pharmaceuticals?|pharma|therapeutics|biosciences?|biotherapeutics|biotechnology|biotech|diagnostics|health|healthcare)"
+_CORP_RX = re.compile(r"^\s*" + _CORP + r"(\s+" + _CORP + r")*\s*$", re.I)
+
+
+def aliases(recent):
+    """{short name: full name} where an employer found only through job aggregators ("Abbott") is the same
+    as one read from its own board ("Abbott Laboratories"), or the employer table says so ("alias_of")."""
+    out = {n: e["alias_of"] for n, e in employers().items() if e.get("alias_of") and n in recent}
+    board = [n for n, c in recent.items() if any(j.get("source") != "aggregator" for j in c.get("jobs", []))]
+    for n, c in recent.items():
+        if n in out or not c.get("jobs") or any(j.get("source") != "aggregator" for j in c["jobs"]):
+            continue
+        for m in board:
+            if m != n and m.lower().startswith(n.lower() + " ") and _CORP_RX.match(m[len(n):]):
+                out[n] = display_name(m)
+                break
+    return out
 
 
 def write_directory(companies, review):

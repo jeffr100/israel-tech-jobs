@@ -200,7 +200,8 @@ def try_site(site):
             break
     if not results:
         # no known job-board system: maybe the site marks up its own job pages for Google (schema.org JobPosting)
-        r = try_any("jsonld", re.match(r"https?://[^/]+", base).group(0))
+        m = re.match(r"https?://[^/]+", base or "")
+        r = try_any("jsonld", m.group(0)) if m else None
         if r and r[1]:
             results.append(r)
     return results

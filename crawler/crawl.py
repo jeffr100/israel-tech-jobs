@@ -37,6 +37,7 @@ import os
 import re
 import urllib.parse
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -58,6 +59,18 @@ TIMEOUT = 30
 MAX_JOBS_PER_COMPANY = 3000  # safety cap for very large employers
 
 
+COMPANY_MAX_SECONDS = int(os.environ.get("COMPANY_MAX_SECONDS") or "900")
+CRAWL_MINUTES = float(os.environ.get("CRAWL_MINUTES") or "170")
+_LOCAL = threading.local()
+_RUN_DEADLINE = [None]
+
+
+def _check_deadline():
+    d = getattr(_LOCAL, "deadline", None)
+    if d and time.time() > d:
+        raise TimeoutError(f"stopped after {COMPANY_MAX_SECONDS // 60} minutes; yesterday's jobs kept")
+
+
 def http_json(url, body=None, headers=None, tries=3):
     data = None
     h = {"User-Agent": UA, "Accept": "application/json"}
@@ -68,6 +81,7 @@ def http_json(url, body=None, headers=None, tries=3):
         h.update(headers)
     last = None
     for attempt in range(tries):
+        _check_deadline()
         try:
             req = urllib.request.Request(url, data=data, headers=h)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
@@ -85,6 +99,7 @@ def http_json(url, body=None, headers=None, tries=3):
 def http_text(url, tries=3, headers=None):
     last = None
     for attempt in range(tries):
+        _check_deadline()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
@@ -925,6 +940,20 @@ def keep(jobs, company=""):
 
 
 def crawl_company(c):
+    if _RUN_DEADLINE[0] is None:
+        _RUN_DEADLINE[0] = time.time() + CRAWL_MINUTES * 60
+    if time.time() > _RUN_DEADLINE[0]:
+        return c["name"], None, "not read: the run's time limit was reached (yesterday's jobs kept)"
+    _LOCAL.deadline = time.time() + COMPANY_MAX_SECONDS
+    try:
+        return _crawl_company(c)
+    except Exception as e:   # never let one company stop the run
+        return c["name"], None, f"{type(e).__name__}: {e}"[:200]
+    finally:
+        _LOCAL.deadline = None
+
+
+def _crawl_company(c):
     ats = c.get("ats")
     if not ats or ats.get("platform") not in ADAPTERS:
         merged, err = merge_aggregator(c, None)

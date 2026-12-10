@@ -24,6 +24,8 @@ on:
         description: "Daily start (from the Cloudflare timer): crawl only if today's crawl hasn't happened yet"
         type: boolean
         default: false
+env:
+  PYTHONUNBUFFERED: "1"   # logs appear line by line (live log)
 permissions:
   contents: write
   pages: write
@@ -122,6 +124,8 @@ jobs:
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.crawl) }}
         run: |
           set -o pipefail
+          bash tools/live-log.sh crawl.log crawl & LIVE=$!   # follow along: branch live-log-crawl
+          trap 'kill $LIVE 2>/dev/null; bash tools/live-log.sh --once crawl.log crawl' EXIT
           if ! python3 crawler/crawl.py 2>&1 | tee crawl.log; then
             # the last lines of the error, as a note on the run that can be read without signing in
             msg=$(tail -n 25 crawl.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')

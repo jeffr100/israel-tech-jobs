@@ -15,6 +15,8 @@ on:
         description: "Check at most this many new companies (blank = all; a full run takes about an hour)"
         type: string
         default: ""
+env:
+  PYTHONUNBUFFERED: "1"   # logs appear line by line (live log)
 permissions:
   contents: write
 concurrency: { group: discover, cancel-in-progress: false }   # its own group, so it never cancels a waiting crawl
@@ -31,7 +33,11 @@ jobs:
           git clone -q --depth 1 https://github.com/mluggy/techmap.git /tmp/techmap
           python3 crawler/import_techmap.py /tmp/techmap
       - name: Look for companies' job boards
-        run: python3 crawler/discover.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
+        run: |
+          bash tools/live-log.sh finder.log finder & LIVE=$!   # follow along: branch live-log-finder
+          trap 'kill $LIVE 2>/dev/null; bash tools/live-log.sh --once finder.log finder' EXIT
+          set -o pipefail
+          python3 crawler/discover.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} 2>&1 | tee finder.log
       - name: Commit the updated company list
         run: |
           git config user.name "jobs-crawler"

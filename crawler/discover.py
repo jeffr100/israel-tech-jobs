@@ -251,6 +251,16 @@ def board_key(ats):
                        for k, v in (ats or {}).items()}, sort_keys=True)
 
 
+def _safe_probe(c):
+    """One company's look-up; anything unexpected (an odd web address, a page that won't parse) skips
+    that company instead of stopping the run."""
+    try:
+        return probe(c)
+    except Exception as e:
+        print(f"  ! {c.get('name', '?')[:40]}: {type(e).__name__}: {str(e)[:120]}", flush=True)
+        return None, None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -287,7 +297,7 @@ def main():
         todo = todo[:a.limit]
     print(f"{len(todo)} candidate companies not tracked yet")
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        results = list(ex.map(probe, todo))
+        results = list(ex.map(_safe_probe, todo))
     added, report = [], {"added": [], "no_israel_jobs": [], "no_board_found": []}
     for c, (best, seen) in zip(todo, results):
         if best:

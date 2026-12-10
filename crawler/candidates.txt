@@ -425,3 +425,994 @@ Ben-Gurion University | large | site bgu.ac.il
 Bar-Ilan University | large | site biu.ac.il
 University of Haifa | large | site haifa.ac.il
 Reichman University | | site runi.ac.il
+
+# Israeli Tech Map (mluggy/techmap, ODbL) companies, Dec 2026
+Align Technology | | aligntech
+Bruker
+Carl Zeiss | | zeiss
+Edwards Lifesciences | | edwards
+Google
+Innodata
+Keysight
+Maxlinear
+Meta
+Microchip
+MSD
+Nuvei
+PTC
+Samsung Semiconductors | | samsung
+SAP
+Siemens
+UST
+ADAMA Agricultural Solutions | | adama
+Akamai Technologies | | akamai
+Alma Lasers
+Amazon
+Applause
+BMC Software | | bmc
+Boston Scientific
+BTG | | btgil
+Check Point Software Technologies | | checkpoint
+Citi | | citigroup
+CONTROP Precision Technologies | | controp
+DEEL | | letsdeel
+Elmo Motion Control | | elmomc
+Flare | | helloflare
+Galooli
+General Motors | | search-careers
+GlassesUSA
+ICL | | icl-group
+IDE Technologies | | ide-tech
+IMCO Industries | | imco-ind
+Innovid
+Kornit Digital | | kornit
+Manpowergroup Israel Holdings | | manpowergroupusa
+Microsoft | | microsoftrnd
+Oracle
+Padagis
+Plarium Global | | plarium
+Priority Software | | priority-software
+RAD
+Rafael Advanced Defense Systems | | rafael
+Sapiens International Corporation | | sapiens
+Strauss Water | | strauss-group
+Tama Group | | tama
+TAT Technologies | | tat-technologies
+Teva Pharmaceuticals | | tevapharm
+TSG | | tsgitsystems
+Unilever
+Varonis Systems | | varonis
+10bis
+4M Analytics
+AdMaven | | ad-maven
+Air Doctor | | air-dr
+Anzu.io | | anzu
+AppCard
+Applied Spectral Imaging | | spectral-imaging
+Arad | | aradtec
+ARM
+AU10TIX
+AutoFleet
+Bayer
+Beewise
+BioProtect
+Bluebird Aero Systems | | bluebird-uav
+Bringoz Technologies | | bringoz
+BugSec
+Candex Technologies | | candex
+Civan Lasers
+Comda
+Commtact | | commtact-systems
+Corephotonics
+DSIT Solutions | | dsit
+Elspec Engineering | | elspec-ltd
+Finonex
+Flytrex Aviation | | flytrex
+G-STAT | | g-stat
+Gth Software
+HAAT Delivery | | haat
+Harmonic | | harmonicinc
+hiSky SCS | | hiskysat
+ImageSat International | | imagesatintl
+Infineon
+Intango
+Intelligo
+Inuitive | | inuitive-tech
+IRP Systems
+Israel Shipyards | | israel-shipyards
+Kissterra
+Lycored
+Magenta Medical | | magentamed
+Media Force
+Medinol
+MediWound
+Neema | | getneema
+NetApp
+Netline | | netlinetech
+NetSpark
+Nexite
+Nokia
+Omnisys
+OmniTelecom
+PayMe
+Pecan AI | | pecan
+Pixellot
+Play Perfect | | play-perfect
+Pulsenmore
+Questar | | questarauto
+Raft Technologies | | raft-tech
+Rail Vision
+Rayzone Group | | rayzone
+ScanMaster Systems | | scanmaster-irt
+Scytale AI | | scytale
+SeeTrue
+Sentrycs
+Servotronix Motion Control | | servotronix
+Sharegain
+Spinomenal
+StarkWare Industries | | starkware
+StoreNext
+Tailor Brands
+TechSee Augmented Vision | | techsee
+Thales | | thalesgroup
+Venn
+Vicarius
+Webiks
+4Cast | | 4cast-solutions
+appalgo
+Appcharge
+Arbox | | arboxapp
+AxonPulse | | axon-pulse
+Bites | | mybites
+Blink Fintech | | heyblink
+Bria AI | | bria
+Bring It On
+CaPow Technologies | | capow
+CoolAutomation
+Copyleaks
+Cust2Mate
+Cyngular Security | | cyngular
+Dali Medical Devices | | dalimed
+EcoPlant
+Effectivate
+finitiOne
+Fireberry
+Fitness22
+Fourier
+Game Story | | gmstry
+Gita Technologies
+GroWings
+Jeen AI | | jeen
+Kardome Technology | | kardome
+Kimonix
+Linnovate
+MazeBolt
+Mechanical Devices | | mechanical-devices
+MoovingON
+Newphotonics
+NoviSign
+nT-Tao | | nt-tao
+Persona.ly | | persona
+Pickommerce AI Robotics | | pickommerce
+Powermat Technologies | | powermat
+Quantum Art | | quantum-art
+Radix Technologies | | radix-int
+Redler Technologies
+Ritual | | heyritual
+Riverbed Technology | | riverbed
+Safebooks
+Safer Place
+Second Nature AI | | secondnature
+Sensorz
+SITE123 | | he
+Solitics
+Spear | | spearuav
+Squaretalk
+Synergy Cables | | synergy-cables
+Tasq Technologies | | tasq
+Telefire
+ThirdEye Systems | | thirdeye-systems
+Treat | | treatva
+Twine | | twinesecurity
+Voyage81
+Zenzap
+Ageera Evron General Partner | | ageera
+Digital Combat Academy | | digitalcombat
+DormoTech Medical | | dormotech
+Falkordb
+Genway
+Ino Vision | | seatylock
+SkyGini
+Sola Security | | sola
+Spikerz
+Vinst
+Renesas
+888 | | 888holdingsplc
+Adenza | | axiomsl
+Agoda.com | | agoda
+Anaplan
+Barracuda Networks | | barracuda
+Bio-Rad Laboratories | | bio-rad
+BNP Paribas | | group
+BNY Mellon
+Bottomline Technologies | | bottomline
+Carelon | | carelondigitalplatforms
+Change Healthcare
+Chegg M E | | chegg
+CommScope
+Cornerstone OnDemand
+DocuSign
+E.ON
+Eaton
+Enel | | openinnovability
+Ferring Pharmaceuticals | | ferring
+FIS | | fisglobal
+Forcepoint
+Ford Motor | | ford
+Invenco by GVR | | invenco
+ITOCHU
+Ituran
+Jabil
+Kratos | | kratosdefense
+LivePerson
+Lonza
+Magic Leap
+Medallia
+NEC Corporation | | nec
+NI
+Novo Nordisk
+Nuance Communications | | nuance
+OPPO
+Palantir
+Phibro Animal Health | | pahc
+Procter & Gamble | | pgisrael
+Proofpoint
+Recipharm
+Refinitiv Israel | | eikon
+Ribbon Communications
+Sanmina
+Shutterfly
+SICK
+Sigma Aldrich
+Snap
+SolarWinds
+Sumitomo Corporation | | sumitomocorp
+Tenova
+TEOCO
+Tosca | | toscaltd
+Trellix
+Tricentis Israel | | tricentis
+Twist Bioscience
+Unity Diamonds | | unity
+Verily Israel | | verily
+Viaccess-Orca | | viaccess-orca
+Vimeo
+Yahoo!
+ZipRecruiter
+Zynga
+4Med
+Actimize | | niceactimize
+ada
+Adicet Bio
+Advanced Semiconductor Technology | | ast
+Aerospike
+Aetrex
+AGS | | playags
+Airspan Networks | | airspan
+Albaad
+Alpha Omega | | alphaomega-eng
+Alvarion Technologies | | supercom
+Amiad
+Any.do | | any
+AnyClip
+Apple
+Argus Cyber Security | | argus-sec
+Asensus
+Astroscale
+Attenti Electronic Monitoring Group | | attentigroup
+Avaya
+Baccara | | baccara-geva
+Bermad
+BigPanda
+Biosense Webster
+Blend | | getblend
+BlueSnap | | home
+Bright Machines
+CallApp Software | | callapp
+Candela | | candelamedical
+CIMS
+Comsec | | comsecglobal
+Crow | | thecrowgroup
+CTS
+Culture Trip Israel | | theculturetrip
+Danziger Dan Flower Farm | | danzigeronline
+Datatex
+Dell EMC | | dell
+Dialogic
+Dynamic Yield
+EGM
+Eko
+EL Erman
+Elcam | | elcam-medical
+Eltek | | nisteceltek
+Enigma Information Systems
+Essence Security | | essence-grp
+eTeacher | | eteachergroup
+Ewave MD
+Ex Libris | | exlibrisgroup
+Exabeam
+Fairmatic
+Finastra
+FINN Partners
+Flipkart
+Fluence | | fluencecorp
+Forescout Technologies | | forescout
+Fritz
+Frutarom
+FTS | | fts-soft
+Geely | | cevt
+General Electric | | ge
+Glassbox
+Go Global Travel | | goglobal
+Harness
+Hazera
+Helios | | project-helios
+Help Lightning Fb | | helplightning
+Hola
+IBM
+Imagine Communications
+IMC | | imcannabis
+ironSource | | is
+ISCAR
+ITI | | iti-global
+Keter Building And Enterprise | | ketergroup
+Kramer Electronics | | kramerav
+Magic Software Enterprises | | magicsoftware
+Masterschool
+Mavenir
+Meadow
+Mennen Medical
+Metal-Tech | | metal-tech
+Mifram
+Miraclon
+Mul-T-Lock | | mul-t-lock
+Nano Dimension | | nano-di
+NCR Corporation | | ncr
+NILIT
+Nirlat
+Nordson | | nordsonmedical
+NSO | | nsogroup
+NTT | | global
+Nym
+Oddity
+OnceHub
+OpenWeb
+Operative
+OrCam Technologies | | orcam
+Orshade
+otonomo
+Outform
+Pageflex
+Paint Your Life
+Palram
+Particula | | particula-tech
+PeriGen
+Perion Network | | perion
+PerSys Medical
+Plasson
+Pomvom
+Porsche
+PowerFleet
+Powerful Medical
+Proxymity
+Pyramid Analytics
+Qognify | | hxgnsecurity
+Qwilt
+Radvision
+RADWIN
+Real | | joinreal
+Rekah
+Ricor
+Rioglass
+Risco | | riscogroup
+Rivulis Irrigation | | rivulis
+S - Vial Medical | | vial
+Sarine Technologies | | sarine
+Schneider Electric | | se
+Scope AR
+SemiConductor Devices | | scd
+Sequans Communications | | sequans
+Shamir Optical Industry | | shamir
+Shoresh | | sourcetacticalgear
+Simplex
+Skybox Security
+Skylo Technologies Israel | | skylo
+Snyk
+SolidCAM
+Sompo
+Spot
+StackPath
+Starburst Aerospace | | starburst
+Synamedia
+Tabit
+Tadbik
+Tadiran Telecom | | tadirantele
+Tangelo Games
+Taro Pharmaceutical Industries | | taro
+Tata Consultancy Services | | tcs
+Team Cymru | | team-cymru
+Telrad Networks | | telrad
+Texas Instruments | | ti
+Tigo Energy
+Toga Networks
+Tomia | | tomiaglobal
+Top Group | | top-group
+Tosaf Compounds | | tosaf
+Tremor | | tremorinternational
+TruConnect
+TTI
+Ultima Genomics
+Uniphore
+Universal McCann | | umww
+UroGen Pharma | | urogen
+Venus Concept
+Verbit
+Verint Systems | | verint
+Versatile
+VITEC
+Vonage | | vonagetlv
+Waves Audio | | waves
+Waze
+Winbond
+Yamit Filtration | | yamit-f
+Yaskawa
+Zerto
+Zetes Industries | | zetes
+Zimperium
+3DM Digital Manufacturing | | solrom
+89bio
+AB Dental Devices | | ab-dent
+Accellix
+Access Fintech
+Accurate Sensors Technologies | | accuratesensors
+Actelis Networks | | actelis
+ADASKY
+Adcore
+Addionics
+Adin Dental Implant Systems | | adin-implants
+Advanced Dicing Technologies | | adt-co
+AeroMaoz
+AGRIDERA Seeds & Agriculture | | agridera
+Agritask | | start
+Ahava Dead Sea Laboratories | | ahava
+AID Genomics
+AIO | | aiosystems
+aiOla
+Airtouch Solar
+AIVF
+Alpha Tau Medical | | alphatau
+Alpha-Bio Tec | | alpha-bio
+Altshare
+Ambrosia SupHerb | | supherbshop
+Amimon
+Amplio | | ampliolearning
+Anima Biotech
+Aniview
+Anodot
+Apollo Power | | apollo-power
+AposTherapy
+Applitools
+Appnext
+AquaMaof
+Aquarius Engines
+Aquestia
+Aqwise Wise Water Technologies | | bluegencorp
+Ariel Wimasor | | ariel-wimasor
+Arineta
+ARMO | | armosec
+ART Medical
+Ashot Ashkelon | | ashot
+ASOCS | | asocscloud
+Aspect Imaging
+ASTERRA
+Atifit | | rop-ltd
+Atlantium Technologies | | atlantium
+Atmor
+Aurora Labs
+Avalor
+Avo | | avonow
+Axilion Smart Mobility | | axilion
+B-Cure Laser
+Baba Entertainment | | baba-entertainment
+BackBox
+Balance | | getbalance
+Barclays Dead Sea | | home
+BATM
+Becton Dickinson | | bd
+Beeper Communications | | he
+Believer Meats
+Belong
+Beti
+Beyeonics
+Beyond Air
+Binah.ai | | binah
+BioBee
+BiolineRx
+Biological Industries | | bioind
+Bionaut Labs
+Bionic
+Blink | | blinkops
+Blue dot | | bluedotcorp
+BlueWind Medical
+Body Vision Medical
+Bonus BioGroup
+BOS | | boscorporate
+BriefCam
+Bright Security | | brightsec
+Brightcom
+Bringy
+BTB | | btbisrael
+BUFF
+C2i Genomics | | c2i-genomics
+Caja Robotics
+CalCom | | calcomsoftware
+Callflow Software | | callflow
+Candivore
+CarboFix Orthopedics | | carbo-fix
+Carbyne | | carbyne911
+Cardiovalve
+Carmel Olefins | | carmel-olefins
+CathWorks | | cath
+CauseMatch
+Cellopark Technologies | | cello-app
+Centerity Systems | | centerity
+Centrical
+Certora
+Chain Reaction | | chain-reaction
+ChargeAfter
+Cheetah | | gocheetah
+Chromagen
+CI Systems | | ci-systems
+Cielo Inertial Solutions | | cielo-inertial
+Cimatron
+Cipia Vision | | cipia
+Clariter
+CLIO GS | | cliotech
+CloudShare
+Code Ocean
+Codefresh
+CodeFuel
+CogniFit
+CollPlant
+ColorChip | | color-chip
+CompuLab
+Comtec | | comtecglobal
+Connatix
+Constru.ai | | constru
+Continental
+Continuity | | continuitysoftware
+CoreTigo
+Cortex Dental Implants | | cortex-dental
+COTI
+CWT | | carlsonwagonlit
+Cyabra
+Cybellum
+CyberGym | | cybergymiec
+Cybersixgill
+CyCognito
+Cymbio | | cym
+Cynerio
+CYREBRO
+Cyren
+Dalet
+Datagen Technologies | | datagen
+Dataloop
+Day.io | | day
+DayTwo
+Deci AI | | deci
+deepdub
+Demostack
+DerScanner
+DigitalOwl
+Dip-Tech | | dip-tech
+Dokka
+DOLAV
+Dragontail Systems | | dragontail
+Dreame
+DSG
+EasyWay
+Ecoppia
+Edge Social | | translate
+Edusoft | | edusoftlearning
+Elevation
+ELTAM Ein Hashofet | | eltam-eh
+Enabley
+EndoSpan
+EndyMed
+Engageli
+Entail AI | | entail
+Equashield
+Ericom Software | | ericom
+Espro Acoustiguide | | acoustiguide
+EverC
+EViation Aircraft | | eviation
+Evinced
+Expander Digital | | expander
+EyeClick | | joinbeam
+ezbob
+EZChip
+FeedVisor
+FIDO
+Filtersafe
+FireArc | | fire-arc
+Firebolt
+Flash Networks
+FMR
+FMS
+Folloze
+FormTitan | | titandxp
+Fornova
+Foxcom
+Friendly Technologies | | friendly-tech
+FundGuard
+FuturaGene
+GABRIEL | | gabrielprotects
+Galam | | galamgroup
+Galcon | | galconc
+Gamida Cell | | gamida-cell
+Gem
+GenCell | | gencellenergy
+Gevasol
+Golan Plastic Products | | gpponline
+GoNet Systems | | gonetworks
+GoTo | | ir
+GoTo Global
+GreenRoad Technologies | | greenroad
+GreenVision Systems | | greenvs
+Groundwork BioAg
+GuardKnox
+GuruShots
+Habonim Industrial Valves & Actuators | | habonim
+Harmoniz | | harmonizseed
+Healthee
+Hermon Laboratories TI | | hermonlabs
+Hexa | | hexa3d
+Hi Auto | | hi
+High Sec Labs
+Highcon Systems | | highcon
+Hishtil
+HolistiCyber
+HomeBiogas
+Homez
+Hotelo
+HQ | | hqtravel
+HUB Cyber Security | | hubsecurity
+Humanz
+Hy Laboratories | | hylabs
+IceCure Medical | | icecure-medical
+Idan A S Enterprise | | idan
+Identiq
+IdeoDigital | | ideo-digital
+Idomoo
+Igentify
+Iguazio
+ImmPACT Bio | | immpact-bio
+Imprint | | imprint-social
+Inango
+Incredo | | incredosugar
+InspireMD
+InTalTech
+Intuition Robotics
+INX
+Isotopia Molecular Imaging | | isotopia
+Istra Research
+Jeeng - PowerInbox | | jeeng
+JIT Security | | jit
+Jones | | getjones
+Juganu
+Juno Journey
+Kando
+Karma | | karmanow
+King Engine Bearings | | kingbearings
+Klips
+Laminar | | laminarsecurity
+LawGeex
+Leadspace
+LeO | | meetleo
+LG | | lgtci
+LightBits Labs
+Lightico
+Lightspin
+Lin Health | | lin
+LinearB
+Lingopie
+LogNet Systems | | lognet-systems
+Loops | | getloops
+Loox
+Lusix
+Maabarot Products | | maabarot
+MachineTranslation.com | | tomedes
+Made 4 Net
+Madgicx
+Maelys Cosmetics
+Magen eco-Energy | | magen-ecoenergy
+Magnus Metal
+MantisVision | | mantis-vision
+MarketMan
+Mayple
+Mcafee Consumer Israel | | mcafee
+MCE Systems | | mce
+MDI Health
+meckano
+Medcase
+Medic Vision Imaging Solutions | | medicvision
+MediCane
+MediGate
+Medisafe
+Medoc | | medoc-web
+MeMed Diagnostics | | me-med
+Meprolight
+Mer Telecom | | mer-group
+Metzer Group | | metzer-group
+Micronet | | micronet-inc
+MIND CTI
+Mindojo
+MIS Implants Technologies | | mis-implants
+Mistral Detection | | mistralgroup
+MMDSmart
+Mobideo Technologies | | mobideo
+Mobile Tornado
+Mobupps
+Moburst
+Momentis Surgical
+Moovit | | moovitapp
+MOST | | mosttechnologies
+MTC Industries and Research | | mtcind
+MTI Wireless Edge | | mtiwe
+N-Drip
+N.R. Spuntech Industries | | spuntech
+NaanDanJain Irrigation | | naandanjain
+Namogoo | | wandz
+nanobb | | nanobebe
+Nanomotion
+Nerivio | | theranica
+NetNut
+NeuroBlade
+NeuroDerm
+New BrightSource Energy | | brightsourceenergy
+Nexar | | getnexar
+NFT- New Age Automobile | | askafly
+Notal Vision
+NOVELSAT
+Nucleai
+Nucleix
+Nuvo Group | | nuvocares
+Nyxoah
+Odis Filtering
+Ofek Aerial | | ofek-air
+OlenCom Electronics | | olencom
+On Track Innovations | | otiglobal
+OneLayer | | one-layer
+Oosto
+OpenLegacy
+OpenLM
+Opgal
+OpsysTech | | opsys-tech
+OptiCity
+OptimumGroup
+OptiTex
+Orad
+Orbograph
+Orbs
+Orchestra Group
+Orgenesis
+Origene Seeds
+Orpheus Medical | | orpheus-medical
+OSG - Oran Safety Glass | | osg-group
+OSSIO
+P2W
+Palgey-Maim | | palgey-maim
+Panaxia
+Panda TS
+PandoLogic
+Pangea | | pangea-it
+Panorama Software | | panorama
+Particular Software | | particular
+Paskal | | paskal-group
+PayBox | | payboxapp
+PayEm
+PayZen
+Pazkar
+PeerSpot
+Pepperi
+Perfecto Mobile | | perfecto
+Phone.do | | phone
+Phytech
+Pic-Time | | pic-time
+Pinecone
+Pipl
+PixCell Medical | | pixcell-medical
+Planck | | planckdata
+Plasgad Plastic Products | | plasgad
+Plastopil
+Plataine
+Playermaker
+Pollogen
+PolyPid
+Polyram | | polyram-group
+Polytex Technologies | | polytex-technologies
+PowToon
+Primis
+Prospera Technologies | | prospera
+Protalix BioTherapeutics | | protalix
+PRS Mediterranean | | prs-med
+Qlik
+Quali
+Quick | | quik
+Quris
+Qwak
+Radiflow
+Rafa Laboratories | | rafa
+Rahan Meristem | | rahan
+Raicol Crystals | | raicol
+Rapid Medical | | rapid-medical
+Rav-Bariach Satellite Location | | skylock
+RAVIN.AI | | ravin
+ReasonLabs
+Redefine Meat
+RedHill Biopharma | | redhillbio
+Redwood International Sports
+Regatta
+Remilk
+Retrain.ai | | retrain
+Revelator
+Revuze
+ReWalk Robotics | | rewalk
+Rewire
+Rightbound
+Rimed
+Ripples | | drinkripples
+RiseUp
+Rivery Technologies | | rivery
+Rockwell Automation
+ryze beyond
+SafeBase
+SafeHouse Technologies | | safehousetech
+Sagarmatha | | sag121
+Salto
+SAM Seamless Network | | securingsam
+Sam-On (Meditec) | | meditec
+SAN
+SATEC | | satec-global
+SatixFy
+Satori Cyber
+Sayata
+SCADAfence
+Scodix
+Scopio Labs
+SecuriThings
+SeeTree
+Segoma
+Selina
+Senstar Technologies
+Septier Communication | | septier
+Shafir Production | | shafir
+Sharon Personal Care | | sharon-labs
+SharpLight | | sharplightech
+Shekel Scales | | shekelonline
+Shinez
+SHL Telemedicine | | shl-telemedicine
+Sidelines
+Sightful
+Silentium
+Silverbyte
+Simplivia Healthcare | | simplivia
+SiteAware
+smarTrike
+Sofwave Medical | | sofwave
+Sol-Gel Technologies | | sol-gel
+Solargik
+SOLATO
+Sonotron | | sonotronndt
+SparkBeyond
+Spectrum Dynamics Medical | | spectrum-dynamics
+Spiral Solutions
+Splitit
+SQream Technologies | | sqream
+ST Engineering | | stengg
+Stargo
+Steakholder Foods
+STMS
+StreamElements
+Stxi Motion | | stxim
+Substrata
+SundaySky
+Supersonic
+SupPlant
+Surgical Theater
+Sweet Inn
+Sweetch
+Swimm
+Synerion
+Syte
+T-REX | | trexgroup
+Tadiran Batteries | | tadiranbat
+Tapingo
+Tarci
+Tarya
+Tarya Fintech
+Teldor
+TeleMessage
+Telicomm
+Teridion Technologies | | teridion
+Tevel Aerobotics Technologies | | tevel-tech
+The Green Way | | green-way
+Thriver
+TIPA | | tipa-corp
+TipRanks
+Toluna
+Torii Labs | | toriihq
+Totango
+Tribu | | we-tribu
+TULU
+Twill
+Twingate
+UBQ Materials
+Unicell
+Uniper Care Technologies | | unipercare
+Unipharm
+Unitronics
+Upsolver
+UserWay
+UVision Air | | uvisionuav
+V-Wave | | vwavemedical
+Variantyx
+Variscite
+vcita
+Vee
+Velox | | velox-digital
+Verix
+VFR
+vHive
+Videocites
+Vim | | getvim
+Vimmi Communications | | vimmi
+Viora | | vioramed
+Viryanet | | accruent
+Vision.bi | | vision
+Visionix
+Visonic
+VMware
+Voicenter
+Votiro Cybersec | | votiro
+Voxia
+Voyager Labs | | voyager-labs
+Vtool | | thevtool
+VYNE Therapeutics
+Walnut
+Watergen
+WaveBL
+Wavelength Pharmaceuticals | | wavelengthpharma
+Wematch.live | | wematch
+Wenrix
+Whaleapp
+Wib Systems | | wibtec
+Wipro Givon | | wipro
+WiseStamp
+Worthy Research Development | | worthy
+Xerox
+XJet | | xjet3d
+XMPie
+YellowHEAD
+YOOBIC
+Yoola
+Yoom
+Zeekit
+Zemingo
+ZenGo
+Zone7
+Zoomd
+Zoomin | | zoominsoftware
+Zooz
+ZOOZ Power
+ZotaPay

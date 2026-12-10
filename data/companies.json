@@ -6083,5 +6083,682 @@
    "uid": "DA.006"
   },
   "size": "small"
+ },
+ {
+  "name": "Digital Turbine",
+  "ats": {
+   "platform": "lever",
+   "slug": "digitalturbine"
+  },
+  "origin": "techmap",
+  "website": "digitalturbine.com"
+ },
+ {
+  "name": "ActiveFence",
+  "ats": {
+   "platform": "comeet",
+   "slug": "alice",
+   "uid": "D5.005"
+  },
+  "origin": "techmap",
+  "website": "activefence.com"
+ },
+ {
+  "name": "Aidoc",
+  "ats": {
+   "platform": "comeet",
+   "slug": "Aidoc",
+   "uid": "B4.007"
+  },
+  "origin": "techmap",
+  "website": "aidoc.com"
+ },
+ {
+  "name": "Bookaway",
+  "ats": {
+   "platform": "comeet",
+   "slug": "travelier",
+   "uid": "64.006"
+  },
+  "origin": "techmap",
+  "website": "travelier.com"
+ },
+ {
+  "name": "CEVA",
+  "ats": {
+   "platform": "comeet",
+   "slug": "ceva",
+   "uid": "76.005"
+  },
+  "origin": "techmap",
+  "website": "ceva-ip.com"
+ },
+ {
+  "name": "eToro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "etoro",
+   "uid": "41.009"
+  },
+  "origin": "techmap",
+  "website": "etoro.com"
+ },
+ {
+  "name": "HiBob",
+  "ats": {
+   "platform": "comeet",
+   "slug": "hibob",
+   "uid": "12.00A"
+  },
+  "origin": "techmap",
+  "website": "hibob.com"
+ },
+ {
+  "name": "Insightec",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "insightec"
+  },
+  "origin": "techmap",
+  "website": "insightec.com"
+ },
+ {
+  "name": "Landa Digital Printing",
+  "ats": {
+   "platform": "comeet",
+   "slug": "landacorp",
+   "uid": "A4.000"
+  },
+  "origin": "techmap",
+  "website": "landanano.com"
+ },
+ {
+  "name": "Novidea Software",
+  "ats": {
+   "platform": "comeet",
+   "slug": "novidea",
+   "uid": "E5.00A"
+  },
+  "origin": "techmap",
+  "website": "novidea.com"
+ },
+ {
+  "name": "ONE ZERO Digital Bank",
+  "ats": {
+   "platform": "comeet",
+   "slug": "onezerobank",
+   "uid": "36.00A"
+  },
+  "origin": "techmap",
+  "website": "onezerobank.com"
+ },
+ {
+  "name": "Plus500",
+  "ats": {
+   "platform": "comeet",
+   "slug": "plus500",
+   "uid": "A1.00F"
+  },
+  "origin": "techmap",
+  "website": "plus500.com"
+ },
+ {
+  "name": "Tipalti",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "tipaltisolutions"
+  },
+  "origin": "techmap",
+  "website": "tipalti.com"
+ },
+ {
+  "name": "Holisto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "trivago",
+   "uid": "76.001"
+  },
+  "origin": "techmap",
+  "website": "holisto.com"
+ },
+ {
+  "name": "Locusview",
+  "ats": {
+   "platform": "comeet",
+   "slug": "locusview",
+   "uid": "25.002"
+  },
+  "origin": "techmap",
+  "website": "locusview.com"
+ },
+ {
+  "name": "Windward",
+  "ats": {
+   "platform": "comeet",
+   "slug": "windward",
+   "uid": "31.002"
+  },
+  "origin": "techmap",
+  "website": "windward.ai"
+ },
+ {
+  "name": "AKA FOODS",
+  "ats": {
+   "platform": "comeet",
+   "slug": "aka_food",
+   "uid": "79.00D"
+  },
+  "origin": "techmap",
+  "website": "aka-food.com"
+ },
+ {
+  "name": "Retym",
+  "ats": {
+   "platform": "comeet",
+   "slug": "retym",
+   "uid": "C6.003"
+  },
+  "origin": "techmap",
+  "website": "retym.com"
+ },
+ {
+  "name": "WeTrip",
+  "ats": {
+   "platform": "comeet",
+   "slug": "weski",
+   "uid": "F8.00C"
+  },
+  "origin": "techmap",
+  "website": "weski.co.il"
+ },
+ {
+  "name": "ZoomInfo",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "zoominfo"
+  },
+  "origin": "techmap",
+  "website": "zoominfo.com"
+ },
+ {
+  "name": "Aiven",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "aiven36"
+  },
+  "origin": "techmap",
+  "website": "aiven.io"
+ },
+ {
+  "name": "Amobee",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "nexxen"
+  },
+  "origin": "techmap",
+  "website": "amobee.com"
+ },
+ {
+  "name": "Atera Networks",
+  "ats": {
+   "platform": "comeet",
+   "slug": "atera",
+   "uid": "63.00B"
+  },
+  "origin": "techmap",
+  "website": "atera.com"
+ },
+ {
+  "name": "Browzwear",
+  "ats": {
+   "platform": "comeet",
+   "slug": "browzwear",
+   "uid": "03.000"
+  },
+  "origin": "techmap",
+  "website": "browzwear.com"
+ },
+ {
+  "name": "Coro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "coro",
+   "uid": "08.00A"
+  },
+  "origin": "techmap",
+  "website": "coro.net"
+ },
+ {
+  "name": "Cyberbit",
+  "ats": {
+   "platform": "comeet",
+   "slug": "Cyberbit",
+   "uid": "C3.00E"
+  },
+  "origin": "techmap",
+  "website": "cyberbit.com"
+ },
+ {
+  "name": "CyberProof",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cyberproof",
+   "uid": "75.00F"
+  },
+  "origin": "techmap",
+  "website": "cyberproof.com"
+ },
+ {
+  "name": "Deep Instinct",
+  "ats": {
+   "platform": "comeet",
+   "slug": "deepinstinct",
+   "uid": "72.00A"
+  },
+  "origin": "techmap",
+  "website": "deepinstinct.com"
+ },
+ {
+  "name": "Fabric",
+  "ats": {
+   "platform": "comeet",
+   "slug": "fabric",
+   "uid": "52.009"
+  },
+  "origin": "techmap",
+  "website": "getfabric.com"
+ },
+ {
+  "name": "Gauzy",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gauzy",
+   "uid": "C5.003"
+  },
+  "origin": "techmap",
+  "website": "gauzy.com"
+ },
+ {
+  "name": "Innoviz Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "innoviz",
+   "uid": "52.004"
+  },
+  "origin": "techmap",
+  "website": "innoviz.tech"
+ },
+ {
+  "name": "Lightricks",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "lightricks"
+  },
+  "origin": "techmap",
+  "website": "lightricks.com"
+ },
+ {
+  "name": "NeoGames",
+  "ats": {
+   "platform": "comeet",
+   "slug": "neogames",
+   "uid": "16.00C"
+  },
+  "origin": "techmap",
+  "website": "neogames.com"
+ },
+ {
+  "name": "Panaya",
+  "ats": {
+   "platform": "comeet",
+   "slug": "panaya",
+   "uid": "61.00C"
+  },
+  "origin": "techmap",
+  "website": "panaya.com"
+ },
+ {
+  "name": "Playstudios",
+  "ats": {
+   "platform": "comeet",
+   "slug": "playstudios",
+   "uid": "E2.00B"
+  },
+  "origin": "techmap",
+  "website": "playstudios.com"
+ },
+ {
+  "name": "REE Automotive",
+  "ats": {
+   "platform": "comeet",
+   "slug": "ree",
+   "uid": "D3.00B"
+  },
+  "origin": "techmap",
+  "website": "ree.auto"
+ },
+ {
+  "name": "SeatGeek",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "seatgeek"
+  },
+  "origin": "techmap",
+  "website": "enterprise.seatgeek.com"
+ },
+ {
+  "name": "Thrive DX",
+  "ats": {
+   "platform": "comeet",
+   "slug": "thrivedx",
+   "uid": "A7.009"
+  },
+  "origin": "techmap",
+  "website": "thrivedx.com"
+ },
+ {
+  "name": "AugMedics",
+  "ats": {
+   "platform": "comeet",
+   "slug": "augmedics",
+   "uid": "26.00C"
+  },
+  "origin": "techmap",
+  "website": "augmedics.com"
+ },
+ {
+  "name": "BeeHero",
+  "ats": {
+   "platform": "comeet",
+   "slug": "beehero",
+   "uid": "78.00E"
+  },
+  "origin": "techmap",
+  "website": "beehero.io"
+ },
+ {
+  "name": "Capitolis",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "capitolis"
+  },
+  "origin": "techmap",
+  "website": "capitolis.com"
+ },
+ {
+  "name": "Comunix",
+  "ats": {
+   "platform": "comeet",
+   "slug": "comunix",
+   "uid": "86.006"
+  },
+  "origin": "techmap",
+  "website": "getcomunix.com"
+ },
+ {
+  "name": "CYMOTIVE Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cymotive",
+   "uid": "F1.008"
+  },
+  "origin": "techmap",
+  "website": "cymotive.com"
+ },
+ {
+  "name": "Dazz",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "dazzinc"
+  },
+  "origin": "techmap",
+  "website": "dazz.io"
+ },
+ {
+  "name": "Dig Security",
+  "ats": {
+   "platform": "comeet",
+   "slug": "dig",
+   "uid": "E7.00B"
+  },
+  "origin": "techmap",
+  "website": "dig.security"
+ },
+ {
+  "name": "DoControl",
+  "ats": {
+   "platform": "comeet",
+   "slug": "docontrol",
+   "uid": "07.003"
+  },
+  "origin": "techmap",
+  "website": "docontrol.io"
+ },
+ {
+  "name": "GigaSpaces Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gigaspaces",
+   "uid": "C5.00E"
+  },
+  "origin": "techmap",
+  "website": "gigaspaces.com"
+ },
+ {
+  "name": "GK8",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gk8",
+   "uid": "E8.000"
+  },
+  "origin": "techmap",
+  "website": "gk8.io"
+ },
+ {
+  "name": "H2Pro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "h2pro",
+   "uid": "A7.001"
+  },
+  "origin": "techmap",
+  "website": "h2pro.co"
+ },
+ {
+  "name": "Hexagon",
+  "ats": {
+   "platform": "comeet",
+   "slug": "hexagon",
+   "uid": "62.00E"
+  },
+  "origin": "techmap",
+  "website": "hexagon.com"
+ },
+ {
+  "name": "Imubit",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "imubit"
+  },
+  "origin": "techmap",
+  "website": "imubit.com"
+ },
+ {
+  "name": "Lili",
+  "ats": {
+   "platform": "comeet",
+   "slug": "lili",
+   "uid": "A6.009"
+  },
+  "origin": "techmap",
+  "website": "lili.co"
+ },
+ {
+  "name": "MASSIVit 3D Printing Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "massivit",
+   "uid": "39.007"
+  },
+  "origin": "techmap",
+  "website": "massivit3d.com"
+ },
+ {
+  "name": "Matific",
+  "ats": {
+   "platform": "comeet",
+   "slug": "matific",
+   "uid": "62.000"
+  },
+  "origin": "techmap",
+  "website": "matific.com"
+ },
+ {
+  "name": "Percepto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "percepto",
+   "uid": "44.000"
+  },
+  "origin": "techmap",
+  "website": "percepto.co"
+ },
+ {
+  "name": "Pliops",
+  "ats": {
+   "platform": "comeet",
+   "slug": "pliops",
+   "uid": "05.004"
+  },
+  "origin": "techmap",
+  "website": "pliops.com"
+ },
+ {
+  "name": "Sealights Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "sealights",
+   "uid": "C5.008"
+  },
+  "origin": "techmap",
+  "website": "sealights.io"
+ },
+ {
+  "name": "Shopic",
+  "ats": {
+   "platform": "comeet",
+   "slug": "shopic",
+   "uid": "E6.002"
+  },
+  "origin": "techmap",
+  "website": "shopic.co"
+ },
+ {
+  "name": "Storemaven",
+  "ats": {
+   "platform": "comeet",
+   "slug": "storemaven",
+   "uid": "45.00F"
+  },
+  "origin": "techmap",
+  "website": "storemaven.com"
+ },
+ {
+  "name": "Syqe Medical",
+  "ats": {
+   "platform": "comeet",
+   "slug": "syqe",
+   "uid": "F1.00C"
+  },
+  "origin": "techmap",
+  "website": "syqe.com"
+ },
+ {
+  "name": "Tastewise",
+  "ats": {
+   "platform": "comeet",
+   "slug": "tastewise",
+   "uid": "F8.000"
+  },
+  "origin": "techmap",
+  "website": "tastewise.io"
+ },
+ {
+  "name": "TG-17 (Bond)",
+  "ats": {
+   "platform": "comeet",
+   "slug": "bond",
+   "uid": "D2.00B"
+  },
+  "origin": "techmap",
+  "website": "ourbond.com"
+ },
+ {
+  "name": "Airwayz Drones",
+  "ats": {
+   "platform": "comeet",
+   "slug": "airwayz",
+   "uid": "79.009"
+  },
+  "origin": "techmap",
+  "website": "airwayz.co"
+ },
+ {
+  "name": "Beamr",
+  "ats": {
+   "platform": "comeet",
+   "slug": "beamr",
+   "uid": "A9.00B"
+  },
+  "origin": "techmap",
+  "website": "beamr.com"
+ },
+ {
+  "name": "CardinalOps",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cardinalops",
+   "uid": "66.005"
+  },
+  "origin": "techmap",
+  "website": "cardinalops.com"
+ },
+ {
+  "name": "Contrast Security Israel",
+  "ats": {
+   "platform": "lever",
+   "slug": "contrastsecurity"
+  },
+  "origin": "techmap",
+  "website": "contrastsecurity.com"
+ },
+ {
+  "name": "Konnecto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "konnecto",
+   "uid": "36.00C"
+  },
+  "origin": "techmap",
+  "website": "konnecto.com"
+ },
+ {
+  "name": "Octopus Systems",
+  "ats": {
+   "platform": "lever",
+   "slug": "octopus"
+  },
+  "origin": "techmap",
+  "website": "octopus-app.com"
+ },
+ {
+  "name": "TicTuk",
+  "ats": {
+   "platform": "comeet",
+   "slug": "tictuk",
+   "uid": "78.002"
+  },
+  "origin": "techmap",
+  "website": "tictuk.com"
  }
 ]

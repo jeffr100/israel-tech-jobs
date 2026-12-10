@@ -68,6 +68,15 @@
   "size": "small"
  },
  {
+  "name": "AAI",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://doubleai.com"
+  },
+  "size": "small"
+ },
+ {
   "name": "Abbott",
   "careers": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers",
   "ats": {
@@ -149,6 +158,16 @@
   "size": "small"
  },
  {
+  "name": "ActiveFence",
+  "ats": {
+   "platform": "comeet",
+   "slug": "alice",
+   "uid": "D5.005"
+  },
+  "origin": "techmap",
+  "website": "activefence.com"
+ },
+ {
   "name": "Adaptive6",
   "careers": "https://www.comeet.com/jobs/adaptive6/AA.000",
   "ats": {
@@ -165,6 +184,15 @@
    "platform": "comeet",
    "slug": "aeronautics",
    "uid": "72.002"
+  },
+  "size": "small"
+ },
+ {
+  "name": "AEYE Health",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.aeyehealth.com"
   },
   "size": "small"
  },
@@ -187,6 +215,16 @@
    "uid": "E6.001"
   },
   "size": "small"
+ },
+ {
+  "name": "Aidoc",
+  "ats": {
+   "platform": "comeet",
+   "slug": "Aidoc",
+   "uid": "B4.007"
+  },
+  "origin": "techmap",
+  "website": "aidoc.com"
  },
  {
   "name": "AIOS (YC W20/S21)",
@@ -236,6 +274,16 @@
   "size": "small"
  },
  {
+  "name": "Airwayz Drones",
+  "ats": {
+   "platform": "comeet",
+   "slug": "airwayz",
+   "uid": "79.009"
+  },
+  "origin": "techmap",
+  "website": "airwayz.co"
+ },
+ {
   "name": "AITAN",
   "careers": "https://www.comeet.com/jobs/aitan/FA.006",
   "ats": {
@@ -254,6 +302,15 @@
    "uid": "88.004"
   },
   "size": "small"
+ },
+ {
+  "name": "Aiven",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "aiven36"
+  },
+  "origin": "techmap",
+  "website": "aiven.io"
  },
  {
   "name": "AKA Food",
@@ -361,6 +418,24 @@
    "uid": "88.003"
   },
   "size": "small"
+ },
+ {
+  "name": "Aman Group",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://aman.co.il"
+  },
+  "size": "large"
+ },
+ {
+  "name": "Amobee",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "nexxen"
+  },
+  "origin": "techmap",
+  "website": "amobee.com"
  },
  {
   "name": "Anchor Fintech",
@@ -585,6 +660,16 @@
   "size": "small"
  },
  {
+  "name": "Atera Networks",
+  "ats": {
+   "platform": "comeet",
+   "slug": "atera",
+   "uid": "63.00B"
+  },
+  "origin": "techmap",
+  "website": "atera.com"
+ },
+ {
   "name": "AudioCodes",
   "careers": "https://www.comeet.com/jobs/audiocodes/85.004",
   "ats": {
@@ -593,6 +678,16 @@
    "uid": "85.004"
   },
   "size": "small"
+ },
+ {
+  "name": "AugMedics",
+  "ats": {
+   "platform": "comeet",
+   "slug": "augmedics",
+   "uid": "26.00C"
+  },
+  "origin": "techmap",
+  "website": "augmedics.com"
  },
  {
   "name": "Augury",
@@ -701,6 +796,26 @@
   "size": "small"
  },
  {
+  "name": "Beamr",
+  "ats": {
+   "platform": "comeet",
+   "slug": "beamr",
+   "uid": "A9.00B"
+  },
+  "origin": "techmap",
+  "website": "beamr.com"
+ },
+ {
+  "name": "BeeHero",
+  "ats": {
+   "platform": "comeet",
+   "slug": "beehero",
+   "uid": "78.00E"
+  },
+  "origin": "techmap",
+  "website": "beehero.io"
+ },
+ {
   "name": "Bet Shemesh Engines",
   "careers": "https://www.comeet.com/jobs/betshemeshengines/1A.002",
   "ats": {
@@ -745,6 +860,15 @@
   "ats": {
    "platform": "greenhouse",
    "slug": "bigid"
+  },
+  "size": "small"
+ },
+ {
+  "name": "BiltOn",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://careers.bilton.tech"
   },
   "size": "small"
  },
@@ -876,6 +1000,16 @@
   "size": "small"
  },
  {
+  "name": "Bookaway",
+  "ats": {
+   "platform": "comeet",
+   "slug": "travelier",
+   "uid": "64.006"
+  },
+  "origin": "techmap",
+  "website": "travelier.com"
+ },
+ {
   "name": "Bounce AI",
   "careers": "https://www.comeet.com/jobs/bounce/E9.00C",
   "ats": {
@@ -943,6 +1077,16 @@
    "site": "External_Career"
   },
   "size": "large"
+ },
+ {
+  "name": "Browzwear",
+  "ats": {
+   "platform": "comeet",
+   "slug": "browzwear",
+   "uid": "03.000"
+  },
+  "origin": "techmap",
+  "website": "browzwear.com"
  },
  {
   "name": "Buildots",
@@ -1024,6 +1168,15 @@
   "size": "small"
  },
  {
+  "name": "Candex Technologies",
+  "careers": "https://jobs.ashbyhq.com/candex",
+  "ats": {
+   "platform": "ashby",
+   "slug": "candex"
+  },
+  "size": "small"
+ },
+ {
   "name": "Canditech",
   "careers": "https://jobs.smartrecruiters.com/Canditech",
   "ats": {
@@ -1031,6 +1184,25 @@
    "slug": "Canditech"
   },
   "size": "small"
+ },
+ {
+  "name": "Capitolis",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "capitolis"
+  },
+  "origin": "techmap",
+  "website": "capitolis.com"
+ },
+ {
+  "name": "CardinalOps",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cardinalops",
+   "uid": "66.005"
+  },
+  "origin": "techmap",
+  "website": "cardinalops.com"
  },
  {
   "name": "Cardo Systems",
@@ -1070,6 +1242,16 @@
    "uid": "D3.003"
   },
   "size": "small"
+ },
+ {
+  "name": "CEVA",
+  "ats": {
+   "platform": "comeet",
+   "slug": "ceva",
+   "uid": "76.005"
+  },
+  "origin": "techmap",
+  "website": "ceva-ip.com"
  },
  {
   "name": "Chainalysis",
@@ -1165,6 +1347,15 @@
    "platform": "comeet",
    "slug": "classiq",
    "uid": "F7.008"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Classiq Technologies",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.classiq.io"
   },
   "size": "small"
  },
@@ -1285,6 +1476,16 @@
   "size": "small"
  },
  {
+  "name": "Comunix",
+  "ats": {
+   "platform": "comeet",
+   "slug": "comunix",
+   "uid": "86.006"
+  },
+  "origin": "techmap",
+  "website": "getcomunix.com"
+ },
+ {
   "name": "Connecteam",
   "careers": "https://job-boards.greenhouse.io/connecteam",
   "ats": {
@@ -1292,6 +1493,15 @@
    "slug": "connecteam"
   },
   "size": "small"
+ },
+ {
+  "name": "Contrast Security Israel",
+  "ats": {
+   "platform": "lever",
+   "slug": "contrastsecurity"
+  },
+  "origin": "techmap",
+  "website": "contrastsecurity.com"
  },
  {
   "name": "ControlUp",
@@ -1311,6 +1521,16 @@
    "uid": "06.004"
   },
   "size": "large"
+ },
+ {
+  "name": "Coro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "coro",
+   "uid": "08.00A"
+  },
+  "origin": "techmap",
+  "website": "coro.net"
  },
  {
   "name": "CrazyLabs",
@@ -1381,6 +1601,16 @@
   "size": "small"
  },
  {
+  "name": "Cyberbit",
+  "ats": {
+   "platform": "comeet",
+   "slug": "Cyberbit",
+   "uid": "C3.00E"
+  },
+  "origin": "techmap",
+  "website": "cyberbit.com"
+ },
+ {
   "name": "Cyberillium",
   "careers": "https://www.comeet.com/jobs/cyberillium/58.004",
   "ats": {
@@ -1389,6 +1619,16 @@
    "uid": "58.004"
   },
   "size": "small"
+ },
+ {
+  "name": "CyberProof",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cyberproof",
+   "uid": "75.00F"
+  },
+  "origin": "techmap",
+  "website": "cyberproof.com"
  },
  {
   "name": "Cycode",
@@ -1418,6 +1658,16 @@
    "uid": "17.008"
   },
   "size": "small"
+ },
+ {
+  "name": "CYMOTIVE Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "cymotive",
+   "uid": "F1.008"
+  },
+  "origin": "techmap",
+  "website": "cymotive.com"
  },
  {
   "name": "Cymulate",
@@ -1535,6 +1785,15 @@
   "size": "small"
  },
  {
+  "name": "Dazz",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "dazzinc"
+  },
+  "origin": "techmap",
+  "website": "dazz.io"
+ },
+ {
   "name": "DealHub",
   "careers": "https://www.comeet.com/jobs/dealhub/86.005",
   "ats": {
@@ -1543,6 +1802,16 @@
    "uid": "86.005"
   },
   "size": "small"
+ },
+ {
+  "name": "Deep Instinct",
+  "ats": {
+   "platform": "comeet",
+   "slug": "deepinstinct",
+   "uid": "72.00A"
+  },
+  "origin": "techmap",
+  "website": "deepinstinct.com"
  },
  {
   "name": "Deloitte",
@@ -1575,6 +1844,34 @@
   "size": "small"
  },
  {
+  "name": "Descope",
+  "careers": "https://job-boards.greenhouse.io/descope",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "descope"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Dig Security",
+  "ats": {
+   "platform": "comeet",
+   "slug": "dig",
+   "uid": "E7.00B"
+  },
+  "origin": "techmap",
+  "website": "dig.security"
+ },
+ {
+  "name": "Digital Turbine",
+  "ats": {
+   "platform": "lever",
+   "slug": "digitalturbine"
+  },
+  "origin": "techmap",
+  "website": "digitalturbine.com"
+ },
+ {
   "name": "Directeam",
   "careers": "https://www.comeet.com/jobs/directeam/29.008",
   "ats": {
@@ -1593,6 +1890,16 @@
    "uid": "F8.004"
   },
   "size": "small"
+ },
+ {
+  "name": "DoControl",
+  "ats": {
+   "platform": "comeet",
+   "slug": "docontrol",
+   "uid": "07.003"
+  },
+  "origin": "techmap",
+  "website": "docontrol.io"
  },
  {
   "name": "DoiT",
@@ -1857,6 +2164,15 @@
   "size": "small"
  },
  {
+  "name": "eSelf.ai",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://eself.ai"
+  },
+  "size": "small"
+ },
+ {
   "name": "esh",
   "careers": "https://www.comeet.com/jobs/esh/87.003",
   "ats": {
@@ -1865,6 +2181,16 @@
    "uid": "87.003"
   },
   "size": "small"
+ },
+ {
+  "name": "eToro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "etoro",
+   "uid": "41.009"
+  },
+  "origin": "techmap",
+  "website": "etoro.com"
  },
  {
   "name": "EX.CO",
@@ -1896,6 +2222,16 @@
    "site": "f5jobs"
   },
   "size": "small"
+ },
+ {
+  "name": "Fabric",
+  "ats": {
+   "platform": "comeet",
+   "slug": "fabric",
+   "uid": "52.009"
+  },
+  "origin": "techmap",
+  "website": "getfabric.com"
  },
  {
   "name": "Factify",
@@ -2008,6 +2344,15 @@
   "ats": {
    "platform": "greenhouse",
    "slug": "fireblocks"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Firmus",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.firmus.ai"
   },
   "size": "small"
  },
@@ -2198,6 +2543,16 @@
   "size": "small"
  },
  {
+  "name": "Gauzy",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gauzy",
+   "uid": "C5.003"
+  },
+  "origin": "techmap",
+  "website": "gauzy.com"
+ },
+ {
   "name": "GE HealthCare",
   "careers": "https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite",
   "ats": {
@@ -2259,6 +2614,16 @@
   "size": "small"
  },
  {
+  "name": "GigaSpaces Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gigaspaces",
+   "uid": "C5.00E"
+  },
+  "origin": "techmap",
+  "website": "gigaspaces.com"
+ },
+ {
   "name": "Gilat",
   "careers": "https://www.comeet.com/jobs/gilat/39.005",
   "ats": {
@@ -2286,6 +2651,16 @@
    "slug": "gitlab"
   },
   "size": "small"
+ },
+ {
+  "name": "GK8",
+  "ats": {
+   "platform": "comeet",
+   "slug": "gk8",
+   "uid": "E8.000"
+  },
+  "origin": "techmap",
+  "website": "gk8.io"
  },
  {
   "name": "Gloat",
@@ -2423,6 +2798,25 @@
   "size": "small"
  },
  {
+  "name": "GYTPOL",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://gytpol.com"
+  },
+  "size": "small"
+ },
+ {
+  "name": "H2Pro",
+  "ats": {
+   "platform": "comeet",
+   "slug": "h2pro",
+   "uid": "A7.001"
+  },
+  "origin": "techmap",
+  "website": "h2pro.co"
+ },
+ {
   "name": "Helfy",
   "careers": "https://www.comeet.com/jobs/helfy/3A.008",
   "ats": {
@@ -2440,6 +2834,36 @@
    "slug": "helloheart"
   },
   "size": "small"
+ },
+ {
+  "name": "Hexagon",
+  "ats": {
+   "platform": "comeet",
+   "slug": "hexagon",
+   "uid": "62.00E"
+  },
+  "origin": "techmap",
+  "website": "hexagon.com"
+ },
+ {
+  "name": "HiBob",
+  "ats": {
+   "platform": "comeet",
+   "slug": "hibob",
+   "uid": "12.00A"
+  },
+  "origin": "techmap",
+  "website": "hibob.com"
+ },
+ {
+  "name": "Holisto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "trivago",
+   "uid": "76.001"
+  },
+  "origin": "techmap",
+  "website": "holisto.com"
  },
  {
   "name": "HoneyBook",
@@ -2465,6 +2889,15 @@
   "ats": {
    "platform": "lever",
    "slug": "houzz"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Howazit",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.howazit.com"
   },
   "size": "small"
  },
@@ -2606,6 +3039,15 @@
   "size": "small"
  },
  {
+  "name": "Imubit",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "imubit"
+  },
+  "origin": "techmap",
+  "website": "imubit.com"
+ },
+ {
   "name": "Incredibuild",
   "careers": "https://www.comeet.com/jobs/incredibuild/66.00F",
   "ats": {
@@ -2653,6 +3095,25 @@
    "uid": "B7.006"
   },
   "size": "small"
+ },
+ {
+  "name": "Innoviz Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "innoviz",
+   "uid": "52.004"
+  },
+  "origin": "techmap",
+  "website": "innoviz.tech"
+ },
+ {
+  "name": "Insightec",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "insightec"
+  },
+  "origin": "techmap",
+  "website": "insightec.com"
  },
  {
   "name": "instacart",
@@ -2802,6 +3263,15 @@
   "size": "small"
  },
  {
+  "name": "Jedify",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://jedify.com"
+  },
+  "size": "small"
+ },
+ {
   "name": "Jether Energy Research",
   "careers": "https://www.comeet.com/jobs/jether-energy/87.001",
   "ats": {
@@ -2858,6 +3328,15 @@
    "site": "JJ"
   },
   "size": "large"
+ },
+ {
+  "name": "JourneyZ",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.journeyz.io"
+  },
+  "size": "small"
  },
  {
   "name": "Justt",
@@ -2970,6 +3449,15 @@
   "size": "small"
  },
  {
+  "name": "Knock",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://knock-ai.com"
+  },
+  "size": "small"
+ },
+ {
   "name": "Komodor",
   "careers": "https://www.comeet.com/jobs/komodor/96.005",
   "ats": {
@@ -2978,6 +3466,16 @@
    "uid": "96.005"
   },
   "size": "small"
+ },
+ {
+  "name": "Konnecto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "konnecto",
+   "uid": "36.00C"
+  },
+  "origin": "techmap",
+  "website": "konnecto.com"
  },
  {
   "name": "KPMG",
@@ -3086,6 +3584,15 @@
   "size": "small"
  },
  {
+  "name": "Lightricks",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "lightricks"
+  },
+  "origin": "techmap",
+  "website": "lightricks.com"
+ },
+ {
   "name": "Lightrun",
   "careers": "https://job-boards.greenhouse.io/lightrun",
   "ats": {
@@ -3093,6 +3600,16 @@
    "slug": "lightrun"
   },
   "size": "small"
+ },
+ {
+  "name": "Lili",
+  "ats": {
+   "platform": "comeet",
+   "slug": "lili",
+   "uid": "A6.009"
+  },
+  "origin": "techmap",
+  "website": "lili.co"
  },
  {
   "name": "LILT (Production)",
@@ -3134,6 +3651,16 @@
   "size": "small"
  },
  {
+  "name": "Locusview",
+  "ats": {
+   "platform": "comeet",
+   "slug": "locusview",
+   "uid": "25.002"
+  },
+  "origin": "techmap",
+  "website": "locusview.com"
+ },
+ {
   "name": "Logz.io",
   "careers": "https://jobs.lever.co/logz",
   "ats": {
@@ -3148,6 +3675,15 @@
   "ats": {
    "platform": "ashby",
    "slug": "loora"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Lowental Hybrid",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.lowental-hybrid.com"
   },
   "size": "small"
  },
@@ -3253,6 +3789,16 @@
   "size": "large"
  },
  {
+  "name": "MASSIVit 3D Printing Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "massivit",
+   "uid": "39.007"
+  },
+  "origin": "techmap",
+  "website": "massivit3d.com"
+ },
+ {
   "name": "Mastercard",
   "careers": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers",
   "ats": {
@@ -3262,6 +3808,16 @@
    "site": "CorporateCareers"
   },
   "size": "large"
+ },
+ {
+  "name": "Matific",
+  "ats": {
+   "platform": "comeet",
+   "slug": "matific",
+   "uid": "62.000"
+  },
+  "origin": "techmap",
+  "website": "matific.com"
  },
  {
   "name": "MAX Security Solutions",
@@ -3450,6 +4006,15 @@
    "platform": "comeet",
    "slug": "minute",
    "uid": "45.00A"
+  },
+  "size": "small"
+ },
+ {
+  "name": "MIS 26",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://mis26.co.il"
   },
   "size": "small"
  },
@@ -3706,6 +4271,16 @@
   "size": "small"
  },
  {
+  "name": "NeoGames",
+  "ats": {
+   "platform": "comeet",
+   "slug": "neogames",
+   "uid": "16.00C"
+  },
+  "origin": "techmap",
+  "website": "neogames.com"
+ },
+ {
   "name": "Ness Technologies",
   "careers": "https://jobs.smartrecruiters.com/NessTechnologies",
   "ats": {
@@ -3791,15 +4366,6 @@
   "size": "large"
  },
  {
-  "name": "NielsenIQ",
-  "careers": "https://jobs.smartrecruiters.com/NielsenIQ",
-  "ats": {
-   "platform": "smartrecruiters",
-   "slug": "NielsenIQ"
-  },
-  "size": "large"
- },
- {
   "name": "Nift",
   "careers": "https://job-boards.greenhouse.io/nift",
   "ats": {
@@ -3880,6 +4446,16 @@
   "size": "large"
  },
  {
+  "name": "Novidea Software",
+  "ats": {
+   "platform": "comeet",
+   "slug": "novidea",
+   "uid": "E5.00A"
+  },
+  "origin": "techmap",
+  "website": "novidea.com"
+ },
+ {
   "name": "nSure.ai",
   "careers": "https://www.comeet.com/jobs/nsure/A7.007",
   "ats": {
@@ -3939,6 +4515,15 @@
   "size": "small"
  },
  {
+  "name": "Octopus Systems",
+  "ats": {
+   "platform": "lever",
+   "slug": "octopus"
+  },
+  "origin": "techmap",
+  "website": "octopus-app.com"
+ },
+ {
   "name": "Ofer Jobs",
   "careers": "https://www.comeet.com/jobs/groo/56.00E",
   "ats": {
@@ -3994,6 +4579,16 @@
    "slug": "omnea"
   },
   "size": "small"
+ },
+ {
+  "name": "ONE ZERO Digital Bank",
+  "ats": {
+   "platform": "comeet",
+   "slug": "onezerobank",
+   "uid": "36.00A"
+  },
+  "origin": "techmap",
+  "website": "onezerobank.com"
  },
  {
   "name": "onebeat",
@@ -4173,6 +4768,16 @@
   "size": "large"
  },
  {
+  "name": "Panaya",
+  "ats": {
+   "platform": "comeet",
+   "slug": "panaya",
+   "uid": "61.00C"
+  },
+  "origin": "techmap",
+  "website": "panaya.com"
+ },
+ {
   "name": "Pango",
   "careers": "https://www.comeet.com/jobs/pango/59.002",
   "ats": {
@@ -4292,6 +4897,15 @@
   "size": "small"
  },
  {
+  "name": "Pelles.ai",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.pelles.ai"
+  },
+  "size": "small"
+ },
+ {
   "name": "Pendo",
   "careers": "https://job-boards.greenhouse.io/pendo",
   "ats": {
@@ -4319,6 +4933,16 @@
    "uid": "C5.00D"
   },
   "size": "small"
+ },
+ {
+  "name": "Percepto",
+  "ats": {
+   "platform": "comeet",
+   "slug": "percepto",
+   "uid": "44.000"
+  },
+  "origin": "techmap",
+  "website": "percepto.co"
  },
  {
   "name": "Personetics",
@@ -4380,6 +5004,45 @@
   "size": "small"
  },
  {
+  "name": "Play Perfect",
+  "careers": "https://jobs.smartrecruiters.com/play-perfect",
+  "ats": {
+   "platform": "smartrecruiters",
+   "slug": "play-perfect"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Playstudios",
+  "ats": {
+   "platform": "comeet",
+   "slug": "playstudios",
+   "uid": "E2.00B"
+  },
+  "origin": "techmap",
+  "website": "playstudios.com"
+ },
+ {
+  "name": "Pliops",
+  "ats": {
+   "platform": "comeet",
+   "slug": "pliops",
+   "uid": "05.004"
+  },
+  "origin": "techmap",
+  "website": "pliops.com"
+ },
+ {
+  "name": "Plus500",
+  "ats": {
+   "platform": "comeet",
+   "slug": "plus500",
+   "uid": "A1.00F"
+  },
+  "origin": "techmap",
+  "website": "plus500.com"
+ },
+ {
   "name": "PointFive",
   "careers": "https://jobs.ashbyhq.com/pointfive",
   "ats": {
@@ -4404,6 +5067,15 @@
    "platform": "comeet",
    "slug": "port",
    "uid": "59.004"
+  },
+  "size": "small"
+ },
+ {
+  "name": "Prime",
+  "careers": "",
+  "ats": {
+   "platform": "rippling",
+   "slug": "primesecurity"
   },
   "size": "small"
  },
@@ -4585,6 +5257,16 @@
   "size": "large"
  },
  {
+  "name": "REE Automotive",
+  "ats": {
+   "platform": "comeet",
+   "slug": "ree",
+   "uid": "D3.00B"
+  },
+  "origin": "techmap",
+  "website": "ree.auto"
+ },
+ {
   "name": "Reflectiz",
   "careers": "https://www.comeet.com/jobs/reflectiz/CA.008",
   "ats": {
@@ -4622,6 +5304,16 @@
    "slug": "ashleydigital"
   },
   "size": "small"
+ },
+ {
+  "name": "Retym",
+  "ats": {
+   "platform": "comeet",
+   "slug": "retym",
+   "uid": "C6.003"
+  },
+  "origin": "techmap",
+  "website": "retym.com"
  },
  {
   "name": "Rise",
@@ -4820,6 +5512,25 @@
   "size": "small"
  },
  {
+  "name": "Sealights Technologies",
+  "ats": {
+   "platform": "comeet",
+   "slug": "sealights",
+   "uid": "C5.008"
+  },
+  "origin": "techmap",
+  "website": "sealights.io"
+ },
+ {
+  "name": "SeatGeek",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "seatgeek"
+  },
+  "origin": "techmap",
+  "website": "enterprise.seatgeek.com"
+ },
+ {
   "name": "SeatPick",
   "careers": "https://jobs.ashbyhq.com/seatpick",
   "ats": {
@@ -4874,6 +5585,15 @@
    "platform": "comeet",
    "slug": "senai",
    "uid": "CA.004"
+  },
+  "size": "small"
+ },
+ {
+  "name": "SENSEER",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://senseer.ai"
   },
   "size": "small"
  },
@@ -4934,6 +5654,16 @@
    "uid": "A5.00E"
   },
   "size": "small"
+ },
+ {
+  "name": "Shopic",
+  "ats": {
+   "platform": "comeet",
+   "slug": "shopic",
+   "uid": "E6.002"
+  },
+  "origin": "techmap",
+  "website": "shopic.co"
  },
  {
   "name": "Shortical",
@@ -5018,6 +5748,15 @@
    "platform": "comeet",
    "slug": "skapion",
    "uid": "2B.00F"
+  },
+  "size": "small"
+ },
+ {
+  "name": "SkillReal",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://www.skillreal.com"
   },
   "size": "small"
  },
@@ -5155,6 +5894,16 @@
   "size": "small"
  },
  {
+  "name": "Storemaven",
+  "ats": {
+   "platform": "comeet",
+   "slug": "storemaven",
+   "uid": "45.00F"
+  },
+  "origin": "techmap",
+  "website": "storemaven.com"
+ },
+ {
   "name": "Stream Security",
   "careers": "https://www.comeet.com/jobs/streamsecurity/39.008",
   "ats": {
@@ -5243,6 +5992,16 @@
   "size": "small"
  },
  {
+  "name": "Syqe Medical",
+  "ats": {
+   "platform": "comeet",
+   "slug": "syqe",
+   "uid": "F1.00C"
+  },
+  "origin": "techmap",
+  "website": "syqe.com"
+ },
+ {
   "name": "SysAid Technologies",
   "careers": "https://www.comeet.com/jobs/sysaid/43.00A",
   "ats": {
@@ -5289,6 +6048,16 @@
    "uid": "36.005"
   },
   "size": "small"
+ },
+ {
+  "name": "Tastewise",
+  "ats": {
+   "platform": "comeet",
+   "slug": "tastewise",
+   "uid": "F8.000"
+  },
+  "origin": "techmap",
+  "website": "tastewise.io"
  },
  {
   "name": "Team8",
@@ -5339,6 +6108,16 @@
   "size": "small"
  },
  {
+  "name": "TG-17 (Bond)",
+  "ats": {
+   "platform": "comeet",
+   "slug": "bond",
+   "uid": "D2.00B"
+  },
+  "origin": "techmap",
+  "website": "ourbond.com"
+ },
+ {
   "name": "The Jewish Agency for Israel",
   "careers": "https://www.comeet.com/jobs/jafi/C8.008",
   "ats": {
@@ -5370,6 +6149,26 @@
   "size": "small"
  },
  {
+  "name": "Thrive DX",
+  "ats": {
+   "platform": "comeet",
+   "slug": "thrivedx",
+   "uid": "A7.009"
+  },
+  "origin": "techmap",
+  "website": "thrivedx.com"
+ },
+ {
+  "name": "TicTuk",
+  "ats": {
+   "platform": "comeet",
+   "slug": "tictuk",
+   "uid": "78.002"
+  },
+  "origin": "techmap",
+  "website": "tictuk.com"
+ },
+ {
   "name": "Tikal",
   "careers": "https://www.comeet.com/jobs/tikalk/68.00C",
   "ats": {
@@ -5378,6 +6177,15 @@
    "uid": "68.00C"
   },
   "size": "small"
+ },
+ {
+  "name": "Tipalti",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "tipaltisolutions"
+  },
+  "origin": "techmap",
+  "website": "tipalti.com"
  },
  {
   "name": "Toka",
@@ -5700,6 +6508,15 @@
   "size": "small"
  },
  {
+  "name": "Vi Labs",
+  "careers": "",
+  "ats": {
+   "platform": "jsonld",
+   "slug": "https://vi.co"
+  },
+  "size": "small"
+ },
+ {
   "name": "Via",
   "careers": "https://job-boards.greenhouse.io/via",
   "ats": {
@@ -5862,6 +6679,16 @@
    "uid": "F6.003"
   },
   "size": "small"
+ },
+ {
+  "name": "Windward",
+  "ats": {
+   "platform": "comeet",
+   "slug": "windward",
+   "uid": "31.002"
+  },
+  "origin": "techmap",
+  "website": "windward.ai"
  },
  {
   "name": "Wing Assistant",
@@ -6066,6 +6893,15 @@
   "size": "large"
  },
  {
+  "name": "ZoomInfo",
+  "ats": {
+   "platform": "greenhouse",
+   "slug": "zoominfo"
+  },
+  "origin": "techmap",
+  "website": "zoominfo.com"
+ },
+ {
   "name": "Zscaler",
   "careers": "https://job-boards.greenhouse.io/zscaler",
   "ats": {
@@ -6083,682 +6919,5 @@
    "uid": "DA.006"
   },
   "size": "small"
- },
- {
-  "name": "Digital Turbine",
-  "ats": {
-   "platform": "lever",
-   "slug": "digitalturbine"
-  },
-  "origin": "techmap",
-  "website": "digitalturbine.com"
- },
- {
-  "name": "ActiveFence",
-  "ats": {
-   "platform": "comeet",
-   "slug": "alice",
-   "uid": "D5.005"
-  },
-  "origin": "techmap",
-  "website": "activefence.com"
- },
- {
-  "name": "Aidoc",
-  "ats": {
-   "platform": "comeet",
-   "slug": "Aidoc",
-   "uid": "B4.007"
-  },
-  "origin": "techmap",
-  "website": "aidoc.com"
- },
- {
-  "name": "Bookaway",
-  "ats": {
-   "platform": "comeet",
-   "slug": "travelier",
-   "uid": "64.006"
-  },
-  "origin": "techmap",
-  "website": "travelier.com"
- },
- {
-  "name": "CEVA",
-  "ats": {
-   "platform": "comeet",
-   "slug": "ceva",
-   "uid": "76.005"
-  },
-  "origin": "techmap",
-  "website": "ceva-ip.com"
- },
- {
-  "name": "eToro",
-  "ats": {
-   "platform": "comeet",
-   "slug": "etoro",
-   "uid": "41.009"
-  },
-  "origin": "techmap",
-  "website": "etoro.com"
- },
- {
-  "name": "HiBob",
-  "ats": {
-   "platform": "comeet",
-   "slug": "hibob",
-   "uid": "12.00A"
-  },
-  "origin": "techmap",
-  "website": "hibob.com"
- },
- {
-  "name": "Insightec",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "insightec"
-  },
-  "origin": "techmap",
-  "website": "insightec.com"
- },
- {
-  "name": "Landa Digital Printing",
-  "ats": {
-   "platform": "comeet",
-   "slug": "landacorp",
-   "uid": "A4.000"
-  },
-  "origin": "techmap",
-  "website": "landanano.com"
- },
- {
-  "name": "Novidea Software",
-  "ats": {
-   "platform": "comeet",
-   "slug": "novidea",
-   "uid": "E5.00A"
-  },
-  "origin": "techmap",
-  "website": "novidea.com"
- },
- {
-  "name": "ONE ZERO Digital Bank",
-  "ats": {
-   "platform": "comeet",
-   "slug": "onezerobank",
-   "uid": "36.00A"
-  },
-  "origin": "techmap",
-  "website": "onezerobank.com"
- },
- {
-  "name": "Plus500",
-  "ats": {
-   "platform": "comeet",
-   "slug": "plus500",
-   "uid": "A1.00F"
-  },
-  "origin": "techmap",
-  "website": "plus500.com"
- },
- {
-  "name": "Tipalti",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "tipaltisolutions"
-  },
-  "origin": "techmap",
-  "website": "tipalti.com"
- },
- {
-  "name": "Holisto",
-  "ats": {
-   "platform": "comeet",
-   "slug": "trivago",
-   "uid": "76.001"
-  },
-  "origin": "techmap",
-  "website": "holisto.com"
- },
- {
-  "name": "Locusview",
-  "ats": {
-   "platform": "comeet",
-   "slug": "locusview",
-   "uid": "25.002"
-  },
-  "origin": "techmap",
-  "website": "locusview.com"
- },
- {
-  "name": "Windward",
-  "ats": {
-   "platform": "comeet",
-   "slug": "windward",
-   "uid": "31.002"
-  },
-  "origin": "techmap",
-  "website": "windward.ai"
- },
- {
-  "name": "AKA FOODS",
-  "ats": {
-   "platform": "comeet",
-   "slug": "aka_food",
-   "uid": "79.00D"
-  },
-  "origin": "techmap",
-  "website": "aka-food.com"
- },
- {
-  "name": "Retym",
-  "ats": {
-   "platform": "comeet",
-   "slug": "retym",
-   "uid": "C6.003"
-  },
-  "origin": "techmap",
-  "website": "retym.com"
- },
- {
-  "name": "WeTrip",
-  "ats": {
-   "platform": "comeet",
-   "slug": "weski",
-   "uid": "F8.00C"
-  },
-  "origin": "techmap",
-  "website": "weski.co.il"
- },
- {
-  "name": "ZoomInfo",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "zoominfo"
-  },
-  "origin": "techmap",
-  "website": "zoominfo.com"
- },
- {
-  "name": "Aiven",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "aiven36"
-  },
-  "origin": "techmap",
-  "website": "aiven.io"
- },
- {
-  "name": "Amobee",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "nexxen"
-  },
-  "origin": "techmap",
-  "website": "amobee.com"
- },
- {
-  "name": "Atera Networks",
-  "ats": {
-   "platform": "comeet",
-   "slug": "atera",
-   "uid": "63.00B"
-  },
-  "origin": "techmap",
-  "website": "atera.com"
- },
- {
-  "name": "Browzwear",
-  "ats": {
-   "platform": "comeet",
-   "slug": "browzwear",
-   "uid": "03.000"
-  },
-  "origin": "techmap",
-  "website": "browzwear.com"
- },
- {
-  "name": "Coro",
-  "ats": {
-   "platform": "comeet",
-   "slug": "coro",
-   "uid": "08.00A"
-  },
-  "origin": "techmap",
-  "website": "coro.net"
- },
- {
-  "name": "Cyberbit",
-  "ats": {
-   "platform": "comeet",
-   "slug": "Cyberbit",
-   "uid": "C3.00E"
-  },
-  "origin": "techmap",
-  "website": "cyberbit.com"
- },
- {
-  "name": "CyberProof",
-  "ats": {
-   "platform": "comeet",
-   "slug": "cyberproof",
-   "uid": "75.00F"
-  },
-  "origin": "techmap",
-  "website": "cyberproof.com"
- },
- {
-  "name": "Deep Instinct",
-  "ats": {
-   "platform": "comeet",
-   "slug": "deepinstinct",
-   "uid": "72.00A"
-  },
-  "origin": "techmap",
-  "website": "deepinstinct.com"
- },
- {
-  "name": "Fabric",
-  "ats": {
-   "platform": "comeet",
-   "slug": "fabric",
-   "uid": "52.009"
-  },
-  "origin": "techmap",
-  "website": "getfabric.com"
- },
- {
-  "name": "Gauzy",
-  "ats": {
-   "platform": "comeet",
-   "slug": "gauzy",
-   "uid": "C5.003"
-  },
-  "origin": "techmap",
-  "website": "gauzy.com"
- },
- {
-  "name": "Innoviz Technologies",
-  "ats": {
-   "platform": "comeet",
-   "slug": "innoviz",
-   "uid": "52.004"
-  },
-  "origin": "techmap",
-  "website": "innoviz.tech"
- },
- {
-  "name": "Lightricks",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "lightricks"
-  },
-  "origin": "techmap",
-  "website": "lightricks.com"
- },
- {
-  "name": "NeoGames",
-  "ats": {
-   "platform": "comeet",
-   "slug": "neogames",
-   "uid": "16.00C"
-  },
-  "origin": "techmap",
-  "website": "neogames.com"
- },
- {
-  "name": "Panaya",
-  "ats": {
-   "platform": "comeet",
-   "slug": "panaya",
-   "uid": "61.00C"
-  },
-  "origin": "techmap",
-  "website": "panaya.com"
- },
- {
-  "name": "Playstudios",
-  "ats": {
-   "platform": "comeet",
-   "slug": "playstudios",
-   "uid": "E2.00B"
-  },
-  "origin": "techmap",
-  "website": "playstudios.com"
- },
- {
-  "name": "REE Automotive",
-  "ats": {
-   "platform": "comeet",
-   "slug": "ree",
-   "uid": "D3.00B"
-  },
-  "origin": "techmap",
-  "website": "ree.auto"
- },
- {
-  "name": "SeatGeek",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "seatgeek"
-  },
-  "origin": "techmap",
-  "website": "enterprise.seatgeek.com"
- },
- {
-  "name": "Thrive DX",
-  "ats": {
-   "platform": "comeet",
-   "slug": "thrivedx",
-   "uid": "A7.009"
-  },
-  "origin": "techmap",
-  "website": "thrivedx.com"
- },
- {
-  "name": "AugMedics",
-  "ats": {
-   "platform": "comeet",
-   "slug": "augmedics",
-   "uid": "26.00C"
-  },
-  "origin": "techmap",
-  "website": "augmedics.com"
- },
- {
-  "name": "BeeHero",
-  "ats": {
-   "platform": "comeet",
-   "slug": "beehero",
-   "uid": "78.00E"
-  },
-  "origin": "techmap",
-  "website": "beehero.io"
- },
- {
-  "name": "Capitolis",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "capitolis"
-  },
-  "origin": "techmap",
-  "website": "capitolis.com"
- },
- {
-  "name": "Comunix",
-  "ats": {
-   "platform": "comeet",
-   "slug": "comunix",
-   "uid": "86.006"
-  },
-  "origin": "techmap",
-  "website": "getcomunix.com"
- },
- {
-  "name": "CYMOTIVE Technologies",
-  "ats": {
-   "platform": "comeet",
-   "slug": "cymotive",
-   "uid": "F1.008"
-  },
-  "origin": "techmap",
-  "website": "cymotive.com"
- },
- {
-  "name": "Dazz",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "dazzinc"
-  },
-  "origin": "techmap",
-  "website": "dazz.io"
- },
- {
-  "name": "Dig Security",
-  "ats": {
-   "platform": "comeet",
-   "slug": "dig",
-   "uid": "E7.00B"
-  },
-  "origin": "techmap",
-  "website": "dig.security"
- },
- {
-  "name": "DoControl",
-  "ats": {
-   "platform": "comeet",
-   "slug": "docontrol",
-   "uid": "07.003"
-  },
-  "origin": "techmap",
-  "website": "docontrol.io"
- },
- {
-  "name": "GigaSpaces Technologies",
-  "ats": {
-   "platform": "comeet",
-   "slug": "gigaspaces",
-   "uid": "C5.00E"
-  },
-  "origin": "techmap",
-  "website": "gigaspaces.com"
- },
- {
-  "name": "GK8",
-  "ats": {
-   "platform": "comeet",
-   "slug": "gk8",
-   "uid": "E8.000"
-  },
-  "origin": "techmap",
-  "website": "gk8.io"
- },
- {
-  "name": "H2Pro",
-  "ats": {
-   "platform": "comeet",
-   "slug": "h2pro",
-   "uid": "A7.001"
-  },
-  "origin": "techmap",
-  "website": "h2pro.co"
- },
- {
-  "name": "Hexagon",
-  "ats": {
-   "platform": "comeet",
-   "slug": "hexagon",
-   "uid": "62.00E"
-  },
-  "origin": "techmap",
-  "website": "hexagon.com"
- },
- {
-  "name": "Imubit",
-  "ats": {
-   "platform": "greenhouse",
-   "slug": "imubit"
-  },
-  "origin": "techmap",
-  "website": "imubit.com"
- },
- {
-  "name": "Lili",
-  "ats": {
-   "platform": "comeet",
-   "slug": "lili",
-   "uid": "A6.009"
-  },
-  "origin": "techmap",
-  "website": "lili.co"
- },
- {
-  "name": "MASSIVit 3D Printing Technologies",
-  "ats": {
-   "platform": "comeet",
-   "slug": "massivit",
-   "uid": "39.007"
-  },
-  "origin": "techmap",
-  "website": "massivit3d.com"
- },
- {
-  "name": "Matific",
-  "ats": {
-   "platform": "comeet",
-   "slug": "matific",
-   "uid": "62.000"
-  },
-  "origin": "techmap",
-  "website": "matific.com"
- },
- {
-  "name": "Percepto",
-  "ats": {
-   "platform": "comeet",
-   "slug": "percepto",
-   "uid": "44.000"
-  },
-  "origin": "techmap",
-  "website": "percepto.co"
- },
- {
-  "name": "Pliops",
-  "ats": {
-   "platform": "comeet",
-   "slug": "pliops",
-   "uid": "05.004"
-  },
-  "origin": "techmap",
-  "website": "pliops.com"
- },
- {
-  "name": "Sealights Technologies",
-  "ats": {
-   "platform": "comeet",
-   "slug": "sealights",
-   "uid": "C5.008"
-  },
-  "origin": "techmap",
-  "website": "sealights.io"
- },
- {
-  "name": "Shopic",
-  "ats": {
-   "platform": "comeet",
-   "slug": "shopic",
-   "uid": "E6.002"
-  },
-  "origin": "techmap",
-  "website": "shopic.co"
- },
- {
-  "name": "Storemaven",
-  "ats": {
-   "platform": "comeet",
-   "slug": "storemaven",
-   "uid": "45.00F"
-  },
-  "origin": "techmap",
-  "website": "storemaven.com"
- },
- {
-  "name": "Syqe Medical",
-  "ats": {
-   "platform": "comeet",
-   "slug": "syqe",
-   "uid": "F1.00C"
-  },
-  "origin": "techmap",
-  "website": "syqe.com"
- },
- {
-  "name": "Tastewise",
-  "ats": {
-   "platform": "comeet",
-   "slug": "tastewise",
-   "uid": "F8.000"
-  },
-  "origin": "techmap",
-  "website": "tastewise.io"
- },
- {
-  "name": "TG-17 (Bond)",
-  "ats": {
-   "platform": "comeet",
-   "slug": "bond",
-   "uid": "D2.00B"
-  },
-  "origin": "techmap",
-  "website": "ourbond.com"
- },
- {
-  "name": "Airwayz Drones",
-  "ats": {
-   "platform": "comeet",
-   "slug": "airwayz",
-   "uid": "79.009"
-  },
-  "origin": "techmap",
-  "website": "airwayz.co"
- },
- {
-  "name": "Beamr",
-  "ats": {
-   "platform": "comeet",
-   "slug": "beamr",
-   "uid": "A9.00B"
-  },
-  "origin": "techmap",
-  "website": "beamr.com"
- },
- {
-  "name": "CardinalOps",
-  "ats": {
-   "platform": "comeet",
-   "slug": "cardinalops",
-   "uid": "66.005"
-  },
-  "origin": "techmap",
-  "website": "cardinalops.com"
- },
- {
-  "name": "Contrast Security Israel",
-  "ats": {
-   "platform": "lever",
-   "slug": "contrastsecurity"
-  },
-  "origin": "techmap",
-  "website": "contrastsecurity.com"
- },
- {
-  "name": "Konnecto",
-  "ats": {
-   "platform": "comeet",
-   "slug": "konnecto",
-   "uid": "36.00C"
-  },
-  "origin": "techmap",
-  "website": "konnecto.com"
- },
- {
-  "name": "Octopus Systems",
-  "ats": {
-   "platform": "lever",
-   "slug": "octopus"
-  },
-  "origin": "techmap",
-  "website": "octopus-app.com"
- },
- {
-  "name": "TicTuk",
-  "ats": {
-   "platform": "comeet",
-   "slug": "tictuk",
-   "uid": "78.002"
-  },
-  "origin": "techmap",
-  "website": "tictuk.com"
  }
 ]

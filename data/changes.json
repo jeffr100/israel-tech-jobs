@@ -1,5 +1,114 @@
 [
 {
+"date": "2026-12-12",
+"added": 14,
+"removed": 6,
+"added_jobs": [
+{
+"company": "Aman Group",
+"title": "דרוש/ה מפתח/ת תוכנה דיגיטל לארגון ממשלתי",
+"url": "https://www.aman.co.il/careers/%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/%d7%93%d7%a8%d7%95%d7%a9-%d7%94-%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-%d7%aa%d7%95%d7%9b%d7%a0%d7%94-%d7%93%d7%99%d7%92%d7%99%d7%98%d7%9c-%d7%9c%d7%90%d7%a8%d7%92%d7%95%d7%9f-%d7%9e%d7%9e%d7%a9%d7%9c%d7%aa/"
+},
+{
+"company": "AppsFlyer",
+"title": "Software Engineer (Agent Hub)",
+"url": "https://careers.appsflyer.com/jobs/position/8957960002?gh_jid=8957960002"
+},
+{
+"company": "Classiq Technologies",
+"title": "Senior Software Engineering",
+"url": "/positions/position-32_362"
+},
+{
+"company": "Classiq Technologies",
+"title": "AI Developer Builder",
+"url": "/positions/position-f2_072"
+},
+{
+"company": "Jobgether",
+"title": "Freelance Linguist EN > VI VN | Technical / IT / Patent",
+"url": "https://jobs.lever.co/jobgether/825a68b2-9254-4ce8-b99d-7dc165f4dd3d"
+},
+{
+"company": "Jobgether",
+"title": "Head of Content",
+"url": "https://jobs.lever.co/jobgether/dfcaa477-9e4e-430c-8d41-6b9e8f66a6ab"
+},
+{
+"company": "Jobgether",
+"title": "Head of Pay Per Call",
+"url": "https://jobs.lever.co/jobgether/76cbc461-c5be-41cd-ad7c-921112fb826d"
+},
+{
+"company": "Jobgether",
+"title": "Network Operation Engineer",
+"url": "https://jobs.lever.co/jobgether/249247ef-6868-4ae6-953a-74b03706a625"
+},
+{
+"company": "Jobgether",
+"title": "Partnerships Inbound Specialist",
+"url": "https://jobs.lever.co/jobgether/f10fa797-927b-4ad2-99d5-f7743eae8ac8"
+},
+{
+"company": "Jobgether",
+"title": "Sr. Services Business Development Rep, AWS",
+"url": "https://jobs.lever.co/jobgether/a4cb2c94-3ae9-4bc6-9b36-f189c863f098"
+},
+{
+"company": "Jobgether",
+"title": "VP, Strategic Partnerships (Insurance & Claims)",
+"url": "https://jobs.lever.co/jobgether/3e83c4a4-ed35-4ad5-9829-699b139fe3a8"
+},
+{
+"company": "Mami",
+"title": "Marketing Manager",
+"url": "https://www.comeet.com/jobs/mami/BA.008/marketing-manager/78.67A"
+},
+{
+"company": "okta",
+"title": "Staff Software Engineer",
+"url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8041857"
+},
+{
+"company": "okta",
+"title": "Staff Software Engineer - Full Stack",
+"url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8203628"
+}
+],
+"removed_jobs": [
+{
+"company": "Jobgether",
+"title": "Detection & Response Lead",
+"url": "https://jobs.lever.co/jobgether/50ec35b5-229c-44ff-9b33-940618ed639e"
+},
+{
+"company": "Jobgether",
+"title": "Growth Manager",
+"url": "https://jobs.lever.co/jobgether/9d0a8f19-c14f-4478-985a-1d731f393f8c"
+},
+{
+"company": "Jobgether",
+"title": "Senior Brand Designer",
+"url": "https://jobs.lever.co/jobgether/952d1368-9b05-481e-b4a2-f5d6dccb69bc"
+},
+{
+"company": "Mami",
+"title": "Customer Service Manager",
+"url": "https://www.comeet.com/jobs/mami/BA.008/customer-service-manager/91.07F"
+},
+{
+"company": "Nebius",
+"title": "Operations Specialist - P2P",
+"url": "https://careers.nebius.com/?gh_jid=5044225101"
+},
+{
+"company": "Nielsen",
+"title": "Senior Data Engineer",
+"url": "https://jobs.smartrecruiters.com/nielseniq/744000162511019"
+}
+]
+},
+{
 "date": "2026-12-11",
 "added": 70,
 "removed": 74,

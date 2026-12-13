@@ -1,5 +1,79 @@
 [
 {
+"date": "2026-12-13",
+"added": 5,
+"removed": 8,
+"added_jobs": [
+{
+"company": "Fetcherr",
+"title": "Product Operations",
+"url": "https://www.comeet.com/jobs/fetcherr/68.006/product-operations/28.672"
+},
+{
+"company": "HoneyBook",
+"title": "Senior Data Engineer (Temporary)",
+"url": "https://jobs.ashbyhq.com/honeybook/63d5decc-6ba8-414b-8bc7-db5adbfc09e9"
+},
+{
+"company": "Immunai",
+"title": "Director of AI Product Management",
+"url": "https://www.comeet.com/jobs/immunai/37.009/director-of-ai-product-management/97.67A"
+},
+{
+"company": "irregular",
+"title": "Legal Operation Manager",
+"url": "https://jobs.ashbyhq.com/Irregular/dddb8e76-396b-4952-9386-11e97956843e"
+},
+{
+"company": "Xsight Labs",
+"title": "Verification Engineer – Networking Silicon",
+"url": "https://www.comeet.com/jobs/xsightlabs/46.00C/verification-engineer-networking-silicon/B8.67E"
+}
+],
+"removed_jobs": [
+{
+"company": "Classiq Technologies",
+"title": "Senior Software Engineering",
+"url": "/positions/position-32_362"
+},
+{
+"company": "Classiq Technologies",
+"title": "Quantum Error Correction Researcher",
+"url": "/positions/position-75_d66"
+},
+{
+"company": "Classiq Technologies",
+"title": "AI Developer Builder",
+"url": "/positions/position-f2_072"
+},
+{
+"company": "Fetcherr",
+"title": "Product Operations Specialist",
+"url": "https://www.comeet.com/jobs/fetcherr/68.006/product-operations-specialist/28.672"
+},
+{
+"company": "Jobgether",
+"title": "Account Executive, SEO & GEO",
+"url": "https://jobs.lever.co/jobgether/f276e0de-de82-44ac-a53c-875ca9fca55f"
+},
+{
+"company": "Jobgether",
+"title": "People & Culture Specialist (Mandarin-Speaking)",
+"url": "https://jobs.lever.co/jobgether/3aedd7ae-a6aa-40c9-9b4e-17e74726e308"
+},
+{
+"company": "Jobgether",
+"title": "Senior Director, Total Rewards",
+"url": "https://jobs.lever.co/jobgether/8bd614c0-facb-4bda-a2f6-c90ab5766891"
+},
+{
+"company": "Tenengroup Ltd.",
+"title": "Director Of Data",
+"url": "https://www.comeet.com/jobs/tenengroup/93.00C/director-of-data/A7.370"
+}
+]
+},
+{
 "date": "2026-12-12",
 "added": 14,
 "removed": 6,

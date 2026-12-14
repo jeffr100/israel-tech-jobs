@@ -67,8 +67,16 @@ def address(loc, country):
     first = re.split(r"\s*[;|/]\s*", loc or "")[0].strip()
     parts = [p.strip() for p in first.split(",") if p.strip()]
     a = {"@type": "PostalAddress", "addressCountry": country}
-    if parts:
-        a["addressLocality"] = parts[0]
+    city = parts[0] if parts else ""
+    # "MA", "United States", "Remote", "Multiple locations" are not a town: leave the town out rather than guess
+    if city and city.upper() not in US_STATES and not re.search(
+            r"^(united states|usa?|israel|remote|anywhere|multiple|various|several|nationwide|hybrid|on-?site|"
+            r"alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|"
+            r"illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|"
+            r"mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york state|"
+            r"north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|"
+            r"tennessee|texas|utah|vermont|virginia|west virginia|wisconsin|wyoming)\b", city, re.I):
+        a["addressLocality"] = city
     if country == "US":
         for p in parts[1:]:
             if p.upper() in US_STATES:
@@ -362,7 +370,7 @@ def main():
                                          **({"sameAs": meta[co]["careers"]} if meta.get(co, {}).get("careers") else {})},
                   "directApply": False, "url": page_url, "identifier": {"@type": "PropertyValue", "name": co, "value": jid}}
             if j.get("wp") == "remote":
-                ld["jobLocationType"] = "TELECOMMUTE"
+                ld["jobLocationType"] = "TELECOMMUTE"  # remote jobs need no town
                 ld["applicantLocationRequirements"] = {"@type": "Country", "name": a.country}
             if j.get("location") and j.get("wp") != "remote":
                 ld["jobLocation"] = {"@type": "Place", "address": address(j["location"], a.country)}
@@ -387,7 +395,10 @@ def main():
                 lang=lang, title_tag=esc(title_tag[:110]), url=esc(page_url), home=esc(base), site_name=esc(a.name),
                 meta=esc(f"{j['title']} at {co}" + (f" in {j['location']}" if j.get("location") else "")
                          + (f". Pay: {j['pay']}" if j.get("pay") else "") + ". Apply on the employer's own site."),
-                ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+                # Google's job listings need a town; without one the page is marked up as a plain page instead
+                ld=json.dumps(ld if (j.get("wp") == "remote" or ld.get("jobLocation", {}).get("address", {}).get("addressLocality"))
+                              else {"@context": "https://schema.org/", "@type": "WebPage", "name": j["title"], "url": page_url},
+                              ensure_ascii=False).replace("</", "<\\/"),
                 title=esc(j["title"]), co=esc(co), cop=esc(poss(co)), loc_line=f" · {esc(j['location'])}" if j.get("location") else "",
                 desc=ld["description"], apply=esc(j["url"]), seen=esc(nice_date(site.get("generated", ""))), more=more)
             with open(os.path.join(a.out, "jobs", f"{jid}.html"), "w", encoding="utf-8") as f:

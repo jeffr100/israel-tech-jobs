@@ -404,6 +404,9 @@ def dedupe(jobs):
     aggregator copy. `jobs` is newest-first or any order; the newest posting is kept."""
     best, order = {}, []
     for j in jobs:
+        u = j.get("url") or ""
+        if u and not re.match(r"^[a-z][a-z0-9+.-]*:", u, re.I):
+            j["url"] = "https://" + u.lstrip("/")   # "acme.recruitee.com/o/x" would open as a page on our own site
         k = (_norm(j.get("title")), _loc_key(j.get("location")))
         if not k[0]:
             order.append(j)

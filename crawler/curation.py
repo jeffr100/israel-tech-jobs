@@ -601,12 +601,16 @@ def for_email(new_by_co, all_by_co=None):
             everything = everything.get("jobs", [])
         if _norm(name) in elsewhere or len(everything) >= EMAIL_BIG or any(_seen_elsewhere(j) for j in everything):
             continue
-        keep = []
+        keep, kinds = [], set()
         for j in sorted(jobs, key=lambda j: j.get("posted") or j.get("first_seen") or "", reverse=True):
             u = (j.get("url") or "").split("?")[0].rstrip("/").lower()
             if u and u in urls:
-                continue
+                continue   # the same posting under another employer name
+            kind = (_norm(j.get("title")), _loc_key(j.get("location")))
+            if kind[0] and kind in kinds:
+                continue   # the same job posted again for the same place
             urls.add(u)
+            kinds.add(kind)
             keep.append(j)
         if keep:
             out[name] = keep[:EMAIL_PER_CO]

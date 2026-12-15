@@ -516,6 +516,21 @@ def cross_dedupe(out):
                     else:
                         del out[small]
                     keys[small] -= both
+    # the very same job link under two employer names is one job: keep it under the employer with more jobs
+    owner = {}
+    for n in sorted(out, key=lambda k: -len(out[k]["jobs"])):
+        for j in out[n]["jobs"]:
+            u = (j.get("url") or "").split("?")[0].rstrip("/").lower()
+            if u:
+                owner.setdefault(u, n)
+    for n in list(out):
+        rest = [j for j in out[n]["jobs"]
+                if owner.get((j.get("url") or "").split("?")[0].rstrip("/").lower(), n) == n]
+        if len(rest) != len(out[n]["jobs"]):
+            if rest:
+                out[n] = dict(out[n], jobs=rest)
+            else:
+                del out[n]
 
 
 _CORP = r"(laboratories|labs?|inc\.?|incorporated|corp(oration)?\.?|company|co\.|group|holdings|llc|ltd\.?|plc|"

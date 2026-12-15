@@ -256,7 +256,8 @@ def email_html(title, saved, by_co, site, email, freq, only_here, site_name):
         rows.append("</ul>")
     stop = urllib.parse.urlencode({"stopalert": email})
     return (f"<html><body style=\"font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#1d1630\">"
-            f"<h2>{html.escape(title)}</h2>{''.join(rows)}"
+            f"<h2>{html.escape(title)}</h2>"
+            f"<p style=\"color:#555\">Only jobs you are unlikely to see on LinkedIn, Indeed, Glassdoor or Google: companies we found on those sites, and large employers, are left out of this email (they are still on the website).</p>{''.join(rows)}"
             f"<p style=\"margin-top:22px\"><a href=\"{link(saved)}\">See every job matching this alert</a></p>"
             f"<hr><p style=\"font-size:12px;color:#666\">You get this {freq} because you set up a job alert on "
             f"{html.escape(site_name)}. To change it, open the link above, adjust the filters and save the alert again. "

@@ -32,6 +32,7 @@ import urllib.error
 import urllib.request
 import os as _os2, sys as _sys2
 _sys2.path.insert(0, _os2.path.dirname(_os2.path.abspath(__file__)))
+import curation  # noqa: E402
 from curation import tidy as _tidy  # noqa: E402  (known misspellings fixed in emailed titles)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +54,7 @@ def collect(since_days=None):
         sel = [j for j in c["jobs"] if keep(j) and not j.get("old") and (j.get("category") or "group" not in j)]
         if sel:
             out[name] = sel
-    return latest, out
+    return latest, curation.for_email(out, jobs["companies"])
 
 
 def only_here(j):
@@ -73,7 +74,9 @@ def render(latest, by_co, site_url="", period=""):
     when = PERIOD[period][1] if period in PERIOD else latest
     title = f"{n} new tech jobs in Israel {when}" if period else f"{n} new tech jobs in Israel — {latest}"
     md = [f"# {title}", ""]
-    hl = [f"<h1>{html.escape(title)}</h1>"]
+    hl = [f"<h1>{html.escape(title)}</h1>",
+          "<p>Only jobs you are unlikely to see on LinkedIn, Indeed, Glassdoor or Google: companies we found on "
+          "those sites, and large employers, are left out of this email (they are still on the website).</p>"]
     if exclusive:
         md += [f"**{exclusive}** of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).", ""]
         hl.append(f"<p><b>{exclusive}</b> of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).</p>")

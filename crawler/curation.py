@@ -553,3 +553,61 @@ def write_directory(companies, review):
     json.dump([{"name": n, "careers": by.get(n, {}).get("careers", ""), "origin": by.get(n, {}).get("origin", ""),
                 "why": "name may be words run together or outside life sciences"} for n in sorted(set(review))],
               open(os.path.join(DATA, "employer-review.json"), "w"), indent=1, ensure_ascii=False)
+
+
+# ---- what goes into the emails: jobs people can't easily find on LinkedIn, Indeed, Glassdoor or Google ----
+EMAIL_BIG = int(os.environ.get("EMAIL_BIG_EMPLOYER") or 50)   # this many open jobs = posts on the big sites
+EMAIL_PER_CO = int(os.environ.get("EMAIL_PER_COMPANY") or 10)  # most jobs per company in one email
+
+
+def _seen_elsewhere(j):
+    cov = j.get("coverage") or {}
+    return j.get("source") == "aggregator" or any(cov.get(k) for k in ("linkedin", "indeed", "glassdoor", "google"))
+
+
+_ELSEWHERE = None
+
+
+def known_elsewhere():
+    """Employers (normalized names) with at least one job found on LinkedIn, Indeed, Glassdoor or Google,
+    from every site's own data that this checkout has (the biotech crawl's check covers most employers)."""
+    global _ELSEWHERE
+    if _ELSEWHERE is None:
+        _ELSEWHERE = set()
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for p in ("data/jobs.json", "data/startup-jobs.json"):
+            try:
+                d = json.load(open(os.path.join(root, p)))
+            except Exception:
+                continue
+            for name, c in (d.get("companies") or {}).items():
+                jobs = c.get("jobs", []) if isinstance(c, dict) else c
+                if any(_seen_elsewhere(j) for j in jobs):
+                    _ELSEWHERE.add(_norm(name))
+    return _ELSEWHERE
+
+
+def for_email(new_by_co, all_by_co=None):
+    """Keep only the new jobs worth emailing. A company is left out entirely when any of its jobs was found on
+    LinkedIn, Indeed, Glassdoor or Google (its other jobs are assumed to be there too), or when it has
+    EMAIL_BIG or more open jobs (large employers post everywhere). The same posting listed under two
+    employer names is sent once, and each company sends at most EMAIL_PER_CO jobs, newest first."""
+    all_by_co = all_by_co or new_by_co
+    elsewhere = known_elsewhere()
+    out, urls = {}, set()
+    for name, jobs in new_by_co.items():
+        everything = all_by_co.get(name) or jobs
+        if isinstance(everything, dict):
+            everything = everything.get("jobs", [])
+        if _norm(name) in elsewhere or len(everything) >= EMAIL_BIG or any(_seen_elsewhere(j) for j in everything):
+            continue
+        keep = []
+        for j in sorted(jobs, key=lambda j: j.get("posted") or j.get("first_seen") or "", reverse=True):
+            u = (j.get("url") or "").split("?")[0].rstrip("/").lower()
+            if u and u in urls:
+                continue
+            urls.add(u)
+            keep.append(j)
+        if keep:
+            out[name] = keep[:EMAIL_PER_CO]
+    return out

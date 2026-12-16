@@ -29,6 +29,21 @@ US_STATES = {"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "
 ET = {"full": "FULL_TIME", "part": "PART_TIME", "contract": "CONTRACTOR", "intern": "INTERN"}
 
 
+
+def good_date(d, today=None):
+    """YYYY-MM-DD that is a real date; "2026-15-10" (day and month swapped) is turned around; otherwise ""."""
+    import datetime as _dt
+    d = (d or "")[:10]
+    if not re.match(r"^\d{4}-\d\d-\d\d$", d):
+        return ""
+    for cand in (d, f"{d[:4]}-{d[8:10]}-{d[5:7]}"):
+        try:
+            return _dt.date.fromisoformat(cand).isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
 def co_slug(name):
     return (re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-") or "company")[:60] + "-" + \
         hashlib.sha1((name or "").encode()).hexdigest()[:4]
@@ -363,7 +378,7 @@ def main():
                 j = dict(j, kw=words[i])
             jid = job_id(j["url"])
             page_url = f"{base}jobs/{jid}.html"
-            posted = (j.get("posted") or j.get("first_seen") or site.get("generated", ""))[:10]
+            posted = good_date(j.get("posted")) or good_date(j.get("first_seen")) or good_date(site.get("generated", ""))
             ld = {"@context": "https://schema.org/", "@type": "JobPosting", "title": j["title"],
                   "description": description(j, co, a.name, descs.get(j["url"], "")), "datePosted": posted,
                   "hiringOrganization": {"@type": "Organization", "name": co,
@@ -403,7 +418,7 @@ def main():
                 desc=ld["description"], apply=esc(j["url"]), seen=esc(nice_date(site.get("generated", ""))), more=more)
             with open(os.path.join(a.out, "jobs", f"{jid}.html"), "w", encoding="utf-8") as f:
                 f.write(out)
-            urls.append((page_url, j.get("first_seen") or posted))
+            urls.append((page_url, good_date(j.get("first_seen")) or posted))
             n += 1
     # one page per company: its open jobs, careers link and hiring pace; and an A–Z list of companies
     os.makedirs(os.path.join(a.out, "companies"), exist_ok=True)
@@ -471,7 +486,8 @@ def main():
         with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
             for u, d in ch:
-                f.write(f"<url><loc>{esc(u)}</loc>" + (f"<lastmod>{esc(d[:10])}</lastmod>" if d else "") + "</url>\n")
+                d = good_date(d)   # a date Google can't read invalidates the entry
+                f.write(f"<url><loc>{esc(u)}</loc>" + (f"<lastmod>{esc(d)}</lastmod>" if d else "") + "</url>\n")
             f.write("</urlset>\n")
     if len(chunks) > 1:
         with open(os.path.join(a.out, "sitemap.xml"), "w", encoding="utf-8") as f:

@@ -1,65 +1,56 @@
-# 24 new tech jobs in Israel today
+# 19 new tech jobs in Israel today
 
-**22** of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).
+**18** of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).
 
 ## Jobgether
-- ★ [Engineering Manager, Enterprise Delivery](https://jobs.lever.co/jobgether/4fc0c794-5c57-47d7-ba13-02013ef2ee83) — Israel
-- ★ [Machine Learning Engineer](https://jobs.lever.co/jobgether/b1be908f-0457-4418-b3bf-82dad7b021e1) — Israel
-- ★ [Software Engineer, Full-stack (React / TypeScript + Java)](https://jobs.lever.co/jobgether/2866d942-ae18-450d-80c3-9b7807cfba91) — Israel
-
-## AudioCodes
-- ★ [Data Engineer](https://www.comeet.com/jobs/audiocodes/85.004/data-engineer/19.67C) — Or Yehuda, Israel
-- ★ [Oracle Fusion SCM Analyst](https://www.comeet.com/jobs/audiocodes/85.004/oracle-fusion-scm-analyst/0A.67A) — Or Yehuda, Israel
-
-## Classiq Technologies
-- ★ [Quantum Error Correction Researcher](/positions/position-75_d66) — Israel, 3 Daniel Frisch Street, Tel Aviv-Yafo, Tel Aviv District IL
-- ★ [R&D Engineer](/positions/position-65_d6d) — Israel, 3 Daniel Frisch Street, Tel Aviv-Yafo, Tel Aviv District IL
-
-## Gini Apps
-- ★ [C++ Software Engineer](https://www.comeet.com/jobs/gini-apps/66.000/c-software-engineer/1A.677) — Tel-Aviv, Israel
-- ★ [Network Automation Engineer](https://www.comeet.com/jobs/gini-apps/66.000/network-automation-engineer/1A.679) — Tel-Aviv, Israel
-
-## Sentra
-- ★ [Devops & Deployment](https://www.comeet.com/jobs/sentra/87.00B/devops-deployment/70.D67) — Tel Aviv, Israel
-- ★ [Senior Backend Engineer](https://www.comeet.com/jobs/sentra/87.00B/senior-backend-engineer/3F.273) — Tel Aviv, Israel
-
-## D-Fend Solutions
-- ★ [Production Test Engineering Lead](https://jobs.lever.co/d-fendsolutions/c6aa4a0b-56e8-4614-929f-f309db4996cc) — Raanana, Center District
-
-## Elsight
-- ★ [Program Manager](https://www.comeet.com/jobs/elsight/B9.006/program-manager/F6.57C) — Ramat Gan, Israel
-
-## G2 Risk Solutions
-- ★ [Data Analyst](https://www.comeet.com/jobs/everc/C9.003/data-analyst/8E.576) — Tel Aviv-Yafo, Israel
-
-## irregular
-- ★ [Empirical AI Security Researcher](https://jobs.ashbyhq.com/Irregular/b1188ea1-9e8e-4d1b-8926-97a108cae899) — Tel Aviv, Israel
-
-## Maytronics
-- ★ [Data & BI Team Lead](https://www.comeet.com/jobs/maytronics/E3.008/data-bi-team-lead/13.67D) — Yizre'el, Israel
-
-## Nym Health
-- ★ [Engineering Team Lead - Infrastructure, Applications & Data](https://www.comeet.com/jobs/nymhealth/46.005/engineering-team-lead-infrastructure-applications-data/0A.67E) — Tel Aviv-Yafo, Israel
-
-## Quantum Machines
-- ★ [AI Software Engineer](https://www.comeet.com/jobs/quantummachines/D6.000/ai-software-engineer/5A.67F) — Tel Aviv-Yafo, Israel
-
-## Sett
-- ★ [Principal Engineer](https://www.comeet.com/jobs/sett/4A.00B/principal-engineer/8A.67E) — Tel Aviv-Jaffa, Israel
+- ★ [Adult with Own Lab Test Results - Freelance AI Data Contributor](https://jobs.lever.co/jobgether/800c64b0-e535-40ba-aa64-e0b347e3c8c1) — Israel
+- ★ [Affiliate Manager](https://jobs.lever.co/jobgether/c054d0e7-e2c5-4d20-927e-96779107a95b) — Israel
+- ★ [Senior Data Analyst: Multiple Teams](https://jobs.lever.co/jobgether/bee8b671-de9e-4dc5-8c90-8a3016fc51d2) — Israel
 
 ## Via
-- ★ [Analytics Engineer](https://job-boards.greenhouse.io/via/jobs/8986373002) — Tel Aviv
+- ★ [Senior Android Engineer](https://job-boards.greenhouse.io/via/jobs/8987956002) — Tel Aviv
+- ★ [Senior iOS Engineer](https://job-boards.greenhouse.io/via/jobs/8987957002) — Tel Aviv
 
-## We Ankor
-- ★ [Cyber Security Analyst](https://www.comeet.com/jobs/weankor/C6.008/cyber-security-analyst/5A.676) — Petah Tikva, Israel
+## A Security
+- ★ [Senior Product Manager](https://www.comeet.com/jobs/a_security/EA.007/senior-product-manager/8B.56F) — Tel Aviv-Yafo, Israel
 
-## Wix
-- ★ [AI Creative Designer - Product Design Studio](https://jobs.smartrecruiters.com/Wix2/744000167110618) — Tel Aviv, IL
+## AI21
+- ★ [AI Platform Engineer](https://www.comeet.com/jobs/ai21/E6.001/ai-platform-engineer/CD.671) — Tel Aviv-Yafo, Israel
 
-## Elastic
-- [Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8441086&gh_jid=8441086) — Greece; Ireland; Israel; Poland; Portugal; Spain; United Kingdom
+## Cato Networks
+- ★ [Product Manager - Data Platform & Data Sovereignty](https://www.catonetworks.com/careers/careers-post/5077868101?gh_jid=5077868101) — Tel Aviv District, Israel
 
-## Tonkean
-- [Senior Software Engineer](https://jobs.lever.co/tonkean/691ea39b-7935-4887-8e40-705248e66098) — Tel Aviv
+## Classiq Technologies
+- ★ [Senior Technical Product Manager](/positions/position-a0_571) — Israel, 3 Daniel Frisch Street, Tel Aviv-Yafo, Tel Aviv District IL
+
+## Empathy
+- ★ [Staff Engineer - AI Platform](https://jobs.ashbyhq.com/empathy/6347a940-83f6-4c77-bfed-003efb73e129) — Tel Aviv
+
+## Gilat
+- ★ [Director, Enterprise Solutions & Applications](https://www.comeet.com/jobs/gilat/39.005/director-enterprise-solutions-applications/AD.678) — Petah Tikva, Israel
+
+## Innoviz Technologies
+- ★ [System Administrator](https://www.comeet.com/jobs/innoviz/52.004/system-administrator/BD.67B) — Rosh Ha'Ayin, Israel
+
+## Mize
+- ★ [Account & Optimization Manager](https://www.comeet.com/jobs/mize/88.000/account-optimization-manager/9D.67B) — Tel Aviv-Yafo, Israel
+
+## PAPAYA
+- ★ [Senior Product Manager](https://www.comeet.com/jobs/papayagaming/46.00B/senior-product-manager/8D.675) — Tel Aviv-Yafo, Israel
+
+## Qedma
+- ★ [Senior Quantum Researcher](https://www.comeet.com/jobs/qedma/7A.006/senior-quantum-researcher/CD.677) — Tel Aviv-Yafo, Israel
+
+## Quantum Machines
+- ★ [Software Engineer – Quantum Validation Infrastructure](https://www.comeet.com/jobs/quantummachines/D6.000/software-engineer-quantum-validation-infrastructure/DD.673) — Tel Aviv-Yafo, Israel
+
+## Rapyd
+- ★ [NOC - Student Position](https://www.comeet.com/jobs/rapyd/73.00E/noc-student-position/A3.E6F) — Tel Aviv, Israel
+
+## safebreach
+- ★ [Chief Information Security Officer (CISO)](https://job-boards.greenhouse.io/safebreach/jobs/4554515009) — Israel
+
+## Transmit Security
+- [Senior Full Stack Engineer](https://www.transmitsecurity.com/about/careers/job?gh_jid=8957962002) — Tel Aviv-Yafo, Gush Dan, Israel
 
 Search every open job: https://il.myjobspotter.com/

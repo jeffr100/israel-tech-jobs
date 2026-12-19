@@ -1,5 +1,144 @@
 [
 {
+"date": "2026-12-19",
+"added": 13,
+"removed": 13,
+"added_jobs": [
+{
+"company": "Classiq Technologies",
+"title": "R&D Engineer",
+"url": "/positions/position-65_d6d"
+},
+{
+"company": "Classiq Technologies",
+"title": "Information Technology System Engineer",
+"url": "/positions/position-7a_379"
+},
+{
+"company": "Jobgether",
+"title": "Epic Application Analyst 4 - Cupid/Lumens",
+"url": "https://jobs.lever.co/jobgether/3c0f6352-507a-4f70-bc74-cf0d5087ab8e"
+},
+{
+"company": "Jobgether",
+"title": "Senior Product Marketing Manager",
+"url": "https://jobs.lever.co/jobgether/c808e54e-839d-4fd4-b9a0-c2f4aa01b8f8"
+},
+{
+"company": "Jobgether",
+"title": "Sponsor Dedicated Site Activation Specialist II/Sr SAS",
+"url": "https://jobs.lever.co/jobgether/93bd49e0-9080-47b3-86ce-f9ea38a61995"
+},
+{
+"company": "Medison Pharma",
+"title": "Medical Affairs Manager, Rare Disease",
+"url": "https://www.comeet.com/jobs/medison/67.00A/medical-affairs-manager-rare-disease/00.572"
+},
+{
+"company": "Menlo Security",
+"title": "AI Security Engineer",
+"url": "https://jobs.ashbyhq.com/menlosecurity/55fe6667-9333-4705-a417-dbe9c07f12b0"
+},
+{
+"company": "Mize",
+"title": "Data Analyst",
+"url": "https://www.comeet.com/jobs/mize/88.000/data-analyst/E0.772"
+},
+{
+"company": "Nebius",
+"title": "Lead Software Engineer (YDB Team)",
+"url": "https://careers.nebius.com/?gh_jid=5084378101"
+},
+{
+"company": "NoTraffic",
+"title": "DevOps Engineer",
+"url": "https://www.comeet.com/jobs/notraffic/1A.00F/devops-engineer/91.771"
+},
+{
+"company": "SuperPlay",
+"title": "ASO Manager (Temporary for 9 months)",
+"url": "https://www.comeet.com/jobs/superplay/28.003/aso-manager-temporary-for-9-months/E0.777"
+},
+{
+"company": "Tipalti",
+"title": "Senior Security Ops Engineer",
+"url": "https://tipalti.com/jobs/?gh_jid=6251353004"
+},
+{
+"company": "TSMG",
+"title": "Hebrew Voice Recording Participant (Native Hebrew Speaker)",
+"url": "https://jobs.lever.co/tsmg/2cdea10e-6266-4e53-8887-368b7bbf6572"
+}
+],
+"removed_jobs": [
+{
+"company": "Autobrains Technologies",
+"title": "Legal Counsel, Commercial & Compliance",
+"url": "https://www.comeet.com/jobs/autobrains/57.004/legal-counsel-commercial-compliance/D8.57C"
+},
+{
+"company": "Autobrains Technologies",
+"title": "Senior DevOps Engineer - Solo Role (Site Only)",
+"url": "https://www.comeet.com/jobs/autobrains/57.004/senior-devops-engineer-solo-role-site-only/DF.078"
+},
+{
+"company": "Automat-it",
+"title": "Account Executive",
+"url": "https://www.comeet.com/jobs/automatit/26.003/account-executive/1D.068"
+},
+{
+"company": "Classiq Technologies",
+"title": "Quantum Compilation Product Engineer",
+"url": "/positions/position-96_d6f"
+},
+{
+"company": "Classiq Technologies",
+"title": "Senior Software Engineering",
+"url": "/positions/position-32_362"
+},
+{
+"company": "Credible",
+"title": "Performance Marketing Product Lead",
+"url": "https://job-boards.greenhouse.io/credible/jobs/8458911"
+},
+{
+"company": "Jobgether",
+"title": "Head of Content",
+"url": "https://jobs.lever.co/jobgether/dfcaa477-9e4e-430c-8d41-6b9e8f66a6ab"
+},
+{
+"company": "Jobgether",
+"title": "Network Operation Engineer",
+"url": "https://jobs.lever.co/jobgether/249247ef-6868-4ae6-953a-74b03706a625"
+},
+{
+"company": "Jobgether",
+"title": "Partnerships Inbound Specialist",
+"url": "https://jobs.lever.co/jobgether/f10fa797-927b-4ad2-99d5-f7743eae8ac8"
+},
+{
+"company": "Jobgether",
+"title": "VP, Strategic Partnerships (Insurance & Claims)",
+"url": "https://jobs.lever.co/jobgether/3e83c4a4-ed35-4ad5-9829-699b139fe3a8"
+},
+{
+"company": "Oligo Security",
+"title": "Software Engineering Team Lead",
+"url": "https://www.comeet.com/jobs/oligosecurity/5A.00B/software-engineering-team-lead/07.753"
+},
+{
+"company": "Pentera",
+"title": "SDR France",
+"url": "https://www.comeet.com/jobs/pentera/C5.00D/sdr-france/E7.67C"
+},
+{
+"company": "Webz.io",
+"title": "JAVA Developer",
+"url": "https://www.comeet.com/jobs/webz/D9.00C/java-developer/25.F42"
+}
+]
+},
+{
 "date": "2026-12-18",
 "added": 108,
 "removed": 121,

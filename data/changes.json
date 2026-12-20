@@ -1,5 +1,59 @@
 [
 {
+"date": "2026-12-20",
+"added": 4,
+"removed": 5,
+"added_jobs": [
+{
+"company": "Classiq Technologies",
+"title": "Senior AI Product Manager - Agentic Systems",
+"url": "/positions/position-22_f66"
+},
+{
+"company": "GitLab",
+"title": "Engineering Manager, SSCS: Supply Chain",
+"url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
+},
+{
+"company": "Prisma Photonics",
+"title": "Senior Full Stack Engineer",
+"url": "https://www.comeet.com/jobs/prismaphotonics/18.00C/senior-full-stack-engineer/D1.772"
+},
+{
+"company": "Scopely",
+"title": "D2C Payments Lead",
+"url": "https://job-boards.greenhouse.io/scopely/jobs/5516421008?gh_jid=5516421008"
+}
+],
+"removed_jobs": [
+{
+"company": "AT&T Israel",
+"title": "Group Lead",
+"url": "https://www.comeet.com/jobs/joinattil/38.00A/group-lead/4C.374"
+},
+{
+"company": "Classiq Technologies",
+"title": "Information Technology System Engineer",
+"url": "/positions/position-7a_379"
+},
+{
+"company": "Jobgether",
+"title": "ABM Manager, New Verticals",
+"url": "https://jobs.lever.co/jobgether/af124beb-d7a8-4757-b6a4-0cff6413f60b"
+},
+{
+"company": "Jobgether",
+"title": "Manager Accounting - ETM",
+"url": "https://jobs.lever.co/jobgether/b37395fb-0e68-4fdc-9e64-222d784aecac"
+},
+{
+"company": "Jobgether",
+"title": "Salesforce Operations Senior Manager",
+"url": "https://jobs.lever.co/jobgether/e2320254-91f7-4d85-b9f3-8a849d983065"
+}
+]
+},
+{
 "date": "2026-12-19",
 "added": 13,
 "removed": 13,

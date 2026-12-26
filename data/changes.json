@@ -1,5 +1,34 @@
 [
 {
+"date": "2026-12-26",
+"added": 2,
+"removed": 2,
+"added_jobs": [
+{
+"company": "Five Sigma",
+"title": "Head of Global Delivery",
+"url": "https://www.comeet.com/jobs/fivesigma/07.008/head-of-global-delivery/A7.773"
+},
+{
+"company": "Mami",
+"title": "Senior Product Manager (Hands on design)",
+"url": "https://www.comeet.com/jobs/mami/BA.008/senior-product-manager-hands-on-design/74.679"
+}
+],
+"removed_jobs": [
+{
+"company": "Jobgether",
+"title": "Senior Product Marketing Manager",
+"url": "https://jobs.lever.co/jobgether/c808e54e-839d-4fd4-b9a0-c2f4aa01b8f8"
+},
+{
+"company": "Mami",
+"title": "Product Manager (Hands on design)",
+"url": "https://www.comeet.com/jobs/mami/BA.008/product-manager-hands-on-design/74.679"
+}
+]
+},
+{
 "date": "2026-12-25",
 "added": 92,
 "removed": 80,

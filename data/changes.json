@@ -1,5 +1,64 @@
 [
 {
+"date": "2026-12-27",
+"added": 4,
+"removed": 6,
+"added_jobs": [
+{
+"company": "DRS RADA TECHNOLOGIES",
+"title": "RF Engineer",
+"url": "https://www.comeet.com/jobs/rada/73.009/rf-engineer/B7.779"
+},
+{
+"company": "Fetcherr",
+"title": "Program Manager",
+"url": "https://www.comeet.com/jobs/fetcherr/68.006/program-manager/25.57A"
+},
+{
+"company": "Kela Technologies",
+"title": "Field Test & Integration Engineer",
+"url": "https://www.comeet.com/jobs/kelasys/2A.007/field-test-integration-engineer/B7.778"
+},
+{
+"company": "Morphisec",
+"title": "Junior Backend Developer",
+"url": "https://www.comeet.com/jobs/morphisec/65.00C/junior-backend-developer/37.772"
+}
+],
+"removed_jobs": [
+{
+"company": "Classiq Technologies",
+"title": "Information Technology System Engineer",
+"url": "/positions/position-7a_379"
+},
+{
+"company": "Morphisec",
+"title": "Junior Backend Developer, Beer7, IL",
+"url": "https://www.comeet.com/jobs/morphisec/65.00C/junior-backend-developer-beer7-il/37.772"
+},
+{
+"company": "Vi Labs",
+"title": "Cloud Infrastructure Engineer",
+"url": "https://vi.co/careers/cloud-infrastructure-engineer/82.661/"
+},
+{
+"company": "Vi Labs",
+"title": "Senior AI engineer",
+"url": "https://vi.co/careers/senior-ai-engineer/DF.278/"
+},
+{
+"company": "Vi Labs",
+"title": "Senior Data Scientist",
+"url": "https://vi.co/careers/senior-data-scientist/7D.375/"
+},
+{
+"company": "Vi Labs",
+"title": "Assistant Controller",
+"url": "https://vi.co/careers/assistant-controller/77.670/"
+}
+]
+},
+{
 "date": "2026-12-26",
 "added": 2,
 "removed": 2,

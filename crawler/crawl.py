@@ -34,6 +34,7 @@ import datetime as dt
 import html
 import json
 import os
+import random
 import re
 import urllib.parse
 import sys
@@ -57,6 +58,59 @@ DATA = os.path.join(ROOT, "data")
 UA = "Mozilla/5.0 (israel-tech-jobs-crawler; weekly; contact: repo owner)"
 TIMEOUT = 30
 MAX_JOBS_PER_COMPANY = 3000  # safety cap for very large employers
+
+
+# At most this many requests at once to one job-board system; more and they start refusing ("429").
+HOST_LIMITS = {"api.lever.co": 6, "www.comeet.com": 6, "apply.workable.com": 4, "api.ashbyhq.com": 12, "boards-api.greenhouse.io": 16,
+               "bamboohr": 8, "api.rippling.com": 8, "api.gem.com": 8, "api.smartrecruiters.com": 8}
+_SEMS, _SEM_LOCK = {}, threading.Lock()
+
+
+# Workday limits requests per data centre (wd1, wd5, wd103...), not per company: every company on wd5
+# shares one budget. So Workday calls are grouped by data centre, a few at a time, with a short gap.
+WD_PER_CLUSTER = int(os.environ.get("WD_PER_CLUSTER") or "2")
+WD_GAP = float(os.environ.get("WD_GAP") or "0.6")   # seconds between requests to one data centre
+
+
+class _Paced:
+    """A semaphore that also keeps a minimum gap between the requests it lets through."""
+    def __init__(self, n, gap):
+        self.sem, self.gap, self.lock, self.last = threading.BoundedSemaphore(n), gap, threading.Lock(), 0.0
+        self.base, self.cool = gap, 0.0
+
+    def penalize(self, secs):
+        """The data centre said "too many requests": everyone using it waits, and the gap between requests widens."""
+        with self.lock:
+            self.cool = max(self.cool, time.time() + secs)
+            self.gap = min(4.0, self.gap * 1.3)
+
+    def __enter__(self):
+        self.sem.acquire()
+        with self.lock:
+            wait = max(self.last + self.gap, self.cool) - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            self.last = time.time()
+            self.gap = max(self.base, self.gap * 0.995)   # eases back to normal while requests go through
+        return self
+
+    def __exit__(self, *exc):
+        self.sem.release()
+
+
+def _host_slot(url):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    host = "bamboohr" if host.endswith(".bamboohr.com") else host
+    m = re.search(r"\.(wd\d+)\.myworkdayjobs\.com$", host)
+    with _SEM_LOCK:
+        if m:
+            key = "workday-" + m.group(1)
+            if key not in _SEMS:
+                _SEMS[key] = _Paced(WD_PER_CLUSTER, WD_GAP)
+            return _SEMS[key]
+        if host not in _SEMS:
+            _SEMS[host] = threading.BoundedSemaphore(HOST_LIMITS.get(host, 16))
+        return _SEMS[host]
 
 
 COMPANY_MAX_SECONDS = int(os.environ.get("COMPANY_MAX_SECONDS") or "900")
@@ -84,30 +138,60 @@ def http_json(url, body=None, headers=None, tries=3):
         _check_deadline()
         try:
             req = urllib.request.Request(url, data=data, headers=h)
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return json.loads(r.read().decode("utf-8", "replace"))
+            with _host_slot(url):
+                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                    return json.loads(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 raise
             last = e
+            if e.code in (429, 503):   # "too many requests": wait as long as the server asks, then retry
+                try:
+                    wait = int(e.headers.get("Retry-After") or 0)
+                except ValueError:
+                    wait = 0
+                slot = _host_slot(url)
+                if hasattr(slot, "penalize"):   # Workday: pause the whole data centre, not just this request
+                    slot.penalize(min(120, max(wait, 20 * (attempt + 1)) + random.random() * 5))
+                elif attempt + 1 < tries:
+                    time.sleep(min(90, max(wait, 4 * 2 ** attempt + random.random() * 3)))
+                continue
         except Exception as e:  # network hiccup: back off and retry
             last = e
         time.sleep(2 * (attempt + 1))
     raise last
 
 
+def _retry_wait(e, url, attempt, tries):
+    """After a 429/503: pause as long as the server's Retry-After asks (the whole data centre for Workday)."""
+    try:
+        wait = int(e.headers.get("Retry-After") or 0)
+    except (ValueError, AttributeError):
+        wait = 0
+    slot = _host_slot(url)
+    if hasattr(slot, "penalize"):
+        slot.penalize(min(120, max(wait, 20 * (attempt + 1)) + random.random() * 5))
+    elif attempt + 1 < tries:
+        time.sleep(min(90, max(wait, 4 * 2 ** attempt + random.random() * 3)))
+
+
 def http_text(url, tries=3, headers=None):
+    """A page or feed as text (for job boards that publish XML or HTML rather than JSON)."""
     last = None
     for attempt in range(tries):
         _check_deadline()
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return r.read().decode("utf-8", "replace")
+            with _host_slot(url):
+                req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                    return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 raise
             last = e
+            if e.code in (429, 503):
+                _retry_wait(e, url, attempt, tries)
+                continue
         except Exception as e:
             last = e
         time.sleep(2 * (attempt + 1))

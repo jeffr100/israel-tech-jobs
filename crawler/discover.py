@@ -9,6 +9,9 @@ can be corrected by hand (for example a different board name).
 
     python3 crawler/discover.py             # add what it finds
     python3 crawler/discover.py --dry-run   # only report
+    python3 crawler/discover.py --index     # also list public boards on Workable, BambooHR, Recruitee, Breezy,
+                                            # Rippling, Gem and Comeet from Common Crawl's open web index and add
+                                            # the ones that have jobs in Israel (an hour or more)
 
 Runs from GitHub Actions ("Find more companies" workflow) because it needs to reach the job boards.
 """
@@ -17,6 +20,10 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -244,6 +251,130 @@ def probe(c):
                 best = r
     return best, seen
 
+SKIP_SLUGS = {"www", "api", "app", "careers", "jobs", "embed", "static", "assets", "cdn", "help", "support",
+              "career", "partner", "status", "developers", "docs", "blog", "login", "workwithus", "demo",
+              "community", "hrjobs", "cdn-static", "www2", "talent", "my", "accounts"}
+
+
+# ---------- every public board on the systems below, from Common Crawl's open web index ----------
+
+INDEX_PATTERNS = [
+    ("workable", "apply.workable.com/*", r"workable\.com/([a-z0-9_-]+)"),
+    ("bamboohr", "*.bamboohr.com", r"//([a-z0-9-]+)\.bamboohr\.com"),
+    ("recruitee", "*.recruitee.com", r"//([a-z0-9-]+)\.recruitee\.com"),
+    ("breezy", "*.breezy.hr", r"//([a-z0-9-]+)\.breezy\.hr"),
+    ("rippling", "ats.rippling.com/*", r"rippling\.com/([a-z0-9_-]+)"),
+    ("gem", "jobs.gem.com/*", r"gem\.com/([a-z0-9_-]+)"),
+    ("comeet", "www.comeet.com/jobs/*", r"comeet\.com/jobs/([a-z0-9_.-]+)/([0-9A-F]{2}\.[0-9A-F]{3})"),
+]
+INDEX_TIMEOUT = 240   # seconds; the web index can be slow to answer a big page
+
+
+def _index_get(url):
+    """One page from Common Crawl's index, retrying patiently (free service under heavy load); honours Retry-After."""
+    for attempt in range(6):
+        wait = 15 * (attempt + 1)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": crawl.UA})
+            with urllib.request.urlopen(req, timeout=INDEX_TIMEOUT) as r:
+                body = r.read().decode("utf-8", "replace")
+            time.sleep(1)   # be polite between pages
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return ""     # no captures for this pattern in this crawl
+            if e.code in (429, 503):
+                try:
+                    wait = max(wait, int(e.headers.get("Retry-After") or 0))
+                except (ValueError, AttributeError):
+                    pass
+        except Exception:
+            pass
+        time.sleep(min(wait, 120))
+    return None
+
+
+def index_slugs(only=None, crawls=1, max_pages=0, minutes=0, log=print, get=None):
+    """{(platform, slug)} for every job board seen in the latest Common Crawl crawl(s).
+    `get` replaces the network (for tests)."""
+    get = get or _index_get
+    coll = _get_collinfo(get)
+    if not coll:
+        log("Common Crawl index not reachable; skipping")
+        return set()
+    out, t0 = set(), time.time()
+    for c in coll[:crawls]:
+        api = c["cdx-api"]
+        for platform, pattern, rx in INDEX_PATTERNS:
+            if only and platform not in only:
+                continue
+            rx = re.compile(rx, re.I)
+            q = urllib.parse.urlencode({"url": pattern, "output": "json", "fl": "url"})
+            try:
+                pages = int(json.loads(get(f"{api}?{q}&showNumPages=true") or "{}").get("pages", 1) or 1)
+            except ValueError:
+                pages = 1
+            pages = min(pages, max_pages) if max_pages else pages
+            start = (time.gmtime().tm_mon * 37) % pages     # a different start each month
+            before, read, failed = len(out), 0, 0
+            for k in range(pages):
+                if minutes and time.time() - t0 > minutes * 60:
+                    log("  time budget reached; stopping the index read")
+                    break
+                text = get(f"{api}?{q}&page={(start + k) % pages}")
+                if text is None:
+                    failed += 1
+                    continue
+                read += 1
+                for line in text.splitlines():
+                    m = rx.search(line)
+                    if not m or m.group(1).lower() in SKIP_SLUGS:
+                        continue
+                    if platform == "comeet":
+                        out.add((platform, m.group(1).lower() + "/" + m.group(2).upper()))
+                    else:
+                        out.add((platform, m.group(1).lower()))
+            log(f"  {c['id']} {pattern}: {len(out) - before} new boards ({read} of {pages} index pages read, {failed} failed)")
+    return out
+
+
+def _get_collinfo(get):
+    try:
+        return json.loads(get("https://index.commoncrawl.org/collinfo.json") or "[]")
+    except ValueError:
+        return []
+
+
+def check_ats(b):
+    platform, slug = b
+    if platform == "comeet":
+        name, _, uid = slug.partition("/")
+        return {"platform": "comeet", "slug": name, "uid": uid}
+    return {"platform": platform, "slug": slug}
+
+
+def check_index_board(platform, slug):
+    """(ats, israel_jobs, careers_url) when the board has jobs in Israel, else None."""
+    if platform == "comeet":
+        name, _, uid = slug.partition("/")
+        return try_comeet(name, uid) if uid else None
+    r = try_any(platform, slug)
+    if not r or not r[1]:
+        return None
+    ats, n, _ = r
+    careers = {"workable": f"https://apply.workable.com/{slug}", "bamboohr": f"https://{slug}.bamboohr.com/careers",
+               "recruitee": f"https://{slug}.recruitee.com", "breezy": f"https://{slug}.breezy.hr",
+               "rippling": f"https://ats.rippling.com/{slug}/jobs", "gem": f"https://jobs.gem.com/{slug}"}.get(platform, "")
+    return ats, n, careers
+
+
+def board_name(ats):
+    if ats["platform"] == "workable":
+        d = _get(f"https://apply.workable.com/api/v1/widget/accounts/{ats['slug']}")
+        if isinstance(d, dict) and d.get("name"):
+            return d["name"]
+    return ats["slug"].partition("/")[0].replace("-", " ").replace("_", " ").title()
+
 
 def board_key(ats):
     """Same board regardless of capitalisation (SmartRecruiters 'NielsenIQ' == 'nielseniq')."""
@@ -265,6 +396,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=32)
+    ap.add_argument("--index", action="store_true", help="also list boards from Common Crawl's index")
+    ap.add_argument("--index-pages", type=int, default=40, help="most index pages per board system")
     ap.add_argument("--limit", type=int, default=0, help="check at most this many new companies (0 = all)")
     a = ap.parse_args()
     path = os.path.join(DATA, "companies.json")
@@ -312,6 +445,29 @@ def main():
             report["no_israel_jobs"].append({"name": c["name"], "boards": seen})
         else:
             report["no_board_found"].append(c["name"])
+    if a.index:
+        print("listing job boards from Common Crawl's index ...", flush=True)
+        names = {norm(c["name"]) for c in companies} | {norm(x["name"]) for x in added}
+        boards = [b for b in index_slugs(max_pages=a.index_pages)
+                  if board_key(check_ats(b)) not in have_boards]
+        print(f"checking {len(boards)} boards not tracked yet", flush=True)
+
+        def check(b):
+            try:
+                return check_index_board(*b)
+            except Exception:
+                return None
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            hits = [r for r in ex.map(check, boards) if r]
+        for ats, n, careers in hits:
+            name = board_name(ats)
+            if board_key(ats) in have_boards or norm(name) in names:
+                continue
+            have_boards.add(board_key(ats))
+            names.add(norm(name))
+            added.append({"name": name, "careers": careers, "ats": ats, "size": "small", "origin": "commoncrawl"})
+            report["added"].append({"name": name, "board": ats, "israel_jobs": n, "from": "commoncrawl"})
+            print(f"  + {name:40s} {ats['platform']:16s} {n} jobs in Israel [index]")
     print(f"added {len(added)}; {len(report['no_israel_jobs'])} boards without Israeli jobs; "
           f"{len(report['no_board_found'])} with no board found")
     json.dump(report, open(os.path.join(DATA, "discover-report.json"), "w"), indent=1, ensure_ascii=False)

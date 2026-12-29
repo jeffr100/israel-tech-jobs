@@ -1,6 +1,16 @@
-# 26 new tech jobs in Israel today
+# 34 new tech jobs in Israel today
 
-**26** of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).
+**34** of these were not found on LinkedIn, Indeed or Glassdoor (marked ★).
+
+## eSelf.ai
+- ★ [AI Professional Services Engineer](https://corp.kaltura.com/careers/ai-professional-services-engineer/96.37A/) — Bnei Brak, Tel Aviv District, IL
+- ★ [AI Tech Lead](https://corp.kaltura.com/careers/ai-tech-lead/25.F62/) — Bnei Brak, Tel Aviv District, IL
+- ★ [Backend Team Lead](https://corp.kaltura.com/careers/backend-team-lead/D7.37E/) — Bnei Brak, Tel Aviv District, IL
+- ★ [NetSuite Administrator](https://corp.kaltura.com/careers/netsuite-administrator/4D.17C/) — Bnei Brak, Tel Aviv District, IL
+- ★ [Product Manager, Product-Led Growth](https://corp.kaltura.com/careers/product-manager-product-led-growth/63.d6b/) — Bnei Brak, Tel Aviv District, IL
+- ★ [Senior Backend Engineer – AI Platform](https://corp.kaltura.com/careers/senior-backend-engineer-ai-platform/5F.479/) — Bnei Brak, Tel Aviv District, IL
+- ★ [System Administrator](https://corp.kaltura.com/careers/system-administrator/69.476/) — Bnei Brak, Tel Aviv District, IL
+- ★ [Video Editor & AI Video Creator](https://corp.kaltura.com/careers/video-editor-ai-video-creator/C4.57C/) — Bnei Brak, Tel Aviv District, IL
 
 ## Aman Group
 - ★ [מפתח/ תוכנה](https://www.aman.co.il/careers/%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/) — ירושלים

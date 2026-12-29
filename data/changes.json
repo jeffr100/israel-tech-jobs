@@ -1,6 +1,90 @@
 [
 {
 "date": "2026-12-29",
+"added": 13,
+"removed": 2,
+"added_jobs": [
+{
+"company": "eSelf.ai",
+"title": "AI Tech Lead",
+"url": "https://corp.kaltura.com/careers/ai-tech-lead/25.F62/"
+},
+{
+"company": "eSelf.ai",
+"title": "Finance Operations Lead",
+"url": "https://corp.kaltura.com/careers/finance-operations-manager/F7.370/"
+},
+{
+"company": "eSelf.ai",
+"title": "Product Manager, Product-Led Growth",
+"url": "https://corp.kaltura.com/careers/product-manager-product-led-growth/63.d6b/"
+},
+{
+"company": "eSelf.ai",
+"title": "Sales Coordinator",
+"url": "https://corp.kaltura.com/careers/sales-enablement-coordinator/A6.771/"
+},
+{
+"company": "eSelf.ai",
+"title": "AI Professional Services Engineer",
+"url": "https://corp.kaltura.com/careers/ai-professional-services-engineer/96.37A/"
+},
+{
+"company": "eSelf.ai",
+"title": "IL Education Sector Lead & Enterprise Account Manager",
+"url": "https://corp.kaltura.com/careers/il-education-sector-lead-enterprise-account-manager/25.571/"
+},
+{
+"company": "eSelf.ai",
+"title": "Senior Backend Engineer – AI Platform",
+"url": "https://corp.kaltura.com/careers/senior-backend-engineer-ai-platform/5F.479/"
+},
+{
+"company": "eSelf.ai",
+"title": "Technical Trainer",
+"url": "https://corp.kaltura.com/careers/technical-trainer/4F.478/"
+},
+{
+"company": "eSelf.ai",
+"title": "Video Editor & AI Video Creator",
+"url": "https://corp.kaltura.com/careers/video-editor-ai-video-creator/C4.57C/"
+},
+{
+"company": "eSelf.ai",
+"title": "Backend Team Lead",
+"url": "https://corp.kaltura.com/careers/backend-team-lead/D7.37E/"
+},
+{
+"company": "eSelf.ai",
+"title": "NetSuite Administrator",
+"url": "https://corp.kaltura.com/careers/netsuite-administrator/4D.17C/"
+},
+{
+"company": "eSelf.ai",
+"title": "System Administrator",
+"url": "https://corp.kaltura.com/careers/system-administrator/69.476/"
+},
+{
+"company": "eSelf.ai",
+"title": "GTM Operations Manager",
+"url": "https://corp.kaltura.com/careers/gtm-operations-manager/EE.474/"
+}
+],
+"removed_jobs": [
+{
+"company": "Aman Group",
+"title": "איש/ת תקשורת ואבטחת מידע.",
+"url": "https://www.aman.co.il/careers/%d7%aa%d7%a9%d7%aa%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%a8%d7%95%d7%aa-%d7%a1%d7%99%d7%a1%d7%98%d7%9d-devops/%d7%90%d7%99%d7%a9-%d7%aa-%d7%aa%d7%a7%d7%a9%d7%95%d7%a8%d7%aa-%d7%95%d7%90%d7%91%d7%98%d7%97%d7%aa-%d7%9e%d7%99%d7%93%d7%a2/"
+},
+{
+"company": "KPMG",
+"title": "Full-Stack Developer - AI & Financial Systems",
+"url": "https://www.comeet.com/jobs/somekhchaikin/F3.007/full-stack-developer-ai-financial-systems/D6.770"
+}
+]
+},
+{
+"date": "2026-12-29",
 "added": 106,
 "removed": 52,
 "added_jobs": [

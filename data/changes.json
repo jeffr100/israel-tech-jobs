@@ -1,5 +1,74 @@
 [
 {
+"date": "2027-01-02",
+"added": 7,
+"removed": 5,
+"added_jobs": [
+{
+"company": "Classiq Technologies",
+"title": "Senior AI Product Manager - Agentic Systems",
+"url": "/positions/position-22_f66"
+},
+{
+"company": "Classiq Technologies",
+"title": "Senior Technical Product Manager",
+"url": "/positions/position-a0_571"
+},
+{
+"company": "Classiq Technologies",
+"title": "Quantum Error Correction Researcher",
+"url": "/positions/position-75_d66"
+},
+{
+"company": "Classiq Technologies",
+"title": "Senior Software Engineering",
+"url": "/positions/position-32_362"
+},
+{
+"company": "Mize",
+"title": "Product Team Lead",
+"url": "https://www.comeet.com/jobs/mize/88.000/product-team-lead/0A.776"
+},
+{
+"company": "PayPal",
+"title": "Bookkeeper",
+"url": "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Tel-Aviv-Tel-Aviv-District-Israel/Bookkeeper_R0139796-1"
+},
+{
+"company": "SciPlay",
+"title": "General Manager",
+"url": "https://lnw.wd5.myworkdayjobs.com/en-US/SciPlayExternalCareersSite/job/ISRAEL-Tel-Aviv-2A-Jabotinsky/General-Manager_R323079"
+}
+],
+"removed_jobs": [
+{
+"company": "DRIVENETS",
+"title": "Program & Release Manager",
+"url": "https://www.comeet.com/jobs/drivenets/72.006/program-release-manager/33.67C"
+},
+{
+"company": "Jifiti",
+"title": "Head of Administration",
+"url": "https://www.comeet.com/jobs/jifiti/47.005/head-of-administration/FD.27D"
+},
+{
+"company": "Pango",
+"title": "Junior Business Data Analyst",
+"url": "https://www.comeet.com/jobs/pango/59.002/junior-business-data-analyst/F6.57B"
+},
+{
+"company": "Rylo",
+"title": "Product Growth Manager",
+"url": "https://www.comeet.com/jobs/nagish/D8.007/product-growth-manager/F3.471"
+},
+{
+"company": "SuperPlay",
+"title": "Talent Acquisition Partner",
+"url": "https://www.comeet.com/jobs/superplay/28.003/talent-acquisition-partner/D8.775"
+}
+]
+},
+{
 "date": "2027-01-01",
 "added": 66,
 "removed": 38,
